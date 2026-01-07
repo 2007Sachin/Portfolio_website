@@ -170,45 +170,62 @@ function initParallax() {
     }
 }
 
-// -------------------- Magnetic Button Effect --------------------
+// -------------------- Throttle Utility --------------------
+function throttle(func, limit) {
+    let inThrottle;
+    return function (...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+// -------------------- Magnetic Button Effect (Optimized) --------------------
 function initMagneticButtons() {
     const buttons = document.querySelectorAll('.btn-primary');
 
     buttons.forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
+        const handleMove = throttle((e) => {
             const rect = btn.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width / 2;
             const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+        }, 16); // ~60fps
 
-            btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-        });
-
+        btn.addEventListener('mousemove', handleMove, { passive: true });
         btn.addEventListener('mouseleave', () => {
             btn.style.transform = 'translate(0, 0)';
         });
     });
 }
 
-// -------------------- Card Tilt Effect --------------------
+// -------------------- Card Tilt Effect (Optimized) --------------------
 function initTiltEffect() {
-    const cards = document.querySelectorAll('.project-card, .skill-category, .case-study-card');
+    // Only enable on devices with fine pointer (not touch)
+    if (window.matchMedia('(pointer: fine)').matches === false) return;
+
+    const cards = document.querySelectorAll('.project-card, .skill-category.glowing, .case-study-card');
 
     cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
+        const handleMove = throttle((e) => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
 
-            const rotateX = (y - centerY) / 20;
-            const rotateY = (centerX - x) / 20;
+            // Reduced intensity for smoother feel
+            const rotateX = (y - centerY) / 40;
+            const rotateY = (centerX - x) / 40;
 
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-        });
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        }, 32); // ~30fps for tilt
 
+        card.addEventListener('mousemove', handleMove, { passive: true });
         card.addEventListener('mouseleave', () => {
-            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            card.style.transform = '';
         });
     });
 }
@@ -257,13 +274,14 @@ function initActiveNavHighlight() {
 
 // Initialize additional effects after DOM is fully loaded
 window.addEventListener('load', () => {
-    // Clean, subtle effects (Stripe + Apple aesthetic)
+    // Enhanced effects enabled (Framer-style aesthetic)
     initParallax();
     initMagneticButtons();
-    // Disabled for cleaner look: initTiltEffect();
-    // Disabled for cleaner look: initCustomCursor();
+    initTiltEffect(); // Enabled: 3D perspective tilt on cards
+    initCustomCursor(); // Enabled: Premium dot + ring cursor
     initActiveNavHighlight();
     initHeroTextReveal();
+    initGlowingCards(); // New: Animated glow on featured cards
 });
 
 // -------------------- Hero Text Reveal (Apple-style) --------------------
@@ -302,8 +320,11 @@ function hidePreloader() {
     }
 }
 
-// -------------------- Cursor Effect (Optional) --------------------
+// -------------------- Cursor Effect (Optimized with RAF) --------------------
 function initCustomCursor() {
+    // Skip on touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
     const cursor = document.createElement('div');
     cursor.className = 'custom-cursor';
     document.body.appendChild(cursor);
@@ -312,24 +333,83 @@ function initCustomCursor() {
     cursorDot.className = 'cursor-dot';
     document.body.appendChild(cursorDot);
 
-    document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let dotX = 0, dotY = 0;
+    let rafId = null;
 
-        cursorDot.style.left = e.clientX + 'px';
-        cursorDot.style.top = e.clientY + 'px';
-    });
+    // Use RAF for smooth cursor animation
+    function animateCursor() {
+        // Smooth follow for outer ring
+        cursorX += (mouseX - cursorX) * 0.15;
+        cursorY += (mouseY - cursorY) * 0.15;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+
+        // Faster follow for dot
+        dotX += (mouseX - dotX) * 0.3;
+        dotY += (mouseY - dotY) * 0.3;
+        cursorDot.style.left = dotX + 'px';
+        cursorDot.style.top = dotY + 'px';
+
+        rafId = requestAnimationFrame(animateCursor);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    }, { passive: true });
+
+    // Start animation loop
+    animateCursor();
 
     // Add hover effect for interactive elements
-    const hoverElements = document.querySelectorAll('a, button, .project-card');
+    const hoverElements = document.querySelectorAll('a, button, .project-card, .currently-card');
 
     hoverElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursor.classList.add('hover');
-        });
-
-        el.addEventListener('mouseleave', () => {
-            cursor.classList.remove('hover');
-        });
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'), { passive: true });
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'), { passive: true });
     });
+
+    // Cleanup on page hide
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+            cancelAnimationFrame(rafId);
+        } else {
+            animateCursor();
+        }
+    });
+}
+
+// -------------------- Glowing Cards Effect --------------------
+function initGlowingCards() {
+    // Simplified: No mouse tracking for better performance
+    // The glow effect is now purely CSS-based (hover state)
+    return;
+}
+
+// -------------------- Text Scramble Effect --------------------
+function scrambleText(element, finalText, duration = 1000) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const steps = 20;
+    const stepDuration = duration / steps;
+    let step = 0;
+
+    const interval = setInterval(() => {
+        let scrambled = '';
+        for (let i = 0; i < finalText.length; i++) {
+            if (i < (step / steps) * finalText.length) {
+                scrambled += finalText[i];
+            } else {
+                scrambled += chars[Math.floor(Math.random() * chars.length)];
+            }
+        }
+        element.textContent = scrambled;
+        step++;
+
+        if (step > steps) {
+            clearInterval(interval);
+            element.textContent = finalText;
+        }
+    }, stepDuration);
 }

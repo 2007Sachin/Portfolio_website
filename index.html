@@ -25,11 +25,10 @@
                 <span class="logo-text">Sachin</span>
             </a>
             <ul class="nav-menu" id="nav-menu">
+                <li><a href="#currently" class="nav-link">Now</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#github" class="nav-link">GitHub</a></li>
-                <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
             </ul>
@@ -111,6 +110,101 @@
             <div class="marquee-item"><i data-lucide="users"></i> Cross-functional Collaboration</div>
         </div>
     </div>
+
+    <!-- Currently Working On Section -->
+    <section id="currently" class="currently section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-number">//now</span>
+                <h2 class="section-title">Currently Building</h2>
+                <p class="section-subtitle">What I'm working on right now — because shipping never stops.</p>
+            </div>
+            <div class="currently-grid">
+                <!-- Active Project 1 -->
+                <div class="currently-card glowing fade-in stagger-1">
+                    <div class="currently-header">
+                        <div class="currently-icon">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <span class="currently-status">In Progress</span>
+                    </div>
+                    <h3 class="currently-title">AI Voice Research Agent</h3>
+                    <p class="currently-description">
+                        An autonomous agent that conducts user interviews via voice, extracts insights using NLP,
+                        and generates structured research reports. Built for PMs who need feedback at 10x speed.
+                    </p>
+                    <div class="currently-tags">
+                        <span class="tag">Vapi.ai</span>
+                        <span class="tag">n8n</span>
+                        <span class="tag">Gemini</span>
+                        <span class="tag">Supabase</span>
+                    </div>
+                    <div class="currently-progress">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Project 2 -->
+                <div class="currently-card fade-in stagger-2">
+                    <div class="currently-header">
+                        <div class="currently-icon">
+                            <i data-lucide="rocket"></i>
+                        </div>
+                        <span class="currently-status">In Progress</span>
+                    </div>
+                    <h3 class="currently-title">APM Cold Outreach System</h3>
+                    <p class="currently-description">
+                        Automated pipeline that identifies target companies, researches founders,
+                        and sends hyper-personalized cold emails. My own job-hunting AI agent.
+                    </p>
+                    <div class="currently-tags">
+                        <span class="tag">n8n</span>
+                        <span class="tag">Apollo.io</span>
+                        <span class="tag">Gemini</span>
+                        <span class="tag">Gmail API</span>
+                    </div>
+                    <div class="currently-progress">
+                        <div class="progress-label">
+                            <span>Progress</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning / Exploring -->
+                <div class="currently-card fade-in stagger-3">
+                    <div class="currently-header">
+                        <div class="currently-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <span class="currently-status"
+                            style="background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3); color: #fbbf24;">
+                            Learning
+                        </span>
+                    </div>
+                    <h3 class="currently-title">Multi-Agent Orchestration</h3>
+                    <p class="currently-description">
+                        Deep diving into LangGraph and CrewAI for building complex,
+                        multi-agent systems that can handle enterprise-grade workflows autonomously.
+                    </p>
+                    <div class="currently-tags">
+                        <span class="tag">LangGraph</span>
+                        <span class="tag">CrewAI</span>
+                        <span class="tag">Agent Architecture</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- About Section -->
     <section id="about" class="about section">
@@ -873,8 +967,12 @@
                     </ul>
                 </div>
 
-                <!-- AI/LLMs -->
-                <div class="skill-category fade-in stagger-5">
+                <!-- AI/LLMs - SECRET WEAPONS (Glowing Card) -->
+                <div class="skill-category glowing fade-in stagger-5">
+                    <span class="glowing-badge">
+                        <i data-lucide="sparkles"></i>
+                        Secret Weapons
+                    </span>
                     <span class="category-number">/05</span>
                     <div class="category-header">
                         <div class="category-icon">
@@ -899,6 +997,14 @@
                         <li class="skill-item">
                             <i data-lucide="book-open-check" class="skill-icon-lucide"></i>
                             NotebookLM
+                        </li>
+                        <li class="skill-item">
+                            <i data-lucide="workflow" class="skill-icon-lucide"></i>
+                            n8n & Make.com (AI Automation)
+                        </li>
+                        <li class="skill-item">
+                            <i data-lucide="audio-lines" class="skill-icon-lucide"></i>
+                            Vapi.ai (Voice AI)
                         </li>
                     </ul>
                 </div>
