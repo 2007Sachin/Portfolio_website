@@ -9,6 +9,6 @@ Personal portfolio for product strategy, analytics, and AI prototyping. [Visit t
 The site uses plain HTML and CSS. Open `index.html` or serve the repository root with `python -m http.server 8000`.
 Projects distinguish public benchmark data, synthetic tests, and actual measured results. Project-specific data and tool licenses are in the corresponding folders.
 
-## Homepage motion
+## Interactive project gallery
 
-The homepage uses a silent, original looping film and CSS 3D artwork. A still poster and the pause control remain available; the page respects reduced-motion preferences. Source and reproducibility notes are in [assets/motion](assets/motion/README.md).
+The homepage uses an interactive WebGL gallery with eight chapters, drag/swipe, arrow-key navigation, and a complete project-list fallback. Each chapter has an [editable four-slide deck](decks/index.html), a visual walkthrough, and a Sources section. The [MIRROR case](genai/mirror/story.html) includes a captioned product trailer with narration and an original score.
