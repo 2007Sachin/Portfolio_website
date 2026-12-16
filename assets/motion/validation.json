@@ -1,0 +1,44 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "nb_frames": "192"
+    }
+  ],
+  "format": {
+    "duration": "8.000000",
+    "size": "675879"
+  },
+  "virtual_endpoint_rgb_sha256": "fe8bceae2f965e51b36116ce43ae5d702d69fdfbb90da810391696fcd213f455",
+  "matches_frame0_bit_exact": true,
+  "mean_rgb_delta_between_encoded_source_last_and_first": 0.6408492476851851,
+  "mean_rgb_delta_between_source_first_and_second": 0.6215650318287037,
+  "left_42_pct_luma_p99_frame0": 13.3,
+  "audio_streams": 0,
+  "decode_test": "192 video frames fully decoded with FFmpeg -xerror; no audio",
+  "top_level_atoms": {
+    "ftyp": 0,
+    "moov": 32,
+    "free": 3140,
+    "mdat": 3148
+  },
+  "poster": {
+    "source_frame_zero_indexed": 120,
+    "width": 1280,
+    "height": 720,
+    "size_bytes": 32254
+  },
+  "encoded_rgb_interframe_mean_absolute_pixel_delta": {
+    "previous_to_last": 0.7584729456018519,
+    "last_to_first": 1.112999855324074,
+    "first_to_second": 0.7765158420138889
+  },
+  "max_p99_left_luma_from_11_decoded_frames": 11.4396
+}
