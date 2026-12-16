@@ -1,0 +1,13 @@
+{
+  "scenarioCount": 10,
+  "guarded": {
+    "correct": 10,
+    "wrongWrite": 0,
+    "unnecessaryHandoff": 0
+  },
+  "baseline": {
+    "correct": 6,
+    "wrongWrite": 3,
+    "unnecessaryHandoff": 0
+  }
+}

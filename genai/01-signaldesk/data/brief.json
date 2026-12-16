@@ -1,0 +1,162 @@
+{
+  "name": "SignalDesk",
+  "mode": "Rules baseline · human review",
+  "repo": "n8n-io/n8n",
+  "sourceAsOf": "2026-12-16",
+  "dataset": "16 paraphrased public issue reports • curated historical demonstration",
+  "status": "Draft — human review required",
+  "counts": {
+    "input": 16,
+    "eligible": 16,
+    "themes": 4,
+    "grouped": 9,
+    "unclustered": 7,
+    "ambiguous": 0,
+    "excluded": {
+      "invalid": 0,
+      "sensitive": 0,
+      "repeatedRow": 0
+    }
+  },
+  "themes": [
+    {
+      "key": "sheets-node-hangs",
+      "area": "Integrations",
+      "title": "Google Sheets operations hang without an error",
+      "next": "Try Append Row and Get Row separately; capture where the execution stalls.",
+      "reports": [
+        {
+          "number": 34807,
+          "title": "Operaciones Google Sheets de append quedan colgado sin mostrar un fallo",
+          "source": "https://github.com/n8n-io/n8n/issues/34807",
+          "date": "2026-07-23"
+        },
+        {
+          "number": 34814,
+          "title": "Google Sheets Get Row or Append execution hangs with no error shown",
+          "source": "https://github.com/n8n-io/n8n/issues/34814",
+          "date": "2026-07-23"
+        },
+        {
+          "number": 34815,
+          "title": "Google Sheets Appendix workflow hangs on append without reporting a failure",
+          "source": "https://github.com/n8n-io/n8n/issues/34815",
+          "date": "2026-07-23"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "key": "datetime-server-zone",
+      "area": "Date & Time",
+      "title": "Date parsing uses the server time zone",
+      "next": "Compare a zone-less date and a date with explicit offset in server and workflow environments.",
+      "reports": [
+        {
+          "number": 46989,
+          "title": "Workflow date is read using the server timezone instead of the configured zone",
+          "source": "https://github.com/n8n-io/n8n/issues/46989",
+          "date": "2026-12-10"
+        },
+        {
+          "number": 47634,
+          "title": "Date & Time reads offset-free input in server timezone",
+          "source": "https://github.com/n8n-io/n8n/issues/47634",
+          "date": "2026-12-15"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "key": "editor-note-color",
+      "area": "Workflow editor",
+      "title": "Sticky-note colour controls",
+      "next": "Compare desktop and dark-mode behaviour; keep theme issues separate if the symptoms differ.",
+      "reports": [
+        {
+          "number": 11426,
+          "title": "Sticky note color picker stays light in dark mode",
+          "source": "https://github.com/n8n-io/n8n/issues/11426",
+          "date": "2024-10-26"
+        },
+        {
+          "number": 29899,
+          "title": "Cannot change sticky note color on a local Windows install",
+          "source": "https://github.com/n8n-io/n8n/issues/29899",
+          "date": "2026-05-06"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "key": "editor-note-edit",
+      "area": "Workflow editor",
+      "title": "Sticky-note editing is blocked",
+      "next": "Reproduce the open-and-edit interaction before changing the editor. Check edit versus display mode.",
+      "reports": [
+        {
+          "number": 18226,
+          "title": "Sticky note edit dialog dismisses immediately",
+          "source": "https://github.com/n8n-io/n8n/issues/18226",
+          "date": "2025-08-11"
+        },
+        {
+          "number": 18265,
+          "title": "Unable to edit an existing sticky note",
+          "source": "https://github.com/n8n-io/n8n/issues/18265",
+          "date": "2025-08-12"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "singletons": [
+    {
+      "number": 18293,
+      "title": "Confusing double-click behaviour on sticky notes",
+      "source": "https://github.com/n8n-io/n8n/issues/18293",
+      "date": "2025-08-13"
+    },
+    {
+      "number": 18855,
+      "title": "Markdown checklist inside a sticky note displays entries twice",
+      "source": "https://github.com/n8n-io/n8n/issues/18855",
+      "date": "2025-08-27"
+    },
+    {
+      "number": 20372,
+      "title": "In Google Sheets, Append Row sends values to the first tab when two inputs connect",
+      "source": "https://github.com/n8n-io/n8n/issues/20372",
+      "date": "2025-10-03"
+    },
+    {
+      "number": 25580,
+      "title": "Google Sheets Append Row puts data into columns unexpectedly",
+      "source": "https://github.com/n8n-io/n8n/issues/25580",
+      "date": "2026-02-10"
+    },
+    {
+      "number": 32869,
+      "title": "Google Sheets Append Row hits a project write quota",
+      "source": "https://github.com/n8n-io/n8n/issues/32869",
+      "date": "2026-06-23"
+    },
+    {
+      "number": 42088,
+      "title": "A date-only range check loses a day outside UTC",
+      "source": "https://github.com/n8n-io/n8n/issues/42088",
+      "date": "2026-10-25"
+    },
+    {
+      "number": 47759,
+      "title": "Data table import carries the timezone from the previous run",
+      "source": "https://github.com/n8n-io/n8n/issues/47759",
+      "date": "2026-12-15"
+    }
+  ],
+  "notes": [
+    "Counts are unique GitHub issue IDs, not users, impact estimates, or confirmed root causes.",
+    "Curated historical sample, not a complete week or representative estimate.",
+    "No issues have been updated or created."
+  ]
+}

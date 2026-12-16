@@ -1,27 +1,10 @@
-# Portfolio Website
+# Sachin Kumar M P | Product & Analytics
 
-Personal portfolio of Sachin Kumar: product and analytics work, AI projects, case studies and experience in one page.
+Personal portfolio for product strategy, analytics, and AI prototyping. [Visit the portfolio](https://2007sachin.github.io/Portfolio_website/).
 
-**Live:** [2007sachin.github.io/Portfolio_website](https://2007sachin.github.io/Portfolio_website/)
+- [GenAI projects: code, reproducible checks, and demos](genai/README.md)
+- [MIRROR interview-practice case](genai/mirror/index.html)
+- [Model Flight Deck web report](genai/02-model-flight-deck/index.html)
 
-![Portfolio preview](docs/preview.png)
-
-## Sections
-
-Hero · Now · About · Experience · Projects · GitHub activity · Case studies · Skills · Education · Contact
-
-## Build
-
-Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from `main`. Icons come from Lucide via CDN.
-
-```text
-index.html          Page content and structure
-styles/styles.css   Layout, theme and responsive styles
-scripts/script.js   Navigation, reveal animations and interactions
-```
-
-Run locally by opening `index.html`, or serve the folder:
-
-```bash
-python -m http.server 8000
-```
+The site uses plain HTML and CSS. Open `index.html` or serve the repository root with `python -m http.server 8000`.
+Projects distinguish public benchmark data, synthetic tests, and actual measured results. Project-specific data and tool licenses are in the corresponding folders.

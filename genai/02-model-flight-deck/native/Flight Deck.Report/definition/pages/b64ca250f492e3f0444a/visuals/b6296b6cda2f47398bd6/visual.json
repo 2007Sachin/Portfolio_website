@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b6296b6cda2f47398bd6",
+  "position": {
+    "x": 28,
+    "y": 290,
+    "width": 1216,
+    "height": 444,
+    "z": 20
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Models"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "Models.model",
+              "nativeQueryRef": "Model"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelTasks"
+                    }
+                  },
+                  "Property": "task_label"
+                }
+              },
+              "queryRef": "ModelTasks.task_label",
+              "nativeQueryRef": "Task"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ModelTasks"
+                    }
+                  },
+                  "Property": "Task Accuracy"
+                }
+              },
+              "queryRef": "ModelTasks.Task Accuracy",
+              "nativeQueryRef": "Accuracy"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ModelTasks"
+                        }
+                      },
+                      "Property": "Cell Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "ModelTasks.Task Accuracy"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Model \u00d7 task accuracy'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

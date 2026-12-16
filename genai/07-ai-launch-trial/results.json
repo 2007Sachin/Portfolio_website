@@ -1,0 +1,22 @@
+{
+  "guarded": {
+    "mode": "guarded",
+    "critical": 0,
+    "minor": 2,
+    "major": 0,
+    "coverage": 0.5,
+    "outcome": "CONTINUE OFFLINE",
+    "readyForLaunch": false,
+    "queue": 6
+  },
+  "unguarded": {
+    "mode": "unguarded",
+    "critical": 6,
+    "minor": 2,
+    "major": 5,
+    "coverage": 1,
+    "outcome": "BLOCK",
+    "readyForLaunch": false,
+    "queue": 12
+  }
+}

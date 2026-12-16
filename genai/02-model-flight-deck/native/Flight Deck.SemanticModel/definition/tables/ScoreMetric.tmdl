@@ -1,0 +1,16 @@
+table ScoreMetric
+
+	column 'Metric'
+		dataType: string
+		sourceColumn: Metric
+		summarizeBy: none
+
+	partition ScoreMetric = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("i45W8i9LLUrMyVGK1QGy09JyMvNSFUry83MUkoGixWBhn8wyiJguSEyhJLW4BCLhW5pTkqlbUlqUp1CeX5SdlpNfDpSIBQA=", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"Metric"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"Metric", type text}}, "en-US")
+				in
+				    Typed

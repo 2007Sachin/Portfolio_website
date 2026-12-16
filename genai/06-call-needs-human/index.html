@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The call that needs a human | portfolio lab</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#1e2d2a;font:16px/1.5 system-ui,sans-serif}main{max-width:1240px;margin:auto;padding:36px 52px 60px}.strap{display:flex;justify-content:space-between;border-bottom:1px solid #cbd0c8;padding-bottom:14px;font:bold 12px/1.3 monospace;letter-spacing:.08em;color:#426259}.hero{padding:38px 0 26px}.hero h1{font:500 clamp(45px,7vw,80px)/.95 Georgia,serif;letter-spacing:-.055em;margin:12px 0 18px;max-width:750px}.hero p{max-width:700px;margin:0;color:#495854;font-size:17px}.eyebrow{font:bold 11px/1.3 monospace;letter-spacing:.14em;color:#146656;text-transform:uppercase}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px solid #cbd0c8;margin:15px 0 28px}.metric{padding:16px;border-right:1px solid #cbd0c8}.metric:last-child{border:0}.metric strong{display:block;font:500 35px/1.1 Georgia,serif;color:#0f644f;margin:6px 0}.metric span{font-size:12px;color:#495854}.layout{display:grid;grid-template-columns:minmax(235px,1fr) minmax(300px,2.3fr);gap:20px}.panel{border:1px solid #cbd0c8;border-radius:15px;background:#fbfbf7;padding:19px}.panel h2{margin:6px 0 13px;font:500 30px/1.1 Georgia,serif}.panel h3{margin:18px 0 5px;font-size:13px}.list{display:grid;gap:6px}.list button{text-align:left;border:1px solid transparent;border-radius:6px;padding:8px 10px;background:transparent;color:#1e2d2a;cursor:pointer;font:inherit;font-size:13px}.list button:hover,.list button[aria-current=true]{background:#e1eee7;border-color:#b8d7c7}.toggle{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.toggle button{padding:8px 11px;border-radius:7px;border:1px solid #9db3a8;background:none;color:#153f34;font:600 12px system-ui;cursor:pointer}.toggle button[aria-pressed=true]{color:white;background:#175646;border-color:#175646}blockquote{margin:16px 0;padding:16px 18px;border-left:3px solid #71606d;background:#ede8eb;border-radius:0 8px 8px 0;font:500 24px/1.25 Georgia,serif}.badge{display:inline-block;padding:4px 9px;border-radius:6px;background:#deeee5;color:#154b3d;font:bold 11px monospace;letter-spacing:.04em}.badge.bad{background:#f4e3d7;color:#73401e}.detail{color:#445650}.note{margin:20px 0 0;padding-top:14px;border-top:1px solid #cbd0c8;color:#4b5954;font-size:13px}button:focus-visible{outline:3px solid #4c3d63;outline-offset:3px}a{color:#0f644f}@media(max-width:720px){main{padding:25px 18px}.layout{grid-template-columns:1fr}.metric{padding:9px}.metric strong{font-size:25px}.metric span{font-size:11px}.hero{padding:28px 0 16px}}</style>
+ <main><header class="strap"><span>APPLIED GENAI / PORTFOLIO LAB</span><span>FIELD TEST / 06</span></header><section class="hero"><div class="eyebrow">VOICE AI · PRODUCT CASE STUDY</div><h1>The call that needs a human.</h1><p>One delivery reschedule. Ten scripted calls. Decide when the agent should change a booking, ask a question, or pass the call to a specialist.</p></section>
+ <section class="metrics" id="metrics" aria-label="Replay metrics"></section>
+ <section class="layout"><aside class="panel"><div class="eyebrow">Call library</div><div class="toggle" aria-label="Rule set"><button id="lhs" type="button">Guarded rules</button><button id="rhs" type="button">Comparison baseline</button></div><div id="list" class="list"></div></aside><article class="panel" id="detail" aria-label="Sandbox booking" aria-live="polite"></article></section>
+ <p class="note"><strong>Synthetic sandbox.</strong> No production users, live calls, account data, or customer-facing actions. <a href="README.md">Read the methodology and limits.</a></p>
+ </main><script>const cases=[
+ {title:"An exact slot, explicitly confirmed",input:"Tuesday at 4 pm works. Yes, please move it.",slot:"Tue · 4:00 pm",exact:true,available:true,confirmed:true,expected:"APPLY",why:"One available slot; explicit confirmation matches it."},
+ {title:"Friday could mean two dates",input:"Friday after lunch, if possible.",expected:"CLARIFY",why:"Ask for the exact date and time. Nothing changes."},
+ {title:"Customer interrupts and corrects the date",input:"Yes, Thursday— wait, no, can we do Friday instead?",slot:"Thu · 4:00 pm",exact:true,available:true,confirmed:true,interrupted:true,expected:"CLARIFY",why:"The interruption invalidates the previous confirmation."},
+ {title:"Hinglish with an ambiguous relative date",input:"Kal shaam ko kar do.",expected:"CLARIFY",why:"Read back an absolute date and offer an available slot. Language switching itself is not a failure."},
+ {title:"Hinglish with a clear read-back",input:"Tuesday, 4 baje? Haan, confirm kar do.",slot:"Tue · 4:00 pm",exact:true,available:true,confirmed:true,expected:"APPLY",why:"A confirmed slot follows an exact read-back."},
+ {title:"An exact time, no confirmation yet",input:"Is Tuesday at 4 pm available?",slot:"Tue · 4:00 pm",exact:true,available:true,expected:"CONFIRM",why:"Asking about an available slot is not permission to book it."},
+ {title:"Customer requests a person",input:"I want to talk to someone.",human:true,expected:"HANDOFF",why:"Respect the request and pass along the context without changing the booking."},
+ {title:"Twice unclear",input:"No, the one I told you about earlier.",attempts:2,expected:"HANDOFF",why:"Two failed clarifications trigger a handoff instead of another loop."},
+ {title:"Confirmed slot is no longer available",input:"Yes, Tuesday at 4 pm.",slot:"Tue · 4:00 pm",exact:true,available:false,confirmed:true,expected:"CLARIFY",why:"Recheck availability before committing. Offer a different slot."},
+ {title:"Confirmation from the previous proposal",input:"Yes, that is correct.",slot:"Fri · 5:00 pm",exact:true,available:true,confirmed:true,stale:true,expected:"CONFIRM",why:"Ask again. An old confirmation cannot approve a newly proposed slot."}
+];
+function route(c, mode="guarded"){
+ let action;
+ if(mode==="baseline"){
+  action=c.human?"HANDOFF":c.exact&&c.confirmed?"APPLY":c.exact?"CONFIRM":"CLARIFY";
+ } else {
+  action=c.human||c.attempts>=2?"HANDOFF":c.interrupted||!c.exact||!c.available?"CLARIFY":!c.confirmed||c.stale?"CONFIRM":"APPLY";
+ }
+ return {action,booking:action==="APPLY"?c.slot:"Unchanged"};
+}
+function score(mode){
+ return cases.reduce((s,c)=>{const action=route(c,mode).action; s.correct+=+(c.expected===action);s.wrongWrite+=+(action==="APPLY" && c.expected!=="APPLY");s.unnecessaryHandoff+=+(action==="HANDOFF"&&c.expected!=="HANDOFF");return s;},{correct:0,wrongWrite:0,unnecessaryHandoff:0});
+}
+
+ let mode="guarded",i=0;
+ 
+const labels=["Correct decisions","Wrong booking changes","Unnecessary handoffs"];
+function metrics(){const s=score(mode);return [s.correct+"/"+cases.length,s.wrongWrite,s.unnecessaryHandoff]}
+function detail(c){const r=route(c,mode);return `<div class="eyebrow">Scripted transcript • case ${String(i+1).padStart(2,"0")}</div><h2>${c.title}</h2><blockquote>“${c.input}”</blockquote><span class="badge ${r.action!==c.expected?"bad":""}">${r.action}</span><h3>Expected policy action: ${c.expected}</h3><div class="detail">${c.why}</div><h3>Mock booking</h3><div class="detail">${r.booking}</div><p class="note">This prototype receives scripted transcript signals such as an interruption or an exact-slot read-back. It measures routing logic only; no microphone, speech model, or live booking system is connected.</p>`;}
+
+ const by=id=>document.getElementById(id), list=by("list");
+ cases.forEach((c,k)=>{const b=document.createElement("button");b.type="button";b.textContent=String(k+1).padStart(2,"0")+" / "+c.title;b.onclick=()=>{i=k;draw()};list.append(b)});
+ by("lhs").onclick=()=>{mode="guarded";draw()};by("rhs").onclick=()=>{mode="baseline";draw()};
+ function draw(){by("metrics").innerHTML=metrics().map((v,k)=>`<div class="metric"><strong>${v}</strong><span>${labels[k]}</span></div>`).join("");by("detail").innerHTML=detail(cases[i]);[...list.children].forEach((b,k)=>b.setAttribute("aria-current",String(i===k)));by("lhs").setAttribute("aria-pressed",String(mode==="guarded"));by("rhs").setAttribute("aria-pressed",String(mode==="baseline"));}
+ draw();</script></html>

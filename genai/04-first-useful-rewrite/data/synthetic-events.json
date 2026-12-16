@@ -1,0 +1,2546 @@
+[
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794304800,
+      "distinct_id": "00000000-0000-4000-8000-000000000500",
+      "$insert_id": "00000000-0000-4000-8000-000000000100_1",
+      "session_id": "00000000-0000-4000-8000-000000000100",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794304804,
+      "distinct_id": "00000000-0000-4000-8000-000000000500",
+      "$insert_id": "00000000-0000-4000-8000-000000000100_2",
+      "session_id": "00000000-0000-4000-8000-000000000100",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794304821,
+      "distinct_id": "00000000-0000-4000-8000-000000000500",
+      "$insert_id": "00000000-0000-4000-8000-000000000100_3",
+      "session_id": "00000000-0000-4000-8000-000000000100",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794304864,
+      "distinct_id": "00000000-0000-4000-8000-000000000500",
+      "$insert_id": "00000000-0000-4000-8000-000000000100_4",
+      "session_id": "00000000-0000-4000-8000-000000000100",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 64,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794306600,
+      "distinct_id": "00000000-0000-4000-8000-000000000501",
+      "$insert_id": "00000000-0000-4000-8000-000000000101_1",
+      "session_id": "00000000-0000-4000-8000-000000000101",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794306604,
+      "distinct_id": "00000000-0000-4000-8000-000000000501",
+      "$insert_id": "00000000-0000-4000-8000-000000000101_2",
+      "session_id": "00000000-0000-4000-8000-000000000101",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794306621,
+      "distinct_id": "00000000-0000-4000-8000-000000000501",
+      "$insert_id": "00000000-0000-4000-8000-000000000101_3",
+      "session_id": "00000000-0000-4000-8000-000000000101",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794306641,
+      "distinct_id": "00000000-0000-4000-8000-000000000501",
+      "$insert_id": "00000000-0000-4000-8000-000000000101_4",
+      "session_id": "00000000-0000-4000-8000-000000000101",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 41,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794308400,
+      "distinct_id": "00000000-0000-4000-8000-000000000502",
+      "$insert_id": "00000000-0000-4000-8000-000000000102_1",
+      "session_id": "00000000-0000-4000-8000-000000000102",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794308404,
+      "distinct_id": "00000000-0000-4000-8000-000000000502",
+      "$insert_id": "00000000-0000-4000-8000-000000000102_2",
+      "session_id": "00000000-0000-4000-8000-000000000102",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794308431,
+      "distinct_id": "00000000-0000-4000-8000-000000000502",
+      "$insert_id": "00000000-0000-4000-8000-000000000102_3",
+      "session_id": "00000000-0000-4000-8000-000000000102",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 31,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794308468,
+      "distinct_id": "00000000-0000-4000-8000-000000000502",
+      "$insert_id": "00000000-0000-4000-8000-000000000102_4",
+      "session_id": "00000000-0000-4000-8000-000000000102",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 68,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794310200,
+      "distinct_id": "00000000-0000-4000-8000-000000000503",
+      "$insert_id": "00000000-0000-4000-8000-000000000103_1",
+      "session_id": "00000000-0000-4000-8000-000000000103",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794310204,
+      "distinct_id": "00000000-0000-4000-8000-000000000503",
+      "$insert_id": "00000000-0000-4000-8000-000000000103_2",
+      "session_id": "00000000-0000-4000-8000-000000000103",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794310231,
+      "distinct_id": "00000000-0000-4000-8000-000000000503",
+      "$insert_id": "00000000-0000-4000-8000-000000000103_3",
+      "session_id": "00000000-0000-4000-8000-000000000103",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 31,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794310245,
+      "distinct_id": "00000000-0000-4000-8000-000000000503",
+      "$insert_id": "00000000-0000-4000-8000-000000000103_4",
+      "session_id": "00000000-0000-4000-8000-000000000103",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 45,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794312000,
+      "distinct_id": "00000000-0000-4000-8000-000000000504",
+      "$insert_id": "00000000-0000-4000-8000-000000000104_1",
+      "session_id": "00000000-0000-4000-8000-000000000104",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794312004,
+      "distinct_id": "00000000-0000-4000-8000-000000000504",
+      "$insert_id": "00000000-0000-4000-8000-000000000104_2",
+      "session_id": "00000000-0000-4000-8000-000000000104",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794312032,
+      "distinct_id": "00000000-0000-4000-8000-000000000504",
+      "$insert_id": "00000000-0000-4000-8000-000000000104_3",
+      "session_id": "00000000-0000-4000-8000-000000000104",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 32,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794312072,
+      "distinct_id": "00000000-0000-4000-8000-000000000504",
+      "$insert_id": "00000000-0000-4000-8000-000000000104_4",
+      "session_id": "00000000-0000-4000-8000-000000000104",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 72,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794313800,
+      "distinct_id": "00000000-0000-4000-8000-000000000505",
+      "$insert_id": "00000000-0000-4000-8000-000000000105_1",
+      "session_id": "00000000-0000-4000-8000-000000000105",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794313804,
+      "distinct_id": "00000000-0000-4000-8000-000000000505",
+      "$insert_id": "00000000-0000-4000-8000-000000000105_2",
+      "session_id": "00000000-0000-4000-8000-000000000105",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794313832,
+      "distinct_id": "00000000-0000-4000-8000-000000000505",
+      "$insert_id": "00000000-0000-4000-8000-000000000105_3",
+      "session_id": "00000000-0000-4000-8000-000000000105",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 32,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794313849,
+      "distinct_id": "00000000-0000-4000-8000-000000000505",
+      "$insert_id": "00000000-0000-4000-8000-000000000105_4",
+      "session_id": "00000000-0000-4000-8000-000000000105",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 49,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794315600,
+      "distinct_id": "00000000-0000-4000-8000-000000000506",
+      "$insert_id": "00000000-0000-4000-8000-000000000106_1",
+      "session_id": "00000000-0000-4000-8000-000000000106",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794315604,
+      "distinct_id": "00000000-0000-4000-8000-000000000506",
+      "$insert_id": "00000000-0000-4000-8000-000000000106_2",
+      "session_id": "00000000-0000-4000-8000-000000000106",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794315676,
+      "distinct_id": "00000000-0000-4000-8000-000000000506",
+      "$insert_id": "00000000-0000-4000-8000-000000000106_3",
+      "session_id": "00000000-0000-4000-8000-000000000106",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 76,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794317400,
+      "distinct_id": "00000000-0000-4000-8000-000000000507",
+      "$insert_id": "00000000-0000-4000-8000-000000000107_1",
+      "session_id": "00000000-0000-4000-8000-000000000107",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794317404,
+      "distinct_id": "00000000-0000-4000-8000-000000000507",
+      "$insert_id": "00000000-0000-4000-8000-000000000107_2",
+      "session_id": "00000000-0000-4000-8000-000000000107",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794317453,
+      "distinct_id": "00000000-0000-4000-8000-000000000507",
+      "$insert_id": "00000000-0000-4000-8000-000000000107_3",
+      "session_id": "00000000-0000-4000-8000-000000000107",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 53,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794319200,
+      "distinct_id": "00000000-0000-4000-8000-000000000508",
+      "$insert_id": "00000000-0000-4000-8000-000000000108_1",
+      "session_id": "00000000-0000-4000-8000-000000000108",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794319204,
+      "distinct_id": "00000000-0000-4000-8000-000000000508",
+      "$insert_id": "00000000-0000-4000-8000-000000000108_2",
+      "session_id": "00000000-0000-4000-8000-000000000108",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794319234,
+      "distinct_id": "00000000-0000-4000-8000-000000000508",
+      "$insert_id": "00000000-0000-4000-8000-000000000108_3",
+      "session_id": "00000000-0000-4000-8000-000000000108",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 34,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794319280,
+      "distinct_id": "00000000-0000-4000-8000-000000000508",
+      "$insert_id": "00000000-0000-4000-8000-000000000108_4",
+      "session_id": "00000000-0000-4000-8000-000000000108",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 80,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794321000,
+      "distinct_id": "00000000-0000-4000-8000-000000000509",
+      "$insert_id": "00000000-0000-4000-8000-000000000109_1",
+      "session_id": "00000000-0000-4000-8000-000000000109",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794321004,
+      "distinct_id": "00000000-0000-4000-8000-000000000509",
+      "$insert_id": "00000000-0000-4000-8000-000000000109_2",
+      "session_id": "00000000-0000-4000-8000-000000000109",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794321034,
+      "distinct_id": "00000000-0000-4000-8000-000000000509",
+      "$insert_id": "00000000-0000-4000-8000-000000000109_3",
+      "session_id": "00000000-0000-4000-8000-000000000109",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 34,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794321057,
+      "distinct_id": "00000000-0000-4000-8000-000000000509",
+      "$insert_id": "00000000-0000-4000-8000-000000000109_4",
+      "session_id": "00000000-0000-4000-8000-000000000109",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 57,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794322800,
+      "distinct_id": "00000000-0000-4000-8000-000000000510",
+      "$insert_id": "00000000-0000-4000-8000-000000000110_1",
+      "session_id": "00000000-0000-4000-8000-000000000110",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794322804,
+      "distinct_id": "00000000-0000-4000-8000-000000000510",
+      "$insert_id": "00000000-0000-4000-8000-000000000110_2",
+      "session_id": "00000000-0000-4000-8000-000000000110",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794322821,
+      "distinct_id": "00000000-0000-4000-8000-000000000510",
+      "$insert_id": "00000000-0000-4000-8000-000000000110_3",
+      "session_id": "00000000-0000-4000-8000-000000000110",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794322835,
+      "distinct_id": "00000000-0000-4000-8000-000000000510",
+      "$insert_id": "00000000-0000-4000-8000-000000000110_4",
+      "session_id": "00000000-0000-4000-8000-000000000110",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 35,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794322884,
+      "distinct_id": "00000000-0000-4000-8000-000000000510",
+      "$insert_id": "00000000-0000-4000-8000-000000000110_5",
+      "session_id": "00000000-0000-4000-8000-000000000110",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 84,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794324600,
+      "distinct_id": "00000000-0000-4000-8000-000000000511",
+      "$insert_id": "00000000-0000-4000-8000-000000000111_1",
+      "session_id": "00000000-0000-4000-8000-000000000111",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794324604,
+      "distinct_id": "00000000-0000-4000-8000-000000000511",
+      "$insert_id": "00000000-0000-4000-8000-000000000111_2",
+      "session_id": "00000000-0000-4000-8000-000000000111",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794324621,
+      "distinct_id": "00000000-0000-4000-8000-000000000511",
+      "$insert_id": "00000000-0000-4000-8000-000000000111_3",
+      "session_id": "00000000-0000-4000-8000-000000000111",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794324635,
+      "distinct_id": "00000000-0000-4000-8000-000000000511",
+      "$insert_id": "00000000-0000-4000-8000-000000000111_4",
+      "session_id": "00000000-0000-4000-8000-000000000111",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 35,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794324661,
+      "distinct_id": "00000000-0000-4000-8000-000000000511",
+      "$insert_id": "00000000-0000-4000-8000-000000000111_5",
+      "session_id": "00000000-0000-4000-8000-000000000111",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 61,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794326400,
+      "distinct_id": "00000000-0000-4000-8000-000000000512",
+      "$insert_id": "00000000-0000-4000-8000-000000000112_1",
+      "session_id": "00000000-0000-4000-8000-000000000112",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794326404,
+      "distinct_id": "00000000-0000-4000-8000-000000000512",
+      "$insert_id": "00000000-0000-4000-8000-000000000112_2",
+      "session_id": "00000000-0000-4000-8000-000000000112",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794326488,
+      "distinct_id": "00000000-0000-4000-8000-000000000512",
+      "$insert_id": "00000000-0000-4000-8000-000000000112_3",
+      "session_id": "00000000-0000-4000-8000-000000000112",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 88,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794328200,
+      "distinct_id": "00000000-0000-4000-8000-000000000513",
+      "$insert_id": "00000000-0000-4000-8000-000000000113_1",
+      "session_id": "00000000-0000-4000-8000-000000000113",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794328204,
+      "distinct_id": "00000000-0000-4000-8000-000000000513",
+      "$insert_id": "00000000-0000-4000-8000-000000000113_2",
+      "session_id": "00000000-0000-4000-8000-000000000113",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794328265,
+      "distinct_id": "00000000-0000-4000-8000-000000000513",
+      "$insert_id": "00000000-0000-4000-8000-000000000113_3",
+      "session_id": "00000000-0000-4000-8000-000000000113",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 65,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794330000,
+      "distinct_id": "00000000-0000-4000-8000-000000000514",
+      "$insert_id": "00000000-0000-4000-8000-000000000114_1",
+      "session_id": "00000000-0000-4000-8000-000000000114",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794330004,
+      "distinct_id": "00000000-0000-4000-8000-000000000514",
+      "$insert_id": "00000000-0000-4000-8000-000000000114_2",
+      "session_id": "00000000-0000-4000-8000-000000000114",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794330037,
+      "distinct_id": "00000000-0000-4000-8000-000000000514",
+      "$insert_id": "00000000-0000-4000-8000-000000000114_3",
+      "session_id": "00000000-0000-4000-8000-000000000114",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 37,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794330092,
+      "distinct_id": "00000000-0000-4000-8000-000000000514",
+      "$insert_id": "00000000-0000-4000-8000-000000000114_4",
+      "session_id": "00000000-0000-4000-8000-000000000114",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 92,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794331800,
+      "distinct_id": "00000000-0000-4000-8000-000000000515",
+      "$insert_id": "00000000-0000-4000-8000-000000000115_1",
+      "session_id": "00000000-0000-4000-8000-000000000115",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794331804,
+      "distinct_id": "00000000-0000-4000-8000-000000000515",
+      "$insert_id": "00000000-0000-4000-8000-000000000115_2",
+      "session_id": "00000000-0000-4000-8000-000000000115",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794331837,
+      "distinct_id": "00000000-0000-4000-8000-000000000515",
+      "$insert_id": "00000000-0000-4000-8000-000000000115_3",
+      "session_id": "00000000-0000-4000-8000-000000000115",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 37,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794331869,
+      "distinct_id": "00000000-0000-4000-8000-000000000515",
+      "$insert_id": "00000000-0000-4000-8000-000000000115_4",
+      "session_id": "00000000-0000-4000-8000-000000000115",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 69,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794333600,
+      "distinct_id": "00000000-0000-4000-8000-000000000516",
+      "$insert_id": "00000000-0000-4000-8000-000000000116_1",
+      "session_id": "00000000-0000-4000-8000-000000000116",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794333604,
+      "distinct_id": "00000000-0000-4000-8000-000000000516",
+      "$insert_id": "00000000-0000-4000-8000-000000000116_2",
+      "session_id": "00000000-0000-4000-8000-000000000116",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794333638,
+      "distinct_id": "00000000-0000-4000-8000-000000000516",
+      "$insert_id": "00000000-0000-4000-8000-000000000116_3",
+      "session_id": "00000000-0000-4000-8000-000000000116",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 38,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794333696,
+      "distinct_id": "00000000-0000-4000-8000-000000000516",
+      "$insert_id": "00000000-0000-4000-8000-000000000116_4",
+      "session_id": "00000000-0000-4000-8000-000000000116",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 96,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794335400,
+      "distinct_id": "00000000-0000-4000-8000-000000000517",
+      "$insert_id": "00000000-0000-4000-8000-000000000117_1",
+      "session_id": "00000000-0000-4000-8000-000000000117",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794335404,
+      "distinct_id": "00000000-0000-4000-8000-000000000517",
+      "$insert_id": "00000000-0000-4000-8000-000000000117_2",
+      "session_id": "00000000-0000-4000-8000-000000000117",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794335438,
+      "distinct_id": "00000000-0000-4000-8000-000000000517",
+      "$insert_id": "00000000-0000-4000-8000-000000000117_3",
+      "session_id": "00000000-0000-4000-8000-000000000117",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 38,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794335473,
+      "distinct_id": "00000000-0000-4000-8000-000000000517",
+      "$insert_id": "00000000-0000-4000-8000-000000000117_4",
+      "session_id": "00000000-0000-4000-8000-000000000117",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 73,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794337200,
+      "distinct_id": "00000000-0000-4000-8000-000000000518",
+      "$insert_id": "00000000-0000-4000-8000-000000000118_1",
+      "session_id": "00000000-0000-4000-8000-000000000118",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794337204,
+      "distinct_id": "00000000-0000-4000-8000-000000000518",
+      "$insert_id": "00000000-0000-4000-8000-000000000118_2",
+      "session_id": "00000000-0000-4000-8000-000000000118",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794337300,
+      "distinct_id": "00000000-0000-4000-8000-000000000518",
+      "$insert_id": "00000000-0000-4000-8000-000000000118_3",
+      "session_id": "00000000-0000-4000-8000-000000000118",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 100,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794339000,
+      "distinct_id": "00000000-0000-4000-8000-000000000519",
+      "$insert_id": "00000000-0000-4000-8000-000000000119_1",
+      "session_id": "00000000-0000-4000-8000-000000000119",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794339004,
+      "distinct_id": "00000000-0000-4000-8000-000000000519",
+      "$insert_id": "00000000-0000-4000-8000-000000000119_2",
+      "session_id": "00000000-0000-4000-8000-000000000119",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794339077,
+      "distinct_id": "00000000-0000-4000-8000-000000000519",
+      "$insert_id": "00000000-0000-4000-8000-000000000119_3",
+      "session_id": "00000000-0000-4000-8000-000000000119",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 77,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794340800,
+      "distinct_id": "00000000-0000-4000-8000-000000000520",
+      "$insert_id": "00000000-0000-4000-8000-000000000120_1",
+      "session_id": "00000000-0000-4000-8000-000000000120",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794340804,
+      "distinct_id": "00000000-0000-4000-8000-000000000520",
+      "$insert_id": "00000000-0000-4000-8000-000000000120_2",
+      "session_id": "00000000-0000-4000-8000-000000000120",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794340821,
+      "distinct_id": "00000000-0000-4000-8000-000000000520",
+      "$insert_id": "00000000-0000-4000-8000-000000000120_3",
+      "session_id": "00000000-0000-4000-8000-000000000120",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794340840,
+      "distinct_id": "00000000-0000-4000-8000-000000000520",
+      "$insert_id": "00000000-0000-4000-8000-000000000120_4",
+      "session_id": "00000000-0000-4000-8000-000000000120",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 40,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794340904,
+      "distinct_id": "00000000-0000-4000-8000-000000000520",
+      "$insert_id": "00000000-0000-4000-8000-000000000120_5",
+      "session_id": "00000000-0000-4000-8000-000000000120",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 104,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794342600,
+      "distinct_id": "00000000-0000-4000-8000-000000000521",
+      "$insert_id": "00000000-0000-4000-8000-000000000121_1",
+      "session_id": "00000000-0000-4000-8000-000000000121",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794342604,
+      "distinct_id": "00000000-0000-4000-8000-000000000521",
+      "$insert_id": "00000000-0000-4000-8000-000000000121_2",
+      "session_id": "00000000-0000-4000-8000-000000000121",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794342621,
+      "distinct_id": "00000000-0000-4000-8000-000000000521",
+      "$insert_id": "00000000-0000-4000-8000-000000000121_3",
+      "session_id": "00000000-0000-4000-8000-000000000121",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794342640,
+      "distinct_id": "00000000-0000-4000-8000-000000000521",
+      "$insert_id": "00000000-0000-4000-8000-000000000121_4",
+      "session_id": "00000000-0000-4000-8000-000000000121",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 40,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794342681,
+      "distinct_id": "00000000-0000-4000-8000-000000000521",
+      "$insert_id": "00000000-0000-4000-8000-000000000121_5",
+      "session_id": "00000000-0000-4000-8000-000000000121",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 81,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794344400,
+      "distinct_id": "00000000-0000-4000-8000-000000000522",
+      "$insert_id": "00000000-0000-4000-8000-000000000122_1",
+      "session_id": "00000000-0000-4000-8000-000000000122",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794344404,
+      "distinct_id": "00000000-0000-4000-8000-000000000522",
+      "$insert_id": "00000000-0000-4000-8000-000000000122_2",
+      "session_id": "00000000-0000-4000-8000-000000000122",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794344441,
+      "distinct_id": "00000000-0000-4000-8000-000000000522",
+      "$insert_id": "00000000-0000-4000-8000-000000000122_3",
+      "session_id": "00000000-0000-4000-8000-000000000122",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 41,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794344508,
+      "distinct_id": "00000000-0000-4000-8000-000000000522",
+      "$insert_id": "00000000-0000-4000-8000-000000000122_4",
+      "session_id": "00000000-0000-4000-8000-000000000122",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 108,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794346200,
+      "distinct_id": "00000000-0000-4000-8000-000000000523",
+      "$insert_id": "00000000-0000-4000-8000-000000000123_1",
+      "session_id": "00000000-0000-4000-8000-000000000123",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794346204,
+      "distinct_id": "00000000-0000-4000-8000-000000000523",
+      "$insert_id": "00000000-0000-4000-8000-000000000123_2",
+      "session_id": "00000000-0000-4000-8000-000000000123",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794346241,
+      "distinct_id": "00000000-0000-4000-8000-000000000523",
+      "$insert_id": "00000000-0000-4000-8000-000000000123_3",
+      "session_id": "00000000-0000-4000-8000-000000000123",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 41,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794346285,
+      "distinct_id": "00000000-0000-4000-8000-000000000523",
+      "$insert_id": "00000000-0000-4000-8000-000000000123_4",
+      "session_id": "00000000-0000-4000-8000-000000000123",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 85,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794348000,
+      "distinct_id": "00000000-0000-4000-8000-000000000524",
+      "$insert_id": "00000000-0000-4000-8000-000000000124_1",
+      "session_id": "00000000-0000-4000-8000-000000000124",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794348004,
+      "distinct_id": "00000000-0000-4000-8000-000000000524",
+      "$insert_id": "00000000-0000-4000-8000-000000000124_2",
+      "session_id": "00000000-0000-4000-8000-000000000124",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794349800,
+      "distinct_id": "00000000-0000-4000-8000-000000000525",
+      "$insert_id": "00000000-0000-4000-8000-000000000125_1",
+      "session_id": "00000000-0000-4000-8000-000000000125",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794349804,
+      "distinct_id": "00000000-0000-4000-8000-000000000525",
+      "$insert_id": "00000000-0000-4000-8000-000000000125_2",
+      "session_id": "00000000-0000-4000-8000-000000000125",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794349889,
+      "distinct_id": "00000000-0000-4000-8000-000000000525",
+      "$insert_id": "00000000-0000-4000-8000-000000000125_3",
+      "session_id": "00000000-0000-4000-8000-000000000125",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 89,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794351600,
+      "distinct_id": "00000000-0000-4000-8000-000000000526",
+      "$insert_id": "00000000-0000-4000-8000-000000000126_1",
+      "session_id": "00000000-0000-4000-8000-000000000126",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794351604,
+      "distinct_id": "00000000-0000-4000-8000-000000000526",
+      "$insert_id": "00000000-0000-4000-8000-000000000126_2",
+      "session_id": "00000000-0000-4000-8000-000000000126",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794351643,
+      "distinct_id": "00000000-0000-4000-8000-000000000526",
+      "$insert_id": "00000000-0000-4000-8000-000000000126_3",
+      "session_id": "00000000-0000-4000-8000-000000000126",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 43,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794353400,
+      "distinct_id": "00000000-0000-4000-8000-000000000527",
+      "$insert_id": "00000000-0000-4000-8000-000000000127_1",
+      "session_id": "00000000-0000-4000-8000-000000000127",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794353404,
+      "distinct_id": "00000000-0000-4000-8000-000000000527",
+      "$insert_id": "00000000-0000-4000-8000-000000000127_2",
+      "session_id": "00000000-0000-4000-8000-000000000127",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794353443,
+      "distinct_id": "00000000-0000-4000-8000-000000000527",
+      "$insert_id": "00000000-0000-4000-8000-000000000127_3",
+      "session_id": "00000000-0000-4000-8000-000000000127",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 43,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794353493,
+      "distinct_id": "00000000-0000-4000-8000-000000000527",
+      "$insert_id": "00000000-0000-4000-8000-000000000127_4",
+      "session_id": "00000000-0000-4000-8000-000000000127",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 93,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794355200,
+      "distinct_id": "00000000-0000-4000-8000-000000000528",
+      "$insert_id": "00000000-0000-4000-8000-000000000128_1",
+      "session_id": "00000000-0000-4000-8000-000000000128",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794355204,
+      "distinct_id": "00000000-0000-4000-8000-000000000528",
+      "$insert_id": "00000000-0000-4000-8000-000000000128_2",
+      "session_id": "00000000-0000-4000-8000-000000000128",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794355244,
+      "distinct_id": "00000000-0000-4000-8000-000000000528",
+      "$insert_id": "00000000-0000-4000-8000-000000000128_3",
+      "session_id": "00000000-0000-4000-8000-000000000128",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 44,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794357000,
+      "distinct_id": "00000000-0000-4000-8000-000000000529",
+      "$insert_id": "00000000-0000-4000-8000-000000000129_1",
+      "session_id": "00000000-0000-4000-8000-000000000129",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794357004,
+      "distinct_id": "00000000-0000-4000-8000-000000000529",
+      "$insert_id": "00000000-0000-4000-8000-000000000129_2",
+      "session_id": "00000000-0000-4000-8000-000000000129",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794357044,
+      "distinct_id": "00000000-0000-4000-8000-000000000529",
+      "$insert_id": "00000000-0000-4000-8000-000000000129_3",
+      "session_id": "00000000-0000-4000-8000-000000000129",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 44,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794357097,
+      "distinct_id": "00000000-0000-4000-8000-000000000529",
+      "$insert_id": "00000000-0000-4000-8000-000000000129_4",
+      "session_id": "00000000-0000-4000-8000-000000000129",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 97,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794358800,
+      "distinct_id": "00000000-0000-4000-8000-000000000530",
+      "$insert_id": "00000000-0000-4000-8000-000000000130_1",
+      "session_id": "00000000-0000-4000-8000-000000000130",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794358804,
+      "distinct_id": "00000000-0000-4000-8000-000000000530",
+      "$insert_id": "00000000-0000-4000-8000-000000000130_2",
+      "session_id": "00000000-0000-4000-8000-000000000130",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794358821,
+      "distinct_id": "00000000-0000-4000-8000-000000000530",
+      "$insert_id": "00000000-0000-4000-8000-000000000130_3",
+      "session_id": "00000000-0000-4000-8000-000000000130",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794360600,
+      "distinct_id": "00000000-0000-4000-8000-000000000531",
+      "$insert_id": "00000000-0000-4000-8000-000000000131_1",
+      "session_id": "00000000-0000-4000-8000-000000000131",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794360604,
+      "distinct_id": "00000000-0000-4000-8000-000000000531",
+      "$insert_id": "00000000-0000-4000-8000-000000000131_2",
+      "session_id": "00000000-0000-4000-8000-000000000131",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794360621,
+      "distinct_id": "00000000-0000-4000-8000-000000000531",
+      "$insert_id": "00000000-0000-4000-8000-000000000131_3",
+      "session_id": "00000000-0000-4000-8000-000000000131",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794360701,
+      "distinct_id": "00000000-0000-4000-8000-000000000531",
+      "$insert_id": "00000000-0000-4000-8000-000000000131_4",
+      "session_id": "00000000-0000-4000-8000-000000000131",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 101,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794362400,
+      "distinct_id": "00000000-0000-4000-8000-000000000532",
+      "$insert_id": "00000000-0000-4000-8000-000000000132_1",
+      "session_id": "00000000-0000-4000-8000-000000000132",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794362404,
+      "distinct_id": "00000000-0000-4000-8000-000000000532",
+      "$insert_id": "00000000-0000-4000-8000-000000000132_2",
+      "session_id": "00000000-0000-4000-8000-000000000132",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794362446,
+      "distinct_id": "00000000-0000-4000-8000-000000000532",
+      "$insert_id": "00000000-0000-4000-8000-000000000132_3",
+      "session_id": "00000000-0000-4000-8000-000000000132",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 46,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794364200,
+      "distinct_id": "00000000-0000-4000-8000-000000000533",
+      "$insert_id": "00000000-0000-4000-8000-000000000133_1",
+      "session_id": "00000000-0000-4000-8000-000000000133",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794364204,
+      "distinct_id": "00000000-0000-4000-8000-000000000533",
+      "$insert_id": "00000000-0000-4000-8000-000000000133_2",
+      "session_id": "00000000-0000-4000-8000-000000000133",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794364246,
+      "distinct_id": "00000000-0000-4000-8000-000000000533",
+      "$insert_id": "00000000-0000-4000-8000-000000000133_3",
+      "session_id": "00000000-0000-4000-8000-000000000133",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 46,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_accepted",
+    "properties": {
+      "time": 1794364305,
+      "distinct_id": "00000000-0000-4000-8000-000000000533",
+      "$insert_id": "00000000-0000-4000-8000-000000000133_4",
+      "session_id": "00000000-0000-4000-8000-000000000133",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 105,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794366000,
+      "distinct_id": "00000000-0000-4000-8000-000000000534",
+      "$insert_id": "00000000-0000-4000-8000-000000000134_1",
+      "session_id": "00000000-0000-4000-8000-000000000134",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794366004,
+      "distinct_id": "00000000-0000-4000-8000-000000000534",
+      "$insert_id": "00000000-0000-4000-8000-000000000134_2",
+      "session_id": "00000000-0000-4000-8000-000000000134",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794366047,
+      "distinct_id": "00000000-0000-4000-8000-000000000534",
+      "$insert_id": "00000000-0000-4000-8000-000000000134_3",
+      "session_id": "00000000-0000-4000-8000-000000000134",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 47,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794367800,
+      "distinct_id": "00000000-0000-4000-8000-000000000535",
+      "$insert_id": "00000000-0000-4000-8000-000000000135_1",
+      "session_id": "00000000-0000-4000-8000-000000000135",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794367804,
+      "distinct_id": "00000000-0000-4000-8000-000000000535",
+      "$insert_id": "00000000-0000-4000-8000-000000000135_2",
+      "session_id": "00000000-0000-4000-8000-000000000135",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794367847,
+      "distinct_id": "00000000-0000-4000-8000-000000000535",
+      "$insert_id": "00000000-0000-4000-8000-000000000135_3",
+      "session_id": "00000000-0000-4000-8000-000000000135",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 47,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794369600,
+      "distinct_id": "00000000-0000-4000-8000-000000000536",
+      "$insert_id": "00000000-0000-4000-8000-000000000136_1",
+      "session_id": "00000000-0000-4000-8000-000000000136",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794369604,
+      "distinct_id": "00000000-0000-4000-8000-000000000536",
+      "$insert_id": "00000000-0000-4000-8000-000000000136_2",
+      "session_id": "00000000-0000-4000-8000-000000000136",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794371400,
+      "distinct_id": "00000000-0000-4000-8000-000000000537",
+      "$insert_id": "00000000-0000-4000-8000-000000000137_1",
+      "session_id": "00000000-0000-4000-8000-000000000137",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794371404,
+      "distinct_id": "00000000-0000-4000-8000-000000000537",
+      "$insert_id": "00000000-0000-4000-8000-000000000137_2",
+      "session_id": "00000000-0000-4000-8000-000000000137",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794373200,
+      "distinct_id": "00000000-0000-4000-8000-000000000538",
+      "$insert_id": "00000000-0000-4000-8000-000000000138_1",
+      "session_id": "00000000-0000-4000-8000-000000000138",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794373204,
+      "distinct_id": "00000000-0000-4000-8000-000000000538",
+      "$insert_id": "00000000-0000-4000-8000-000000000138_2",
+      "session_id": "00000000-0000-4000-8000-000000000138",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794373249,
+      "distinct_id": "00000000-0000-4000-8000-000000000538",
+      "$insert_id": "00000000-0000-4000-8000-000000000138_3",
+      "session_id": "00000000-0000-4000-8000-000000000138",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 49,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794375000,
+      "distinct_id": "00000000-0000-4000-8000-000000000539",
+      "$insert_id": "00000000-0000-4000-8000-000000000139_1",
+      "session_id": "00000000-0000-4000-8000-000000000139",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794375004,
+      "distinct_id": "00000000-0000-4000-8000-000000000539",
+      "$insert_id": "00000000-0000-4000-8000-000000000139_2",
+      "session_id": "00000000-0000-4000-8000-000000000139",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794375049,
+      "distinct_id": "00000000-0000-4000-8000-000000000539",
+      "$insert_id": "00000000-0000-4000-8000-000000000139_3",
+      "session_id": "00000000-0000-4000-8000-000000000139",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 49,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794376800,
+      "distinct_id": "00000000-0000-4000-8000-000000000540",
+      "$insert_id": "00000000-0000-4000-8000-000000000140_1",
+      "session_id": "00000000-0000-4000-8000-000000000140",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794376804,
+      "distinct_id": "00000000-0000-4000-8000-000000000540",
+      "$insert_id": "00000000-0000-4000-8000-000000000140_2",
+      "session_id": "00000000-0000-4000-8000-000000000140",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794376821,
+      "distinct_id": "00000000-0000-4000-8000-000000000540",
+      "$insert_id": "00000000-0000-4000-8000-000000000140_3",
+      "session_id": "00000000-0000-4000-8000-000000000140",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794376850,
+      "distinct_id": "00000000-0000-4000-8000-000000000540",
+      "$insert_id": "00000000-0000-4000-8000-000000000140_4",
+      "session_id": "00000000-0000-4000-8000-000000000140",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 50,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794378600,
+      "distinct_id": "00000000-0000-4000-8000-000000000541",
+      "$insert_id": "00000000-0000-4000-8000-000000000141_1",
+      "session_id": "00000000-0000-4000-8000-000000000141",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794378604,
+      "distinct_id": "00000000-0000-4000-8000-000000000541",
+      "$insert_id": "00000000-0000-4000-8000-000000000141_2",
+      "session_id": "00000000-0000-4000-8000-000000000141",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_regenerated",
+    "properties": {
+      "time": 1794378621,
+      "distinct_id": "00000000-0000-4000-8000-000000000541",
+      "$insert_id": "00000000-0000-4000-8000-000000000141_3",
+      "session_id": "00000000-0000-4000-8000-000000000141",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 21,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_edited",
+    "properties": {
+      "time": 1794378650,
+      "distinct_id": "00000000-0000-4000-8000-000000000541",
+      "$insert_id": "00000000-0000-4000-8000-000000000141_4",
+      "session_id": "00000000-0000-4000-8000-000000000141",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 50,
+      "attempt": 2,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794380400,
+      "distinct_id": "00000000-0000-4000-8000-000000000542",
+      "$insert_id": "00000000-0000-4000-8000-000000000142_1",
+      "session_id": "00000000-0000-4000-8000-000000000142",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794380404,
+      "distinct_id": "00000000-0000-4000-8000-000000000542",
+      "$insert_id": "00000000-0000-4000-8000-000000000142_2",
+      "session_id": "00000000-0000-4000-8000-000000000142",
+      "variant": "plain",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794382200,
+      "distinct_id": "00000000-0000-4000-8000-000000000543",
+      "$insert_id": "00000000-0000-4000-8000-000000000143_1",
+      "session_id": "00000000-0000-4000-8000-000000000143",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "draft_generated",
+    "properties": {
+      "time": 1794382204,
+      "distinct_id": "00000000-0000-4000-8000-000000000543",
+      "$insert_id": "00000000-0000-4000-8000-000000000143_2",
+      "session_id": "00000000-0000-4000-8000-000000000143",
+      "variant": "guided",
+      "scenario": "launch",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 4,
+      "attempt": 1,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794384000,
+      "distinct_id": "00000000-0000-4000-8000-000000000544",
+      "$insert_id": "00000000-0000-4000-8000-000000000144_1",
+      "session_id": "00000000-0000-4000-8000-000000000144",
+      "variant": "plain",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794385800,
+      "distinct_id": "00000000-0000-4000-8000-000000000545",
+      "$insert_id": "00000000-0000-4000-8000-000000000145_1",
+      "session_id": "00000000-0000-4000-8000-000000000145",
+      "variant": "guided",
+      "scenario": "delayed",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794387600,
+      "distinct_id": "00000000-0000-4000-8000-000000000546",
+      "$insert_id": "00000000-0000-4000-8000-000000000146_1",
+      "session_id": "00000000-0000-4000-8000-000000000146",
+      "variant": "plain",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  },
+  {
+    "event": "brief_submitted",
+    "properties": {
+      "time": 1794389400,
+      "distinct_id": "00000000-0000-4000-8000-000000000547",
+      "$insert_id": "00000000-0000-4000-8000-000000000147_1",
+      "session_id": "00000000-0000-4000-8000-000000000147",
+      "variant": "guided",
+      "scenario": "notice",
+      "traffic_type": "synthetic_fixture",
+      "engine": "fixture",
+      "elapsed_seconds": 0,
+      "attempt": 0,
+      "schema_version": 1
+    }
+  }
+]

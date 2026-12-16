@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "02797c264fef19b8e070",
+  "position": {
+    "x": 28,
+    "y": 138,
+    "width": 1200,
+    "height": 49,
+    "z": 3
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "02  /  Find the task that breaks the shortlist",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "26px",
+                      "color": "#202823"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

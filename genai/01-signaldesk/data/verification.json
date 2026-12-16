@@ -1,0 +1,78 @@
+{
+  "pinned": {
+    "status": "success",
+    "counts": {
+      "input": 16,
+      "eligible": 16,
+      "themes": 4,
+      "grouped": 9,
+      "unclustered": 7,
+      "ambiguous": 0,
+      "excluded": {
+        "invalid": 0,
+        "sensitive": 0,
+        "repeatedRow": 0
+      }
+    }
+  },
+  "weekly_read_only": {
+    "status": "success",
+    "counts": {
+      "input": 65,
+      "eligible": 63,
+      "themes": 1,
+      "grouped": 2,
+      "unclustered": 61,
+      "ambiguous": 0,
+      "excluded": {
+        "invalid": 0,
+        "sensitive": 2,
+        "repeatedRow": 0
+      }
+    }
+  },
+  "qwen": {
+    "status": "success",
+    "counts": {
+      "input": 16,
+      "eligible": 16,
+      "themes": 4,
+      "grouped": 9,
+      "unclustered": 7,
+      "ambiguous": 0,
+      "excluded": {
+        "invalid": 0,
+        "sensitive": 0,
+        "repeatedRow": 0
+      }
+    },
+    "annotation": {
+      "mode": "Model suggestion — unverified; review required",
+      "text": "Investigate the potential issues with sticky notes being blocked in the workflow editor."
+    },
+    "raw_model_response": "Investigate the potential issues with sticky notes being blocked in the workflow editor."
+  },
+  "smollm_echo_rejected": {
+    "status": "success",
+    "counts": {
+      "input": 16,
+      "eligible": 16,
+      "themes": 4,
+      "grouped": 9,
+      "unclustered": 7,
+      "ambiguous": 0,
+      "excluded": {
+        "invalid": 0,
+        "sensitive": 0,
+        "repeatedRow": 0
+      }
+    },
+    "annotation": {
+      "mode": "Model unavailable or output outside bounds; rules-only fallback",
+      "text": null
+    },
+    "raw_model_response": "\"Google Sheets operations hang without an error\""
+  },
+  "runtime": "n8n 2.50.14; Qwen2.5 0.5B Q4_K_M and SmolLM2 135M Q4_K_M via local node-llama-cpp 3.22.4",
+  "scope": "Observed prototype verification, not a model quality benchmark. No outputs posted."
+}

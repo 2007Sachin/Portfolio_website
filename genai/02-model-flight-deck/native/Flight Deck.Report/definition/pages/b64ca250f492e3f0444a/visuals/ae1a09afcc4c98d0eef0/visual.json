@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ae1a09afcc4c98d0eef0",
+  "position": {
+    "x": 26,
+    "y": 54,
+    "width": 1210,
+    "height": 80,
+    "z": 2
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Model Flight Deck",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "52px",
+                      "color": "#202823"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

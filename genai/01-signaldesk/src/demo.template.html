@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignalDesk — evidence-to-backlog demo</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4eb;--ink:#16261d;--muted:#526258;--line:#c8cec1;--green:#ceee73;--white:#fffefa;--dark:#1d3226}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--paper);color:var(--ink)}.shell{max-width:1170px;margin:auto;padding:0 36px}.header{border-bottom:1px solid var(--line);padding:18px 0}.header .shell{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;letter-spacing:-.06em;font-weight:765}.brand i{width:12px;height:12px;display:inline-block;background:var(--dark);border-radius:50%;outline:3px solid #c9df8d;margin-right:10px}.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:var(--muted)}.intro{padding:55px 0 30px;display:grid;grid-template-columns:3fr 2fr;gap:55px;align-items:end}h1,h2,h3,p{margin:0}h1{font:650 clamp(48px,7.2vw,91px)/.96 Georgia,serif;letter-spacing:-.07em;margin-top:13px;max-width:740px}.intro p{max-width:360px;color:var(--muted);font-size:17px}.intro p strong{color:var(--ink)}.flow{display:flex;gap:10px;flex-wrap:wrap;padding:0 0 25px}.flow span{background:#e8ebde;border:1px solid var(--line);padding:5px 11px;border-radius:5px;font-size:12px;font-weight:670}.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--dark);color:var(--white);border-radius:9px;margin-bottom:33px}.stat{padding:18px 24px;border-left:1px solid #4a5b4f}.stat:first-child{border-left:0}.stat b{display:block;font-family:Georgia,serif;font-size:39px;color:var(--green);line-height:1.1}.stat span{font-size:13px;color:#e7ede5}.board{display:grid;grid-template-columns:1fr 1.55fr;gap:14px;align-items:start;margin-bottom:23px}.board h2{font-size:18px;font-weight:750;letter-spacing:-.03em}.panel,.list{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:17px}.list .label{margin-bottom:10px}.item{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border:1px solid transparent;background:transparent;color:var(--ink);border-radius:5px;padding:9px 8px;font:inherit;font-size:14px;gap:7px;cursor:pointer}.item+.item{margin-top:3px}.item[aria-pressed=true]{background:#e8f0d5;border-color:#a8bc82;font-weight:700}.pill{border-radius:18px;background:#eaf0e0;padding:1px 8px;font-size:12px;font-weight:720;white-space:nowrap}.panel header{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:10px}.panel ol{margin:0;padding:0;list-style:none}.panel li{padding:7px 0;border-top:1px solid #e1e6da;font-size:13px}.panel li a{font-weight:760;color:#285a42;margin-right:.5em}.next{background:#e8ebde;border-left:3px solid #709d67;padding:10px 12px;margin-top:10px;border-radius:3px;font-size:13px}.next strong{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button.action{font:650 12px system-ui;border-radius:5px;padding:7px 11px;background:var(--green);color:var(--ink);border:1px solid #738a53;cursor:pointer}button.secondary{background:var(--white);border-color:var(--line)}.footer{color:var(--muted);font-size:12px;padding:0 0 26px;display:flex;gap:18px;flex-wrap:wrap}.footer a{color:#285a42}button:focus-visible,a:focus-visible{outline:2px solid #285a42;outline-offset:3px}.status{font-size:12px;margin-top:8px;color:#36563e}
+@media(max-width:730px){.shell{padding:0 18px}.intro{grid-template-columns:1fr;gap:17px;padding:34px 0 24px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:12px;border-top:1px solid #4a5b4f}.stat b{font-size:35px}.board{grid-template-columns:1fr}}
+</style></head><body>
+<div class="header"><div class="shell"><div class="brand"><i aria-hidden="true"></i>SignalDesk</div><div class="label">Portfolio prototype / 01</div></div></div>
+<main class="shell">
+<section class="intro"><div><div class="label">Product operations · n8n workflow</div><h1>From noisy issues to next steps.</h1></div><p>Open-source reports often describe the same symptom in different words. <strong>SignalDesk gives a product team a short, source-linked review queue.</strong> The reviewer decides what to investigate.</p></section>
+<div class="flow" aria-label="Workflow stages"><span>01 · Read issues</span><span>02 · Group symptoms</span><span>03 · Attach evidence</span><span>04 · Review</span></div>
+<section class="stats" aria-label="Sample results"><div class="stat"><b id="eligible"></b><span>Issue reports</span></div><div class="stat"><b id="themes"></b><span>Recurring themes</span></div><div class="stat"><b id="grouped"></b><span>Reports in themes</span></div><div class="stat"><b id="unclustered"></b><span>Not merged</span></div></section>
+<div class="board">
+<section class="list" aria-label="Themes"><div class="label">Review queue</div><div id="choices"></div></section>
+<section class="panel" aria-live="polite"><header><h2 id="title"></h2><span class="pill" id="area"></span></header><ol id="reports"></ol><div class="next"><strong>Suggested next step</strong><span id="next"></span></div><div class="actions"><button id="review" class="action">Mark reviewed in demo</button><button id="unreview" class="action secondary">Clear review</button></div><p id="status" class="status" role="status"></p></section>
+</div>
+<div class="footer"><span>Paraphrased historical sample · Rules baseline · Review state stays in this tab.</span><a href="WEEKLY_BRIEF.md">Open text brief</a><a href="https://github.com/n8n-io/n8n/issues" target="_blank" rel="noopener noreferrer">Source repository</a></div>
+</main>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('payload').textContent), id=(x)=>document.getElementById(x);
+for(const k of ['eligible','themes','grouped','unclustered']) id(k).textContent=data.counts[k];
+const themes=[...data.themes,{key:'held-out',title:'Unclustered reports',area:'Human triage',count:data.singletons.length,reports:data.singletons,next:'Review these separately. Shared node names alone are not enough evidence to merge reports.'}];
+const reviewed=new Set(), buttons=[];
+let current=0;
+function render() {
+ const t=themes[current];
+ id('title').textContent=t.title;id('area').textContent=t.area;id('next').textContent=t.next;
+ id('reports').replaceChildren(...t.reports.map(r=>{
+  const li=document.createElement('li'), a=document.createElement('a');
+  a.href=r.source;a.textContent='#'+r.number;a.target='_blank';a.rel='noopener noreferrer';
+  li.append(a, document.createTextNode(r.title));return li;
+ }));
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current));
+ id('status').textContent=reviewed.has(t.key)?'Reviewed in this demo. Nothing was sent.':'Awaiting review · This report has not been posted.';
+ id('review').disabled=reviewed.has(t.key);id('unreview').disabled=!reviewed.has(t.key);
+}
+for(const [i,t] of themes.entries()) {
+ const b=document.createElement('button'),label=document.createElement('span'), count=document.createElement('span');
+ b.type='button';b.className='item';label.textContent=t.title;count.className='pill';count.textContent=t.count;
+ b.append(label,count);b.addEventListener('click',()=>{current=i;render()});id('choices').append(b);buttons.push(b);
+}
+id('review').onclick=()=>{reviewed.add(themes[current].key);render()};
+id('unreview').onclick=()=>{reviewed.delete(themes[current].key);render()};
+render();
+</script></body></html>

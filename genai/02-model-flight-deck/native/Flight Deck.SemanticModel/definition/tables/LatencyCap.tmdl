@@ -1,0 +1,16 @@
+table LatencyCap
+
+	column 'Value'
+		dataType: int64
+		sourceColumn: Value
+		summarizeBy: none
+
+	partition LatencyCap = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("LdLJkcMwEAPAhPbB4c1YXM4/jWUP/YBf0ypLwOcT379PvWk3/WbczJt1s2/OTRQ/LsNpuA3H4Tqch/sAgqhEzWcTlahEJSpRiUpUohGNaPl3iEY0ohGNaEQjOtGJTvR8A6ITnehEJzoxiEEMYhAjX5oYxCAGMYhJTGISk5jEzO9ETGISk1jEIhaxiEUsYuWnJRaxiE1sYhOb2MQmNrGzDWIThzjEIQ5xiEMc4hAnC3wNZoUlOyxZYskWS9ZYsseSRZZssmSVJe2v/rRvAG8BbwJvA28EbwVvBrmDuEP4/gM=", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"Value"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"Value", Int64.Type}}, "en-US")
+				in
+				    Typed

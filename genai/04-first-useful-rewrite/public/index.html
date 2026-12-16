@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Useful Rewrite · Experiment Lab</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.mjs"></script></head>
+<body>
+<header class="top"><div class="wrap mast"><a href="/" class="brand"><span class="mark" aria-hidden="true">↬</span> First Useful Rewrite</a><span class="env"><i></i> LOCAL EXPERIMENT LAB</span></div></header>
+<main class="wrap main">
+<section class="hero">
+<div><p class="eyebrow">PRODUCT ANALYTICS · ACTIVATION EXPERIMENT</p><h1>When is a draft<br><em>good enough to use?</em></h1><p>Compare a blank brief with a guided one. Rewrite a sample message, decide if you’d use it, and see the funnel your actions create.</p></div>
+<div class="hero-note"><span class="eyebrow">THE DECISION</span><b>Keep the extra fields only if they get users to a usable draft sooner.</b><small>The win is an accepted draft, not a generated one.</small></div>
+</section>
+<nav class="tabs" aria-label="Project views"><button id="workspaceTab" aria-pressed="true">Try the prototype</button><button id="measurementTab" aria-pressed="false">Measurement preview</button></nav>
+<section id="workspace">
+<div class="workspace-grid">
+<div class="card"><div class="section-bar"><div><span class="eyebrow">01 / BRIEF</span><h2>What should we rewrite?</h2></div><span class="chip" id="engineBadge">Fixture mode</span></div>
+<form id="briefForm">
+<label for="scenario">Sample brief</label><select id="scenario"><option value="launch">Launch update · Beta testers</option><option value="delayed">Delivery update · Customer</option><option value="notice">Maintenance notice · Internal team</option></select>
+<fieldset id="variants"><legend>Brief format</legend><div class="radios"><label><input checked type="radio" name="format" value="plain"> Blank prompt</label><label><input type="radio" name="format" value="guided"> Guided brief</label></div></fieldset>
+<label for="brief">Source message</label><textarea id="brief" rows="5" maxlength="2500" required></textarea>
+<div id="guidance" hidden><label for="audience">Audience</label><input id="audience" maxlength="180"><label for="goal">Goal</label><input id="goal" maxlength="180"><label for="constraint">Must keep / avoid</label><input id="constraint" maxlength="180"></div>
+<p class="hint" id="modeNote">This offline demo uses fixed sample drafts. Source fields are read-only; you can always edit the resulting draft.</p>
+<label id="modeSelect" hidden><input type="checkbox" id="modelOpt"> Enable configured local model</label>
+<div class="actions"><button class="primary" id="generate" type="submit">Generate draft <span aria-hidden="true">↗</span></button><button id="reset" class="secondary" type="button">Reset session</button></div>
+</form></div>
+<div class="card output"><div class="section-bar"><div><span class="eyebrow">02 / REVIEW</span><h2>Would you use it?</h2></div><span id="statusChip" class="chip">Awaiting a brief</span></div>
+<div id="empty" class="empty"><span aria-hidden="true">✦</span><b>Your draft will appear here</b><p>Generate first, then edit the wording or accept it as is. Edits are optional.</p></div>
+<div id="review" hidden><label for="draft">Editable draft</label><textarea id="draft" rows="10" maxlength="5000"></textarea><div class="actions"><button class="primary" id="accept">Accept draft</button><button class="secondary" id="regen">Regenerate</button></div></div>
+<p id="stateMessage" class="hint" role="status" aria-live="polite"></p>
+</div></div>
+<div class="card log"><div class="section-bar"><div><span class="eyebrow">03 / TELEMETRY</span><h2>Event inspector</h2></div><button class="secondary" id="export" disabled>Export QA JSON</button></div>
+<p class="hint">Anonymous event metadata only. This demo does not transmit analytics, text, or drafts.</p><ol id="events"><li class="muted">No events in this session yet.</li></ol>
+</div>
+</section>
+<section id="measurement" hidden>
+<div class="card experiment"><div class="section-bar"><div><span class="eyebrow">ACTIVATION · MIXPANEL REPORT DESIGN</span><h2>Accepted by the user</h2></div><span class="chip plum">Synthetic data only</span></div>
+<p class="hint large">A local preview of the proposed board, not a Mixpanel screenshot. The fixture encodes a difference to test the report; it cannot show that the guided brief works better.</p>
+<div class="legend"><span class="key guided">Guided brief</span><span class="key plain">Blank prompt</span></div>
+<div class="funnel" id="report"></div>
+<div class="report-foot"><p><b>Primary outcome:</b> share of submitted briefs accepted within 20 minutes. An edit isn’t required.</p><p><b>Guardrails:</b> median time among accepted sessions, regeneration, and brief-start to submission in a consented study.</p></div></div>
+</section>
+<footer>PRIVATE PORTFOLIO BUILD <span>·</span> WORKING PROTOTYPE + MEASUREMENT DESIGN</footer>
+</main>
+</body></html>

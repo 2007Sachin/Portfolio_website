@@ -1,0 +1,19 @@
+# Private Mixpanel test workspace
+Create or select a dedicated test project, separate from real product analytics. An Owner/Admin service account on that project, project ID, and region are needed for the included importer. Store the credentials as local environment secrets, not in a browser bundle, chat, screenshots, or commit. Sign-in email is not an ingestion credential.
+
+## Payload, contract, and private import
+- Events: `brief_submitted` once per submitted session; `draft_generated` on first successful output; `draft_regenerated` on each successfully replaced output; `draft_edited` on the first nonempty changed draft; `draft_accepted` only on explicit acceptance of a nonempty draft; `generation_failed` on failed output.
+- Context: coarse allowlisted scenario, variant, QA/fixture/consenting status, engine, duration since submission, attempt count, schema version, random IDs, stable per-event dedupe ID, and integer Unix time. No text, account identifiers, cookies, URLs, page replay, or browser analytics SDK.
+- Validate: `node mixpanel-import.mjs data/synthetic-events.json`. This makes no network request and reports the expected counts.
+- For an explicitly approved ingestion into your verified private test project only: set `MIXPANEL_PROJECT_ID`, `MIXPANEL_SERVICE_USER`, `MIXPANEL_SERVICE_PASSWORD`, `MIXPANEL_REGION` (US, EU or IN), and `MIXPANEL_ALLOW_DEMO_IMPORT=yes`, then run `node mixpanel-import.mjs data/synthetic-events.json --send`. Use `--send` only after confirming the exact project. The script aborts on mixed traffic and on any unexpected response. A strict validation error may be partial; inspect the project before retrying. The test batch includes one distinct ID per synthetic session, and fixed `$insert_id` values support retry deduplication. The script refuses consenting-user data outright.
+
+## Native board recipe
+Create a private board called **First Useful Rewrite | Sandbox**. For the fixture, filter all reports to `traffic_type = synthetic_fixture`, `engine = fixture`, and 10 November 2026 UTC (adjust the date to include those timestamps if the project displays another timezone).
+1. **First usable draft**: Funnels report. Select `brief_submitted → draft_generated → draft_accepted` in order, set the conversion window to 20 minutes, and break down by `variant`. Hold `session_id` constant for all steps if analysing any data with multiple sessions per ID. Select unique users for this fixture: there is exactly one session per ID, so the counts match the preview. Expect blank 24→22→12 and guided 24→22→17. For future multi-session data, verify session counting against an independent rollup rather than referring to unique-user counts as session counts.
+2. **Time to accept**: Insights over `draft_accepted`, break down by variant, aggregate median of `elapsed_seconds` (seconds). For the fixture expect 86s and 73s. On future data use an `elapsed_seconds ≤ 1200` filter to align this view with the funnel; results apply to accepting sessions only.
+3. **Editing path**: Separate Funnels report with `brief_submitted → draft_generated → draft_edited → draft_accepted`. Do not insert `draft_edited` into the main success funnel. Expect 8 blank and 11 guided acceptors with an edit in the fixture.
+4. **Generation reliability**: Show `generation_failed` and `draft_regenerated` events by variant and by engine. Use rates over submitted sessions when comparing cohorts; raw counts differ with volume. The fixture has no failures.
+
+Verify event names/properties in Events and reconcile all absolute counts before capturing a native screenshot. Label it “synthetic fixture” even after importing. Do not present the local PNG as a Mixpanel screenshot.
+
+Official documentation: [Import Events](https://docs.mixpanel.com/reference/import-events) · [Event Deduplication](https://docs.mixpanel.com/reference/event-deduplication) · [Funnels](https://docs.mixpanel.com/docs/reports/funnels).

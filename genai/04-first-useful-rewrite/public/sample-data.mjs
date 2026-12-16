@@ -1,0 +1,1 @@
+export default [{"variant":"plain","counts":[24,22,14,12],"regenerated":5,"median_seconds":86,"accepted_after_edit":8},{"variant":"guided","counts":[24,22,14,17],"regenerated":5,"median_seconds":73,"accepted_after_edit":11}];

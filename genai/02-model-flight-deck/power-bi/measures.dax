@@ -1,0 +1,43 @@
+// Each named block is entered separately via New Measure.
+Model Count = DISTINCTCOUNT(Models[model])
+
+Selected Cost = SELECTEDVALUE(Models[cost])
+
+Selected P95 = SELECTEDVALUE(Models[p95])
+
+Selected Accuracy =
+    SWITCH(SELECTEDVALUE(ScoreMetric[Metric], "Overall"),
+        "Offline tool calls", SELECTEDVALUE(Models[single]),
+        "Live tool-call tests", SELECTEDVALUE(Models[live]),
+        "Multi-turn workflows", SELECTEDVALUE(Models[multi]),
+        SELECTEDVALUE(Models[overall])
+    )
+
+In Latency Cap =
+    VAR P95Value = [Selected P95]
+    RETURN IF(NOT ISBLANK(P95Value) && P95Value <= SELECTEDVALUE(LatencyCap[Value], 30), 1, 0)
+
+Frontier =
+    VAR ModelName = SELECTEDVALUE(Models[model])
+    VAR ModelCost = [Selected Cost]
+    VAR ModelAccuracy = [Selected Accuracy]
+    VAR Cap = SELECTEDVALUE(LatencyCap[Value], 30)
+    VAR Metric = SELECTEDVALUE(ScoreMetric[Metric], "Overall")
+    VAR Population =
+        ADDCOLUMNS(ALLSELECTED(Models),
+            "@Score", SWITCH(Metric,
+                "Offline tool calls", Models[single],
+                "Live tool-call tests", Models[live],
+                "Multi-turn workflows", Models[multi],
+                Models[overall]))
+    VAR Dominators =
+        COUNTROWS(FILTER(Population, Models[model] <> ModelName &&
+             NOT ISBLANK(Models[cost]) && Models[cost] > 0 &&
+             NOT ISBLANK(Models[p95]) && Models[p95] <= Cap &&
+             NOT ISBLANK([@Score]) &&
+             Models[cost] <= ModelCost && [@Score] >= ModelAccuracy &&
+             (Models[cost] < ModelCost || [@Score] > ModelAccuracy)))
+    RETURN IF([In Latency Cap] = 1 && ModelCost > 0 && NOT ISBLANK(ModelAccuracy),
+        IF(COALESCE(Dominators,0)=0,1,0))
+
+Task Accuracy = SELECTEDVALUE(ModelTasks[accuracy])

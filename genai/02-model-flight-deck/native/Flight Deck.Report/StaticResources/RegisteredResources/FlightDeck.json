@@ -1,0 +1,37 @@
+{
+  "name": "Model Flight Deck",
+  "dataColors": [
+    "#14665B",
+    "#7C4C73",
+    "#848D7B",
+    "#B98A5D",
+    "#55897C",
+    "#B6A09B"
+  ],
+  "background": "#F7F5EF",
+  "foreground": "#202823",
+  "tableAccent": "#14665B",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFDF8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

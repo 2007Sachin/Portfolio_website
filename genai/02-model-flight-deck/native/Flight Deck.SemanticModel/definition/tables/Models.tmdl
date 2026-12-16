@@ -1,0 +1,106 @@
+table Models
+
+	column 'model'
+		dataType: string
+		sourceColumn: model
+		summarizeBy: none
+
+	column 'org'
+		dataType: string
+		sourceColumn: org
+		summarizeBy: none
+
+	column 'overall'
+		dataType: double
+		sourceColumn: overall
+		summarizeBy: none
+
+	column 'single'
+		dataType: double
+		sourceColumn: single
+		summarizeBy: none
+
+	column 'live'
+		dataType: double
+		sourceColumn: live
+		summarizeBy: none
+
+	column 'multi'
+		dataType: double
+		sourceColumn: multi
+		summarizeBy: none
+
+	column 'missing_tool'
+		dataType: double
+		sourceColumn: missing_tool
+		summarizeBy: none
+
+	column 'missing_param'
+		dataType: double
+		sourceColumn: missing_param
+		summarizeBy: none
+
+	column 'long_context'
+		dataType: double
+		sourceColumn: long_context
+		summarizeBy: none
+
+	column 'memory'
+		dataType: double
+		sourceColumn: memory
+		summarizeBy: none
+
+	column 'search'
+		dataType: double
+		sourceColumn: search
+		summarizeBy: none
+
+	column 'cost'
+		dataType: double
+		sourceColumn: cost
+		summarizeBy: none
+
+	column 'p95'
+		dataType: double
+		sourceColumn: p95
+		summarizeBy: none
+
+	measure 'Model Count' = DISTINCTCOUNT(Models[model])
+
+	measure 'Selected Cost' = SELECTEDVALUE(Models[cost])
+
+	measure 'Selected P95' = SELECTEDVALUE(Models[p95])
+
+	measure 'Selected Accuracy' = SWITCH(SELECTEDVALUE(ScoreMetric[Metric], "Overall"), "Offline tool calls", SELECTEDVALUE(Models[single]), "Live tool-call tests", SELECTEDVALUE(Models[live]), "Multi-turn workflows", SELECTEDVALUE(Models[multi]), SELECTEDVALUE(Models[overall]) )
+		formatString: 0.00%
+
+	measure 'In Latency Cap' = VAR P95Value = [Selected P95] RETURN IF(NOT ISBLANK(P95Value) && P95Value <= SELECTEDVALUE(LatencyCap[Value], 30), 1, 0)
+
+	measure 'Frontier' = VAR ModelName = SELECTEDVALUE(Models[model]) VAR ModelCost = [Selected Cost] VAR ModelAccuracy = [Selected Accuracy] VAR Cap = SELECTEDVALUE(LatencyCap[Value], 30) VAR Metric = SELECTEDVALUE(ScoreMetric[Metric], "Overall") VAR Population = ADDCOLUMNS(ALLSELECTED(Models), "@Score", SWITCH(Metric, "Offline tool calls", Models[single], "Live tool-call tests", Models[live], "Multi-turn workflows", Models[multi], Models[overall])) VAR Dominators = COUNTROWS(FILTER(Population, Models[model] <> ModelName && NOT ISBLANK(Models[cost]) && Models[cost] > 0 && NOT ISBLANK(Models[p95]) && Models[p95] <= Cap && NOT ISBLANK([@Score]) && Models[cost] <= ModelCost && [@Score] >= ModelAccuracy && (Models[cost] < ModelCost || [@Score] > ModelAccuracy))) RETURN IF([In Latency Cap] = 1 && ModelCost > 0 && NOT ISBLANK(ModelAccuracy), IF(COALESCE(Dominators,0)=0,1,0))
+
+	measure 'Plot Accuracy' = IF([In Latency Cap] = 1, [Selected Accuracy])
+		formatString: 0.00%
+
+	measure 'Plot Cost' = IF([In Latency Cap] = 1, [Selected Cost])
+		formatString: $0.00
+
+	measure 'Frontier Accuracy' = IF([Frontier] = 1, [Selected Accuracy])
+		formatString: 0.00%
+
+	measure 'Frontier Cost' = IF([Frontier] = 1, [Selected Cost])
+		formatString: $0.00
+
+	measure 'Frontier P95' = IF([Frontier] = 1, [Selected P95])
+		formatString: 0.00
+
+	measure 'Frontier Color' = IF([Frontier] = 1, "#14665B", "#A785A0")
+
+	partition Models = m
+		mode: import
+		source =
+				let
+				    Rows = Json.Document(Binary.Decompress(Binary.FromText("hVrbbhtHEv0Vwg9BFpkZ9P2yb5JiJ0YsxxvbWSBBHmiFtgiLpEBRjrNfv1V1eu5DxYBoUqRY3VWnTp2q7t9/f3Z1t378c1P/fP/4ULva10YZr7XSq29fXP3rWfXsYn+6PR7utzfPKtXE6EIe/KNfpeQTv5MjvwrJ8qvg6AG/V54fbQz8WeerFBrvq9j48EfVWX972O83p86+yiYv27fGzuwHr/p/mn+ltZl8Kmgb+T9ejDfyKL92ef7HlbNkiJZoIi/xh81uu9/Wtn5zPNDP5st289fqW3qxuz/xAn84HD7dbWR15LnJt2U1X53Vhk2ryMtgt3jnW58FHfnNVJmcGhcra2gpsopX17VrAntldbrd7j9v95/Y+m+32/vH1cVL2Bfnp+jF2QoB6R4sP8ADPkowfeXYrLaNFxvHw2eKga4/rh9O9XGzfjjsyUwbia+wErL8dUpmCoWYnGwnpSgOZlNOrMLjNsvy6IUm5wZ+9HGAgh/X28+PPQjVGRAG+fokO4lJ9uZtYLc5M4gvPOvUFC+WzLvG2Mo22p8PMAz3wQ1Jc4CSl7AlxCmUWFox2EXRuyTBTL4yhlycK0/RTGzsYGVztSI/hyGMfr7f7IuDrYKJ7AB5LS6UXQXre8CIVZ3kP/oTYxFN3cRBNFVUeWinjaLJ4kUj2yHksi3Hv5IY2lC+VB5lHa6yLjU6V0QOtIKZiTFINKDo5b/o/RQr1qY0SAyxpPkNkwQ24kafZ9EzlfW+0bFyFEPx6PXhsH+4PZzW2/qn7Y4eTP1y/3A6Pt6c2kW1H8Ha6FslP3QYAEiJN50W28gRXkxWbdYE2ToxQ5qnyv6wP5suPhnQlLaScxJUF8TtVlLERqCW7YUxv0maEl4DcVHlGytevzrsduv9n6uL1S9Tm1eH281R4OojNhkWsjRo2bFAFztGqornDSW2bN9TgihXJVolW/1+s7l/u9l8rn+1jamff71vQbX6bvVuQEjt52QRIU6JOHnZaAxKrLsxCiQGgoLYLYhTGNXER3GGMo3Kg8Q1ja9f3K0fbudJ64ORpKUNTr3grMAQ1CRwt7wiK3F3WoJGNcIEftNTvojFN+9qT9uXFNam1h1D9enrPfhJk9WJTWWBcPG8TrJPMS/wdz5pJEuVPJcqshQ6qzX2KtyRKOWWDEvqhjwz7Cnkk1/BsOaVGuEUK753o3gJLAgOxvBqdW4E+19fXVzXprbmQ/3xpj62C3m7vts8fDwcb+B5FwR/Y8fnsj+pIuAdfo4EEP40KvHfGc8Zp7hEhHAGfjA7wpsTzxJP+SmqqEJIjKMQUkk8bByMqtNknbzC0ERNgCMgtHFwje4J3C0EweYAXs2Tuh/gTuK9GeQtQGi6gkmFPA4/JEWGIqCEDlyjtNQSNwQFCsp8PZIBNo4zUcRQUNPYOA088tOCSXntdBu5pJusq0y+G0AhqiehYBUEg5B6NBriw8YpMCLKDLMDY9MJN2kqbET4VdaNkV3/56/Nnoqo9Zf1hTGXHdnXpBvjsNLxB8W+0bwJonLbE75zA8Vgte/Knc62fUECwZAMDLpPwv16f3g6CbWbCj4UmOymytVKnSnZh3UIJbhoS2okktVU1otWfr3ef9hsP21cbS/rlnJrVuvtMtpPlIUICxV17oTUteQHar2ENwr5iefZSySM6M9spHeXCXZJ9nqFAqfEEsqqRk7rAJaRx4QtRsiZylpeQ2i5vOTWGNBLCaZmDqaeY6b3kygwAq6dqgwIqUK5/Jo+y98bmeDoPdO4c8m1pNY8vT8xTvw+Tf6ogOkQjJq8JXWguMiBkKT6RY4HOYmEiWZY9ti35rL1S4txR26dsgrJ8FmzZsSkoyQYviNiz7QOAQOF0IHCkxBIFcGSavOChp1GiNg3zIq6sjO5F6jZmfrCwQ+69wYgRMY1KEIDN60s+Qc2mHgpIvEi1PlMXTo/XqVrywMqhYcmXOBmyihKkiqUlrHNQ8pcaSraZF3KUxeFH2yyvi8SwC4bAyvL2vQIZ/Ixw+xAVT9QUZwCZE6EpDqTEKGJAyyUsgPV77tHLV0ed2k5M084Ul8pDkg/PcX5VP1F/zuhnxBR7YXWqtKGC740ekLqkitDKzME9UT5M5a5M3HrqG+fxql0vZFaDvEbQlUVWWcKlIL8tedqYmlPTZZcv9yeLj5t9qf68vC4P/1dp0syR788bfYPhyMsyneB3HLp+tBuQzyHwiG0F+3Zr6RdUkPgiJGqCBu5ON7c1jBD8SEDn9en9X6zOzwD8lAjs7T/KgxxKHK99LbodgUUyBEpY4oTgmQnNZuI0ZJQXWIvR1wzzcuIjiVEDTaQlIQcQB44iR9ldCxv6OB4ZSyUUo/CNGcpg9FBlG0kVTYSC5Zb3A82Ro52lkOoU2qyfPm7w+Hu4uo5I7Az8OPj+q/NdvX6sL5dfbN6//bdFcw5IAPUIRYoz2byy6S+IAhLJzcSg4JQ7uUdc2NoZXnJNUXMY/+JeLRF8zNj5NIQ8jI0ypNvM17HYKbL4OLFzUilTTNMRvtkMmojqDKzLogMCH1haicjMcw3oPu0IIAgRFKIuiCWI/3GtZvHV6PwuDyb0gHFFvwu1GYHwkdjpqTZTuIuG51uj6MFMlMORa4Mu9S05Fq7QOZoccFsYthqPfWxpoURoVJa6+zaGdGC9F/KJ5vnRhMVW0krflS5VDjBlPxClgTSkNmUbxhrlOVseLclWK3v6rv18dOmNq4Xe9d4p8z+CNeSWshNaj7npRVdJ2jDln2y3MQCyO3aU4rxSDBNojz3PvUTcbbPLNkTIaBNECNgDyneOmPnEDxMG7xf08g+y27q682f28cdJ5Gf75FK5VS2EN1jQiPIU3ncXOlSW/ix37GOs5hTetpA+piWk8KZ9ZxxfByrHZEW0eE/7BiTXmmC8FSjx1MzycbxJyKnGEDvvbpb79a1q6/XXzbH7c3nWsdLovP0vKebF29St7DNaY0lmTOT8WhLk22ghAUXVatBUXwYCYlpiAct0Q+d8bBb392xL8I5X2hM+wUHUXgVgIP70WBh+KH8LAaaJx6M/KXeo361PW3mEx4bxlIWo2GZg/hRg5m7+CukQN+ZGEDEaD6WYFiG+I/8vpASYZQRmOHCpTFh8GOhQtoHA0IIbQOgeWhNABxwn/uHwmI9dFZMs246wKYRfxu00igw/kxxIQgGkUWZ4vPUGhY2j7FeCujxnTCeUYXaug1Xy/KZWrqKmgwKmyH5p8JULk3VkvV2hJ4SdOjLjEIjTd2AfeBs9HpKmvtYpZJm58/A+p2OjiCslc455XmGYbCpg7hdOuPigII9KfdEAKRniLk89V3D+jKYLyy3v9aq0XQvYM+ishX6eDvuMU1PO91wp6S65oxjrxdF0+b520Ge9x6Y5LqZCynyh0AvI9FdP2NElUPqY87CSwo8SzIkMCYBp0SYhdxgnmEkyiHG0qQKpGKPM+E0lWCUe3nWS3bYT/wSL+cdhTWYUamMEarwlUpCk+VwAo/82gPMkROWTIQBVZNyqaO6nJ9AtNSsy6wEQ3CZxBd8CEFhJISKhU2QgzL3l1TRqfE4JwnORknLHETOiKinmBMiSlMnSXAEg1kpN5eGdbmjtbDhH9e73eZoCKbxQ7ex9Z8bCdoDzIW5LBjMe5eSHwc+JXooFvJDzRkVZV2gWXSufkrnUmo4RA+nR4IY2x1niUAC+5XehQESM8GwJOFmxyGkAvuh3p6Wh10WspNUO4hOpqvKxxbSxZmyAsKlxXMtows+nwvDbJ8Nu5YkpckRolpS3ckcCfVbCVrKc/jPFYNGDpRYTY8DZ88EjozM50cLpyY4CyxjPdOXs+JVVTpfpoLKxca5oV9NPO9Xk91sJEWNG0bC3k1YtpVUcIDUT9Aq1sFnoMlU3kNKvLnd1m6cIzfHw8Ph40ksp1jG/QEkCnykFojgbaEbTGaVjJ+izF5AXUUqN3HWEZkkrVxCn0V1UbeZBkVk+pcgasPjfSoM3AP5oQR8e3N4PEH/hedn+cXgmDHl+XQdNVkq0kCKgphbrnHS5PJJQwiNeUKGLYYwATZ2NJvB8CIhP8aaI3fZAsITRjJjjS+fIV0m7UI5/rx4dc0kS8bfv3x/tfpu9fPjbisriOWIv8hvM52iaDU+CMstcuAWrBLHcErOu6QtUOMcItY/l0Ux4YZDnhoG/WmPoUboPV+ey09gnrZcz9ng/fpu9/dxXX+tiUdbe/89kvuPxRZmKW6WpHHW/FFCd3hWg5q20P0quZ6RWB+TFHNPnD8uklVsS800ZUNhXj/gyK4tovTwJQDJ8BkQ+R5e4K+uW13ymsQAFbxeBo+LnYlyiJ8oCaaqDNuPcYC2AYNoZaGSWBEa7ktzv+/Zkc/yvmVfSeEIVyHXig3dul6qvROlzHLQaB6sEovgIsPFbv2/w75+ffiypkrHeVZ/0f9W3R0YeRvGhFPCjJ7JvBAUND9KQkcr/GjHLUoZHUa51mFie8h9XO/ZuCWsp7mUeXl53S+Cwi3xxtla2W+vOJHSOMhjyGUe5QVfZPeL9d3NgYlzQTC9e/ly9f7iOSzhlEdaS+/sJLZqkE2qe2hrL/nAG55s6ayaHMb7M0/tD9eMYhZR3W3QprYalOmNcJZ0A7xB43n7hi9spJ6s0hJXBYFKcglnsWIG3zl5ZsZ9bC7KxaNMtEna6s9JzAZFry0RPqG6V/2xlO67lUJLGEjGUvsi38owJHXRJey3V2+upTF8cdW67UC58GH3ARaQDOg3gjfTc5a2vLa9XwtQbUQ3qco7jiJ9qrTiT1wQO9OhGW/kVMvj4NO4aT1UWJ3kpRtki4ymeVTlPHuB2sQ4TU4+0jmTmS6PVIxUg4Aj2FQAOe7Uc4ucLknxqdxOXl3iy1Dt+c5T9yXPecLhKsuMFB2OQ5Qe94tYQL8SpJTgnrQeiTpSVmEiZGdt6yJHoiePZnYS7kt2mY4tTUckumSG5kujjsk5pSF5xKe5w0GTmFBup07vwfRqfaDbC6UwNdqGJJvVvhmMhOiL5kLP5tk8heTrdCjtw+wmjsLdRWzedqtJoXWGCP8xdRn1oX7xuL85bQ/7K+rVB2eLLX1ZHFgZO78MNCoCug8vrIcehchFPkbLTZ45YD4FMjgRk2OhbGdzOYVLgQVSuq+NGI9hKhN48EiN5DTpRLOfSztjIHFFaIR5kFvDE5AtlUM+8OZLwLocdvzy2+v63XCzbyi1KPm2N63qKDczy82+HJG5A4Yzg+wuAyg+v7EErFymfQNOHdoakqpR5T41TuXgPjvsA7u4YRDPhSizpJQbc2ZYJExtz88ojC73vmTUQtVierkCALV+8jQYN3InWJUPxeW+b8RJ6+Zu+7nW+rL+Qh5YLFRv7zfrz682fN/km9XF1U+rq78/istXFz/8iAWOWwRct0MQZjNfZZBeqoc1ao1uWZ/qGjFsNM2kV1bndT4O1IKXNPcu2EHIB4xSOnPUcp7sGkoknC+0PbE73xLrLCsPutwXl4p9Rsl3dCEXeKj9dU+q53PjIp1lVprSvKnAlbm5pB1Y587BNon180hIUjGvrVe7CUVRFMvlADn6DXrA/MOCCFwLnSm0gVwPMVpoq8ACnAdVQJcL6DhT9s71bDD0IfYSYwEudX6RcscWWcwpCkem4UDcabXcjWjdOWnpB20AmYny6EMqtww7Vfz0lgqqcqGYlOdUNv3pGlseXjBG0pgTFiy2nEDWzp2ea40CPf0pEePjFEewh4zqVSqj8URpXb+/I6fVxlMIv/Q32X59+f3LC7H8lBPLD89imtGoSZ9PK4WpEqkVzGKQVudWT0Bjrlbhjz/+Dw==", BinaryEncoding.Base64), Compression.Deflate)),
+				    Data = Table.FromRows(Rows, {"model", "org", "overall", "single", "live", "multi", "missing_tool", "missing_param", "long_context", "memory", "search", "cost", "p95"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"model", type text}, {"org", type text}, {"overall", type number}, {"single", type number}, {"live", type number}, {"multi", type number}, {"missing_tool", type number}, {"missing_param", type number}, {"long_context", type number}, {"memory", type number}, {"search", type number}, {"cost", type number}, {"p95", type number}}, "en-US")
+				in
+				    Typed

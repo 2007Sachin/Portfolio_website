@@ -1,0 +1,3 @@
+ScoreMetric = DATATABLE("Metric", STRING,
+    { {"Overall"}, {"Offline tool calls"}, {"Live tool-call tests"}, {"Multi-turn workflows"} })
+LatencyCap = GENERATESERIES(1, 120, 1)

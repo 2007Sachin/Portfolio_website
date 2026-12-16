@@ -1,0 +1,580 @@
+{
+  "validation": {
+    "threshold": 0.24,
+    "n": 2000,
+    "reviews": 392,
+    "errors_caught": 158,
+    "errors": 231,
+    "review_rate": 0.196,
+    "error_catch_rate": 0.683982683982684
+  },
+  "test": {
+    "n": 3072,
+    "correct": 2717,
+    "reviews": 573,
+    "errors_caught": 257,
+    "errors_escaped": 98,
+    "baseline_accuracy": 0.8844401041666666,
+    "review_rate": 0.1865234375,
+    "error_catch_rate": 0.723943661971831,
+    "auto_route_accuracy": 0.9607843137254902,
+    "threshold": 0.24
+  },
+  "confusion": [
+    {
+      "actual": "verify_my_identity",
+      "predicted": "why_verify_identity",
+      "errors": 8,
+      "flagged": 5
+    },
+    {
+      "actual": "card_acceptance",
+      "predicted": "card_not_working",
+      "errors": 6,
+      "flagged": 6
+    },
+    {
+      "actual": "top_up_reverted",
+      "predicted": "top_up_failed",
+      "errors": 5,
+      "flagged": 3
+    },
+    {
+      "actual": "fiat_currency_support",
+      "predicted": "exchange_via_app",
+      "errors": 4,
+      "flagged": 1
+    },
+    {
+      "actual": "get_disposable_virtual_card",
+      "predicted": "disposable_card_limits",
+      "errors": 4,
+      "flagged": 3
+    },
+    {
+      "actual": "pending_top_up",
+      "predicted": "top_up_failed",
+      "errors": 4,
+      "flagged": 2
+    },
+    {
+      "actual": "pin_blocked",
+      "predicted": "get_physical_card",
+      "errors": 4,
+      "flagged": 1
+    },
+    {
+      "actual": "unable_to_verify_identity",
+      "predicted": "verify_my_identity",
+      "errors": 4,
+      "flagged": 1
+    }
+  ],
+  "curve": [
+    {
+      "threshold": 0,
+      "review_rate": 0,
+      "error_catch_rate": 0
+    },
+    {
+      "threshold": 0.01,
+      "review_rate": 0.0175,
+      "error_catch_rate": 0.1038961038961039
+    },
+    {
+      "threshold": 0.02,
+      "review_rate": 0.0315,
+      "error_catch_rate": 0.1645021645021645
+    },
+    {
+      "threshold": 0.03,
+      "review_rate": 0.044,
+      "error_catch_rate": 0.22510822510822512
+    },
+    {
+      "threshold": 0.04,
+      "review_rate": 0.0515,
+      "error_catch_rate": 0.26406926406926406
+    },
+    {
+      "threshold": 0.05,
+      "review_rate": 0.063,
+      "error_catch_rate": 0.30735930735930733
+    },
+    {
+      "threshold": 0.06,
+      "review_rate": 0.0755,
+      "error_catch_rate": 0.354978354978355
+    },
+    {
+      "threshold": 0.07,
+      "review_rate": 0.086,
+      "error_catch_rate": 0.3939393939393939
+    },
+    {
+      "threshold": 0.08,
+      "review_rate": 0.093,
+      "error_catch_rate": 0.4155844155844156
+    },
+    {
+      "threshold": 0.09,
+      "review_rate": 0.098,
+      "error_catch_rate": 0.4329004329004329
+    },
+    {
+      "threshold": 0.1,
+      "review_rate": 0.106,
+      "error_catch_rate": 0.4588744588744589
+    },
+    {
+      "threshold": 0.11,
+      "review_rate": 0.114,
+      "error_catch_rate": 0.47619047619047616
+    },
+    {
+      "threshold": 0.12,
+      "review_rate": 0.1235,
+      "error_catch_rate": 0.49783549783549785
+    },
+    {
+      "threshold": 0.13,
+      "review_rate": 0.1305,
+      "error_catch_rate": 0.5108225108225108
+    },
+    {
+      "threshold": 0.14,
+      "review_rate": 0.138,
+      "error_catch_rate": 0.5324675324675324
+    },
+    {
+      "threshold": 0.15,
+      "review_rate": 0.142,
+      "error_catch_rate": 0.5454545454545454
+    },
+    {
+      "threshold": 0.16,
+      "review_rate": 0.1455,
+      "error_catch_rate": 0.5541125541125541
+    },
+    {
+      "threshold": 0.17,
+      "review_rate": 0.1515,
+      "error_catch_rate": 0.5714285714285714
+    },
+    {
+      "threshold": 0.18,
+      "review_rate": 0.157,
+      "error_catch_rate": 0.5887445887445888
+    },
+    {
+      "threshold": 0.19,
+      "review_rate": 0.162,
+      "error_catch_rate": 0.5974025974025974
+    },
+    {
+      "threshold": 0.2,
+      "review_rate": 0.171,
+      "error_catch_rate": 0.6233766233766234
+    },
+    {
+      "threshold": 0.21,
+      "review_rate": 0.178,
+      "error_catch_rate": 0.6493506493506493
+    },
+    {
+      "threshold": 0.22,
+      "review_rate": 0.1835,
+      "error_catch_rate": 0.6536796536796536
+    },
+    {
+      "threshold": 0.23,
+      "review_rate": 0.191,
+      "error_catch_rate": 0.6753246753246753
+    },
+    {
+      "threshold": 0.24,
+      "review_rate": 0.196,
+      "error_catch_rate": 0.683982683982684
+    },
+    {
+      "threshold": 0.25,
+      "review_rate": 0.2005,
+      "error_catch_rate": 0.6926406926406926
+    },
+    {
+      "threshold": 0.26,
+      "review_rate": 0.208,
+      "error_catch_rate": 0.7229437229437229
+    },
+    {
+      "threshold": 0.27,
+      "review_rate": 0.2135,
+      "error_catch_rate": 0.7272727272727273
+    },
+    {
+      "threshold": 0.28,
+      "review_rate": 0.22,
+      "error_catch_rate": 0.7359307359307359
+    },
+    {
+      "threshold": 0.29,
+      "review_rate": 0.225,
+      "error_catch_rate": 0.7489177489177489
+    },
+    {
+      "threshold": 0.3,
+      "review_rate": 0.231,
+      "error_catch_rate": 0.7662337662337663
+    },
+    {
+      "threshold": 0.31,
+      "review_rate": 0.24,
+      "error_catch_rate": 0.7662337662337663
+    },
+    {
+      "threshold": 0.32,
+      "review_rate": 0.2445,
+      "error_catch_rate": 0.7748917748917749
+    },
+    {
+      "threshold": 0.33,
+      "review_rate": 0.2475,
+      "error_catch_rate": 0.7878787878787878
+    },
+    {
+      "threshold": 0.34,
+      "review_rate": 0.253,
+      "error_catch_rate": 0.7922077922077922
+    },
+    {
+      "threshold": 0.35,
+      "review_rate": 0.258,
+      "error_catch_rate": 0.7922077922077922
+    },
+    {
+      "threshold": 0.36,
+      "review_rate": 0.2675,
+      "error_catch_rate": 0.8051948051948052
+    },
+    {
+      "threshold": 0.37,
+      "review_rate": 0.274,
+      "error_catch_rate": 0.8225108225108225
+    },
+    {
+      "threshold": 0.38,
+      "review_rate": 0.2805,
+      "error_catch_rate": 0.8311688311688312
+    },
+    {
+      "threshold": 0.39,
+      "review_rate": 0.2855,
+      "error_catch_rate": 0.8354978354978355
+    },
+    {
+      "threshold": 0.4,
+      "review_rate": 0.293,
+      "error_catch_rate": 0.8354978354978355
+    },
+    {
+      "threshold": 0.41,
+      "review_rate": 0.3005,
+      "error_catch_rate": 0.8528138528138528
+    },
+    {
+      "threshold": 0.42,
+      "review_rate": 0.3065,
+      "error_catch_rate": 0.8528138528138528
+    },
+    {
+      "threshold": 0.43,
+      "review_rate": 0.3115,
+      "error_catch_rate": 0.8571428571428571
+    },
+    {
+      "threshold": 0.44,
+      "review_rate": 0.317,
+      "error_catch_rate": 0.8658008658008658
+    },
+    {
+      "threshold": 0.45,
+      "review_rate": 0.3225,
+      "error_catch_rate": 0.8658008658008658
+    },
+    {
+      "threshold": 0.46,
+      "review_rate": 0.3265,
+      "error_catch_rate": 0.8701298701298701
+    },
+    {
+      "threshold": 0.47,
+      "review_rate": 0.3325,
+      "error_catch_rate": 0.8744588744588745
+    },
+    {
+      "threshold": 0.48,
+      "review_rate": 0.336,
+      "error_catch_rate": 0.8787878787878788
+    },
+    {
+      "threshold": 0.49,
+      "review_rate": 0.3415,
+      "error_catch_rate": 0.8874458874458875
+    },
+    {
+      "threshold": 0.5,
+      "review_rate": 0.3495,
+      "error_catch_rate": 0.8917748917748918
+    },
+    {
+      "threshold": 0.51,
+      "review_rate": 0.357,
+      "error_catch_rate": 0.8961038961038961
+    },
+    {
+      "threshold": 0.52,
+      "review_rate": 0.3615,
+      "error_catch_rate": 0.8961038961038961
+    },
+    {
+      "threshold": 0.53,
+      "review_rate": 0.369,
+      "error_catch_rate": 0.9004329004329005
+    },
+    {
+      "threshold": 0.54,
+      "review_rate": 0.3755,
+      "error_catch_rate": 0.9004329004329005
+    },
+    {
+      "threshold": 0.55,
+      "review_rate": 0.381,
+      "error_catch_rate": 0.9004329004329005
+    },
+    {
+      "threshold": 0.56,
+      "review_rate": 0.3875,
+      "error_catch_rate": 0.9004329004329005
+    },
+    {
+      "threshold": 0.57,
+      "review_rate": 0.3985,
+      "error_catch_rate": 0.9090909090909091
+    },
+    {
+      "threshold": 0.58,
+      "review_rate": 0.406,
+      "error_catch_rate": 0.9090909090909091
+    },
+    {
+      "threshold": 0.59,
+      "review_rate": 0.411,
+      "error_catch_rate": 0.9090909090909091
+    },
+    {
+      "threshold": 0.6,
+      "review_rate": 0.4205,
+      "error_catch_rate": 0.9134199134199135
+    },
+    {
+      "threshold": 0.61,
+      "review_rate": 0.427,
+      "error_catch_rate": 0.9177489177489178
+    },
+    {
+      "threshold": 0.62,
+      "review_rate": 0.4345,
+      "error_catch_rate": 0.922077922077922
+    },
+    {
+      "threshold": 0.63,
+      "review_rate": 0.443,
+      "error_catch_rate": 0.935064935064935
+    },
+    {
+      "threshold": 0.64,
+      "review_rate": 0.452,
+      "error_catch_rate": 0.9393939393939394
+    },
+    {
+      "threshold": 0.65,
+      "review_rate": 0.463,
+      "error_catch_rate": 0.948051948051948
+    },
+    {
+      "threshold": 0.66,
+      "review_rate": 0.473,
+      "error_catch_rate": 0.9523809523809523
+    },
+    {
+      "threshold": 0.67,
+      "review_rate": 0.4795,
+      "error_catch_rate": 0.9567099567099567
+    },
+    {
+      "threshold": 0.68,
+      "review_rate": 0.4875,
+      "error_catch_rate": 0.9567099567099567
+    },
+    {
+      "threshold": 0.69,
+      "review_rate": 0.498,
+      "error_catch_rate": 0.961038961038961
+    },
+    {
+      "threshold": 0.7,
+      "review_rate": 0.5055,
+      "error_catch_rate": 0.961038961038961
+    },
+    {
+      "threshold": 0.71,
+      "review_rate": 0.5135,
+      "error_catch_rate": 0.9653679653679653
+    },
+    {
+      "threshold": 0.72,
+      "review_rate": 0.523,
+      "error_catch_rate": 0.9653679653679653
+    },
+    {
+      "threshold": 0.73,
+      "review_rate": 0.5345,
+      "error_catch_rate": 0.9696969696969697
+    },
+    {
+      "threshold": 0.74,
+      "review_rate": 0.5425,
+      "error_catch_rate": 0.9696969696969697
+    },
+    {
+      "threshold": 0.75,
+      "review_rate": 0.551,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.76,
+      "review_rate": 0.565,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.77,
+      "review_rate": 0.5745,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.78,
+      "review_rate": 0.584,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.79,
+      "review_rate": 0.598,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.8,
+      "review_rate": 0.611,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.81,
+      "review_rate": 0.621,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.82,
+      "review_rate": 0.6345,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.83,
+      "review_rate": 0.648,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.84,
+      "review_rate": 0.658,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.85,
+      "review_rate": 0.674,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.86,
+      "review_rate": 0.6845,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.87,
+      "review_rate": 0.696,
+      "error_catch_rate": 0.974025974025974
+    },
+    {
+      "threshold": 0.88,
+      "review_rate": 0.7115,
+      "error_catch_rate": 0.9783549783549783
+    },
+    {
+      "threshold": 0.89,
+      "review_rate": 0.7335,
+      "error_catch_rate": 0.9826839826839827
+    },
+    {
+      "threshold": 0.9,
+      "review_rate": 0.7535,
+      "error_catch_rate": 0.987012987012987
+    },
+    {
+      "threshold": 0.91,
+      "review_rate": 0.768,
+      "error_catch_rate": 0.987012987012987
+    },
+    {
+      "threshold": 0.92,
+      "review_rate": 0.7865,
+      "error_catch_rate": 0.987012987012987
+    },
+    {
+      "threshold": 0.93,
+      "review_rate": 0.8125,
+      "error_catch_rate": 0.987012987012987
+    },
+    {
+      "threshold": 0.94,
+      "review_rate": 0.838,
+      "error_catch_rate": 0.987012987012987
+    },
+    {
+      "threshold": 0.95,
+      "review_rate": 0.8675,
+      "error_catch_rate": 0.9956709956709957
+    },
+    {
+      "threshold": 0.96,
+      "review_rate": 0.8965,
+      "error_catch_rate": 0.9956709956709957
+    },
+    {
+      "threshold": 0.97,
+      "review_rate": 0.9275,
+      "error_catch_rate": 1
+    },
+    {
+      "threshold": 0.98,
+      "review_rate": 0.9525,
+      "error_catch_rate": 1
+    },
+    {
+      "threshold": 0.99,
+      "review_rate": 0.982,
+      "error_catch_rate": 1
+    },
+    {
+      "threshold": 1,
+      "review_rate": 1,
+      "error_catch_rate": 1
+    }
+  ]
+}
