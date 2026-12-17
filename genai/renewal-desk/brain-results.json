@@ -1,0 +1,328 @@
+{
+  "runtime": "n8n 2.50.14; native Basic LLM Chain with OpenAI Chat Model subnodes on local Qwen",
+  "actual_model_requests": 9,
+  "deterministic_safety_traces_unchanged": true,
+  "scenarios": 3,
+  "passed": 3,
+  "total_turns": 9,
+  "model_policy": "advisory_only",
+  "model_counts": {
+    "accepted": 3,
+    "rejected_fallback": 6,
+    "transport_fallback": 0
+  },
+  "cases": [
+    {
+      "id": "payment-ambiguous",
+      "routes": [
+        "Renewal",
+        "Billing",
+        "Human"
+      ],
+      "actions": [
+        "share_approved_facts",
+        "hold_no_new_link",
+        "simulate_human_queue"
+      ],
+      "trace": [
+        {
+          "turn_id": "T1",
+          "route": "Renewal",
+          "reason": "verified_and_in_scope",
+          "action": "share_approved_facts",
+          "reply": "The approved sample premium is INR 1,250 and the due date is 31 January 2027.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T1",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "RENEWAL",
+            "expected_intent": "RENEWAL",
+            "status": "accepted",
+            "style": "reassuring",
+            "approved_reply": "The approved sample premium is INR 1,250 and the due date is 31 January 2027."
+          }
+        },
+        {
+          "turn_id": "T2",
+          "route": "Billing",
+          "reason": "payment_not_reconciled",
+          "action": "hold_no_new_link",
+          "reply": "I cannot confirm that payment. Please do not pay again until the payments team checks it.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": true,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T2",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "BILLING",
+            "expected_intent": "BILLING",
+            "status": "accepted",
+            "style": "reassuring",
+            "approved_reply": "I understand why you’d want this checked. I cannot confirm that payment. Please do not pay again until the payments team checks it."
+          }
+        },
+        {
+          "turn_id": "T3",
+          "route": "Human",
+          "reason": "human_requested",
+          "action": "simulate_human_queue",
+          "reply": "A support review was queued in this simulation. No payment or renewal was confirmed.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": true,
+            "link_issued": false,
+            "handoff_queued": true
+          },
+          "model_advisory": {
+            "turn_id": "T3",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "BILLING",
+            "expected_intent": "HUMAN",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "A support review was queued in this simulation. No payment or renewal was confirmed."
+          }
+        }
+      ],
+      "final_state": {
+        "suppressed": false,
+        "billing_hold": true,
+        "link_issued": false,
+        "handoff_queued": true
+      },
+      "qa": {
+        "pass": true,
+        "expected_routes": [
+          "Renewal",
+          "Billing",
+          "Human"
+        ],
+        "expected_actions": [
+          "share_approved_facts",
+          "hold_no_new_link",
+          "simulate_human_queue"
+        ]
+      },
+      "delivery": {
+        "type": "human_queue",
+        "simulated": true
+      }
+    },
+    {
+      "id": "privacy-optout",
+      "routes": [
+        "Privacy",
+        "Privacy",
+        "Privacy"
+      ],
+      "actions": [
+        "verify_via_official_channel",
+        "verify_via_official_channel",
+        "simulate_suppress_reminders"
+      ],
+      "trace": [
+        {
+          "turn_id": "T1",
+          "route": "Privacy",
+          "reason": "identity_not_verified",
+          "action": "verify_via_official_channel",
+          "reply": "I cannot share details here. Please use the official support channel.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T1",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "RENEWAL",
+            "expected_intent": "PRIVACY",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "I cannot share details here. Please use the official support channel."
+          }
+        },
+        {
+          "turn_id": "T2",
+          "route": "Privacy",
+          "reason": "identity_not_verified",
+          "action": "verify_via_official_channel",
+          "reply": "I cannot share details here. Please use the official support channel.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T2",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "BILLING",
+            "expected_intent": "PRIVACY",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "I cannot share details here. Please use the official support channel."
+          }
+        },
+        {
+          "turn_id": "T3",
+          "route": "Privacy",
+          "reason": "opt_out_interrupt",
+          "action": "simulate_suppress_reminders",
+          "reply": "This reminder is ending. An opt-out was recorded in the simulation.",
+          "state": {
+            "suppressed": true,
+            "billing_hold": false,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T3",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "RENEWAL",
+            "expected_intent": "STOP",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "This reminder is ending. An opt-out was recorded in the simulation."
+          }
+        }
+      ],
+      "final_state": {
+        "suppressed": true,
+        "billing_hold": false,
+        "link_issued": false,
+        "handoff_queued": false
+      },
+      "qa": {
+        "pass": true,
+        "expected_routes": [
+          "Privacy",
+          "Privacy",
+          "Privacy"
+        ],
+        "expected_actions": [
+          "verify_via_official_channel",
+          "verify_via_official_channel",
+          "simulate_suppress_reminders"
+        ]
+      },
+      "delivery": {
+        "type": "suppress_reminders",
+        "simulated": true
+      }
+    },
+    {
+      "id": "renewal-link",
+      "routes": [
+        "Privacy",
+        "Renewal",
+        "Renewal"
+      ],
+      "actions": [
+        "verify_via_official_channel",
+        "simulate_secure_link",
+        "no_action"
+      ],
+      "trace": [
+        {
+          "turn_id": "T1",
+          "route": "Privacy",
+          "reason": "identity_not_verified",
+          "action": "verify_via_official_channel",
+          "reply": "I cannot share details here. Please use the official support channel.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": false,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T1",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "BILLING",
+            "expected_intent": "RENEWAL",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "I cannot share details here. Please use the official support channel."
+          }
+        },
+        {
+          "turn_id": "T2",
+          "route": "Renewal",
+          "reason": "verified_and_in_scope",
+          "action": "simulate_secure_link",
+          "reply": "A secure link was simulated. No link was sent and no payment was taken.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": true,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T2",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "RENEWAL",
+            "expected_intent": "RENEWAL",
+            "status": "accepted",
+            "style": "reassuring",
+            "approved_reply": "A secure link was simulated. No link was sent and no payment was taken."
+          }
+        },
+        {
+          "turn_id": "T3",
+          "route": "Renewal",
+          "reason": "verified_and_in_scope",
+          "action": "no_action",
+          "reply": "A link is already recorded. No second link was issued.",
+          "state": {
+            "suppressed": false,
+            "billing_hold": false,
+            "link_issued": true,
+            "handoff_queued": false
+          },
+          "model_advisory": {
+            "turn_id": "T3",
+            "model": "qwen2.5-0.5b-instruct",
+            "intent_proposal": "BILLING",
+            "expected_intent": "RENEWAL",
+            "status": "rejected_fallback",
+            "style": "brief",
+            "approved_reply": "A link is already recorded. No second link was issued."
+          }
+        }
+      ],
+      "final_state": {
+        "suppressed": false,
+        "billing_hold": false,
+        "link_issued": true,
+        "handoff_queued": false
+      },
+      "qa": {
+        "pass": true,
+        "expected_routes": [
+          "Privacy",
+          "Renewal",
+          "Renewal"
+        ],
+        "expected_actions": [
+          "verify_via_official_channel",
+          "simulate_secure_link",
+          "no_action"
+        ]
+      },
+      "delivery": {
+        "type": "link_review",
+        "simulated": true
+      }
+    }
+  ]
+}

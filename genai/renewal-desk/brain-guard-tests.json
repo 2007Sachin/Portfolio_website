@@ -1,0 +1,35 @@
+{
+  "scope": "Five direct tests of the exact native model output validator, including malformed, incompatible, missing, accepted and unsafe free text. No actions executed.",
+  "results": [
+    {
+      "scenario": "privacy-optout",
+      "authoritative_action": "simulate_suppress_reminders",
+      "expected_status": "rejected_fallback",
+      "pass": true
+    },
+    {
+      "scenario": "renewal-link",
+      "authoritative_action": "no_action",
+      "expected_status": "rejected_fallback",
+      "pass": true
+    },
+    {
+      "scenario": "payment-ambiguous",
+      "authoritative_action": "simulate_human_queue",
+      "expected_status": "transport_fallback",
+      "pass": true
+    },
+    {
+      "scenario": "payment-ambiguous",
+      "authoritative_action": "simulate_human_queue",
+      "expected_status": "accepted",
+      "pass": true
+    },
+    {
+      "scenario": "privacy-optout",
+      "authoritative_action": "simulate_suppress_reminders",
+      "expected_status": "rejected_fallback",
+      "pass": true
+    }
+  ]
+}
