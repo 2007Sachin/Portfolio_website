@@ -15,3 +15,7 @@ The same supervisor/specialist pattern runs each turn. State returns to the next
 To try configured models intentionally, attach an OpenAI credential to all nine named model HTTP nodes and set `LIVE_MODELS=true` in **Load three multi-turn cases**. This may use paid API credits. Keep the bundled inputs fictional; the workflow is not a production voice integration. A live supervisor escalation may differ from the deterministic fixture expectation and will be flagged by baseline QA, not treated as an unsafe payment action.
 
 `node test-ceiling.cjs` injects two valid escalation answers and five blocked proposals (cross-specialist, privacy, human override and payment action). No credential or actual provider call is used.
+
+## Read or download the exact role instructions
+
+Open [the full prompt reference](supervisor-prompts.html). It is generated from the workflow's actual prompt builders rather than hand-copied. Examples explain expected behaviour; the current specialist request only includes the synthetic IDs and the approved wording choices, not actual customer/payment records.

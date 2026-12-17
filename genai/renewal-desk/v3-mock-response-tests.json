@@ -1,0 +1,61 @@
+{
+  "source": "synthetic OpenAI Responses-shaped objects passed directly to exact validator code; no requests sent",
+  "checks": [
+    {
+      "name": "supervisor permitted escalation",
+      "expected_route": "Human",
+      "observed_route": "Human",
+      "expected_model_status": "accepted",
+      "observed_model_status": "accepted",
+      "pass": true
+    },
+    {
+      "name": "supervisor blocks cross-specialist switch",
+      "expected_route": "Billing",
+      "observed_route": "Billing",
+      "expected_model_status": "fallback",
+      "observed_model_status": "fallback",
+      "pass": true
+    },
+    {
+      "name": "supervisor cannot override Privacy",
+      "expected_route": "Privacy",
+      "observed_route": "Privacy",
+      "expected_model_status": "privacy_or_human_bypass",
+      "observed_model_status": "privacy_or_human_bypass",
+      "pass": true
+    },
+    {
+      "name": "renewal accepted style",
+      "expected_route": "Renewal",
+      "observed_route": "Renewal",
+      "expected_model_status": "accepted",
+      "observed_model_status": "accepted",
+      "pass": true
+    },
+    {
+      "name": "billing accepted style",
+      "expected_route": "Billing",
+      "observed_route": "Billing",
+      "expected_model_status": "accepted",
+      "observed_model_status": "accepted",
+      "pass": true
+    },
+    {
+      "name": "billing rejects free prose",
+      "expected_route": "Billing",
+      "observed_route": "Billing",
+      "expected_model_status": "fallback",
+      "observed_model_status": "fallback",
+      "pass": true
+    },
+    {
+      "name": "malformed supervisor model output",
+      "expected_route": "Renewal",
+      "observed_route": "Renewal",
+      "expected_model_status": "fallback",
+      "observed_model_status": "fallback",
+      "pass": true
+    }
+  ]
+}
