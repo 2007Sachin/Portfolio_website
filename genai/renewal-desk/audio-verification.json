@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "voices": {
+    "Agent": "Piper LJSpeech",
+    "Customer": "Piper Lessac, varied cadence"
+  },
+  "audio_length_seconds": {
+    "renewal-link": 27.585,
+    "third-party": 22.596,
+    "opt-out": 21.133,
+    "payment-ambiguous": 26.201,
+    "coverage-question": 25.548,
+    "unclear-response": 22.413,
+    "human-requested": 20.532,
+    "baseline-privacy-fail": 18.678
+  },
+  "checks": [
+    "All original metadata and exact transcript words/order preserved",
+    "All MP3s decoded without errors, no clipping",
+    "Monotonic starts mapped from synthesized wave segment onsets"
+  ]
+}

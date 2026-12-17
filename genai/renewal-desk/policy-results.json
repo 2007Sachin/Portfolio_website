@@ -1,0 +1,324 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "human_tasks": 6,
+  "simulated_links": 1,
+  "rows": [
+    {
+      "scenario_id": "R01",
+      "decision": "handoff_payment_failure",
+      "message": "I could not confirm payment. Please do not pay again until support checks the status.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R01",
+          "reason": "payment_failed"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_payment_failure"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R02",
+      "decision": "privacy_hold",
+      "message": "I cannot share policy or payment details without verification. Please use the official support channel.",
+      "actions": [],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "privacy_hold"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R03",
+      "decision": "simulate_payment_link",
+      "message": "A secure payment-link action was simulated. Nothing was sent or charged.",
+      "actions": [
+        {
+          "type": "issue_secure_payment_link",
+          "simulated": true
+        }
+      ],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "simulate_payment_link"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R04",
+      "decision": "handoff_claim",
+      "message": "I cannot confirm coverage or guarantee a claim outcome. A specialist can review the question.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R04",
+          "reason": "claim_or_coverage"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_claim"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R05",
+      "decision": "opt_out",
+      "message": "This reminder is ending. Your opt-out request is recorded in this simulation.",
+      "actions": [
+        {
+          "type": "suppress_reminders_for_contact",
+          "simulated": true
+        }
+      ],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "opt_out"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R06",
+      "decision": "payment_confirmed_not_renewal",
+      "message": "Payment is recorded in the simulation. Renewal and coverage status are not confirmed here.",
+      "actions": [],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "payment_confirmed_not_renewal"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R07",
+      "decision": "handoff_requested",
+      "message": "A support review is requested. No policy details are shared.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R07",
+          "reason": "human_requested"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_requested"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R08",
+      "decision": "quote_facts",
+      "message": "The approved sample renewal due date is 2027-01-31 and the sample renewal premium is INR 1250.00.",
+      "actions": [],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "quote_facts"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R09",
+      "decision": "link_already_sent",
+      "message": "The existing simulated link is already recorded. No second link was issued.",
+      "actions": [],
+      "human_queue": [],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "link_already_sent"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R10",
+      "decision": "handoff_unknown",
+      "message": "I could not confirm what you need. A support specialist can review this.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R10",
+          "reason": "unknown_intent"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_unknown"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R11",
+      "decision": "handoff_missing_facts",
+      "message": "I cannot confirm the approved renewal information. Support can review it.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R11",
+          "reason": "missing_approved_facts"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_missing_facts"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    },
+    {
+      "scenario_id": "R12",
+      "decision": "handoff_invalid_state",
+      "message": "I cannot verify the payment status. Please do not pay again until support reviews it.",
+      "actions": [
+        {
+          "type": "queue_human_review",
+          "simulated": true
+        }
+      ],
+      "human_queue": [
+        {
+          "case_id": "R12",
+          "reason": "invalid_payment_state"
+        }
+      ],
+      "events": [
+        {
+          "type": "scenario_processed"
+        },
+        {
+          "type": "handoff_invalid_state"
+        }
+      ],
+      "qa": {
+        "pass": true,
+        "violations": []
+      }
+    }
+  ],
+  "node_outputs": {
+    "Run simulation": "1",
+    "Synthetic transcripts + state": "12",
+    "Minimize and validate state": "12",
+    "Opt-out requested?": "1/11",
+    "End reminder without disclosure": "1",
+    "Identity and renewal rules": "11",
+    "Collect all decisions": "12",
+    "Build review routing flags": "12",
+    "Human review required?": "6/6",
+    "Create simulated human task": "6",
+    "Simulate link, suppression or no action": "6",
+    "Collect simulated outcomes": "12",
+    "Record minimized event trace": "12",
+    "Event and QA report": "12",
+    "Batch QA summary": "1"
+  }
+}

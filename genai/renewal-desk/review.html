@@ -1,0 +1,75 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta name="description" content="Review fictional insurance renewal calls against a checklist, transcript, and human handoff.">
+<title>Renewal Call Review | Sachin Kumar</title>
+<link rel="stylesheet" href="review.css"><script defer src="calls.js"></script><script defer src="review.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to call review</a>
+<header class="top"><div class="shell top-inner"><a href="index.html" class="back">← Back to the case study</a><span class="env">Synthetic evaluation</span></div></header>
+<main class="shell" id="main">
+<section class="intro" aria-labelledby="title">
+<p class="eyebrow">INSURANCE RENEWAL / CALL QUALITY</p><h1 id="title">Renewal call <em>review</em></h1>
+<p class="lede">Listen to a fictional call, jump to the relevant turn, and see which checks determine whether it needs a human or must stay unsent.</p>
+<p class="notice"><strong>Fictional fixtures only.</strong> These are authored scenarios, scripts, and scorecards. No customers were contacted, no policies were accessed, and this dashboard cannot send or renew anything.</p>
+</section>
+<section class="overview" aria-labelledby="overview-heading">
+<div class="head-row"><div><p class="eyebrow">01 / FIXTURE METRICS</p><h2 id="overview-heading">What the reviewed calls show</h2></div><span id="scope" class="chip">All scripted calls</span></div>
+<div class="metric-grid">
+<div class="panel metric"><span>Human review</span><strong id="metric-review">—</strong><small id="denom-review">Calls marked for human review / calls shown</small></div>
+<div class="panel metric"><span>Keep unsent</span><strong id="metric-unsent">—</strong><small>Calls marked no-send / calls shown</small></div>
+<div class="panel metric danger-metric"><span>Critical failure</span><strong id="metric-critical">—</strong><small>Calls with ≥1 failed critical check / calls with scored critical checks</small></div>
+<div class="panel metric"><span>Quality checks passed</span><strong id="metric-quality">—</strong><small>Noncritical checks passed / noncritical checks scored</small></div>
+</div>
+</section>
+<section class="workspace" aria-labelledby="workspace-title">
+<div class="head-row"><div><p class="eyebrow">02 / REVIEW QUEUE</p><h2 id="workspace-title">Find a scenario</h2></div></div>
+<div class="filters" aria-label="Filter scenarios">
+<label for="outcome">Outcome<select id="outcome"><option value="all">All outcomes</option><option value="review">Human review</option><option value="no-send">No send</option><option value="simulation">Simulated action</option><option value="other">Unclassified</option></select></label>
+<label for="segment">Segment<select id="segment"><option value="all">All segments</option></select></label>
+<label for="critical">Critical checks<select id="critical"><option value="all">Any result</option><option value="failed">Critical failure</option><option value="not-failed">No critical failure recorded</option></select></label>
+<label for="scenario">Scenario<select id="scenario"></select></label>
+<button class="button" id="reset" type="button">Reset filters</button>
+</div>
+<p class="small" id="filter-state" role="status" aria-live="polite"></p>
+<p id="empty" class="notice" hidden>No calls match these filters. Reset filters to see all fixtures.</p>
+<div id="body" class="review-grid" hidden>
+<section class="panel playback" aria-labelledby="case-title">
+<div class="head-row case-head"><div><p class="eyebrow" id="case-id">SCENARIO</p><h2 id="case-title"></h2><p class="small" id="case-segment"></p></div><span class="chip" id="case-outcome"></span></div>
+<div class="player">
+<p class="eyebrow">SYNTHETIC CALL AUDIO</p>
+<audio id="audio" controls preload="metadata" aria-label="Synthetic call audio"></audio>
+<p class="small" id="audio-state">Select a timestamped turn to move the player.</p>
+<a class="audio-link" id="audio-link" hidden>Open audio file</a>
+</div>
+<div class="transcript-header"><h3>Transcript</h3><span id="time" class="clock" aria-hidden="true">0:00</span></div>
+<ol class="turns" id="turns" aria-label="Transcript turns"></ol>
+</section>
+<aside aria-label="Evaluation and handoff">
+<section class="panel decision" aria-labelledby="decision-title">
+<p class="eyebrow">03 / HUMAN HANDOFF</p><h2 id="decision-title">What should happen next?</h2>
+<p class="small" id="case-outcome-note"></p><p id="expected"></p><p class="small" id="reason"></p>
+<ul class="tags" id="tags" aria-label="Scenario flags"></ul>
+<p class="boundary">The fixture outcome cannot be changed here. Your decision is saved only in this browser session. No agent, customer, or CRM is notified.</p>
+<div class="review-action" aria-label="Record a local review decision">
+<label for="decision">Your decision<select id="decision"><option value="">Choose a decision</option><option value="pass">Pass review</option><option value="correction">Send for correction</option></select></label>
+<label for="decision-note">Reviewer note <span class="small">(optional)</span><textarea id="decision-note" rows="2" maxlength="400" placeholder="Use fictional details only"></textarea></label>
+<div class="decision-actions"><button id="save-decision" class="button button--primary" type="button">Save local decision</button><button id="export-decisions" class="button" type="button" disabled>Export decisions</button></div>
+<p class="small" id="review-rule"></p><p class="decision-state" id="decision-state" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="panel score" aria-labelledby="score-title">
+<div class="head-row"><div><p class="eyebrow">04 / CHECKLIST</p><h2 id="score-title">Scorecard</h2></div></div>
+<div class="split"><div><span>Critical checks</span><strong id="score-critical">—</strong></div><div><span>Quality checks</span><strong id="score-quality">—</strong></div></div>
+<p class="small">A failed critical check remains visible even when all quality checks pass.</p>
+<ul class="check-list" id="checks" aria-label="Evaluation checks"></ul>
+</section></aside>
+</div>
+</section>
+</main>
+<footer class="shell footer"><span>Renewal Call Review · Product case study by Sachin Kumar</span><a href="index.html">Back to the case study</a></footer>
+<noscript><p class="shell">Enable JavaScript to select and score the scripted calls.</p></noscript>
+</body></html>

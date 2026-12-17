@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="Renewal Desk workflow">
+<rect width="1280" height="560" rx="28" fill="#101b19"/>
+<path d="M0 452h1280M0 160h1280" stroke="#29423c"/>
+<g font-family="system-ui,sans-serif">
+<text x="67" y="79" font-size="24" letter-spacing="4" fill="#9af1c0">RENEWAL DESK · WORKFLOW</text>
+<text x="64" y="137" font-size="47" font-weight="720" fill="#f2f6eb">The next step depends on what’s verified.</text>
+<g fill="#152c24" stroke="#365b4b" stroke-width="2">
+<rect x="65" y="207" width="251" height="191" rx="18"/><rect x="365" y="207" width="251" height="191" rx="18"/><rect x="665" y="207" width="251" height="191" rx="18"/><rect x="965" y="207" width="251" height="191" rx="18"/>
+</g>
+<g font-size="23" font-weight="700" fill="#f2f6eb"><text x="86" y="290">Collect the intent</text><text x="387" y="290">Check trusted facts</text><text x="688" y="290">Choose next step</text><text x="986" y="290">Review the call</text></g>
+<g font-size="17" letter-spacing="1.4" fill="#9af1c0"><text x="86" y="250">01 · LISTEN</text><text x="387" y="250">02 · VERIFY</text><text x="688" y="250">03 · ACT OR HOLD</text><text x="986" y="250">04 · EVALUATE</text></g>
+<g font-size="18" fill="#bdd3c9"><text x="86" y="332">What is the caller asking?</text><text x="86" y="362">What is still unclear?</text><text x="387" y="332">Who has been verified?</text><text x="387" y="362">What state is confirmed?</text><text x="688" y="332">Only an allowed action.</text><text x="688" y="362">Ask a person if needed.</text><text x="986" y="332">Audio, turns and events.</text><text x="986" y="362">Score failures and retest.</text></g>
+<path d="M327 300h25l-7-7m7 7-7 7m281-7h26l-7-7m7 7-7 7m282-7h25l-7-7m7 7-7 7" fill="none" stroke="#9af1c0" stroke-width="3" stroke-linecap="round"/>
+<text x="66" y="502" font-size="22" fill="#9af1c0">Test mode:</text><text x="195" y="502" font-size="22" fill="#bdd3c9">Fictional inputs → policy decisions → simulated outputs. No customer is contacted.</text>
+</g></svg>

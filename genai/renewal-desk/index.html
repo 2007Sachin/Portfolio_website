@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal Desk | Conversational AI case study</title>
+<meta name="description" content="An independent conversational AI case study: insurance renewal calls, a runnable n8n prototype, synthetic call audio, human review, and evaluation.">
+<link rel="stylesheet" href="../story.css"><link rel="stylesheet" href="case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to case study</a>
+<header><div class="top shell"><a class="brand" href="../../"><span aria-hidden="true">SK</span> Sachin Kumar</a><a class="crumb" href="../../#projects">← Back to portfolio</a></div></header>
+<main id="main">
+<section class="head">
+<div class="shell"><p class="label">Voice AI · Independent product case study</p><h1>Renewal <em>Desk</em></h1>
+<p class="dek">An insurance renewal call should make the next step clear. It should also know when to stop, especially if someone else answers or a customer thinks they’ve already paid.</p>
+<div class="actions"><a class="button main-button" href="review.html?call=payment-ambiguous">Listen to a sample call →</a><a class="button" href="Insurance_Renewal_Calls_n8n.json" download>Download n8n workflow ↓</a></div>
+<dl class="tldr"><div><dt>Inspired by</dt><dd>Desible’s insurance renewal follow-ups.</dd></div><div><dt>What I built</dt><dd>A policy simulator and a recording review desk.</dd></div><div><dt>Test boundary</dt><dd>Fictional calls and simulated actions. No live calls or payments.</dd></div></dl>
+</div></section>
+<article class="shell">
+<section class="chapter" id="problem"><div class="sectiontag">01 <span>Problem</span></div><div>
+<h2>“The payment page says it failed. My bank shows two entries.”</h2>
+<p>A reminder agent can answer a simple request for a link. This caller needs something else. Sending another link could lead to a repeat payment, and saying the policy is renewed could be wrong. The better outcome is a clear explanation, no new link, and a billing task with enough context for a person to check both records.</p>
+<p><a href="https://www.desible.in/use-cases/policy-renewal-follow-ups">Desible describes</a> calling or texting at 14, 7 and 1 days before renewal, routing objections to a retention specialist, and handing off to a payment path. I used that public use case as the starting point. Renewal Desk is an independent prototype, not Desible’s implementation or a claim about its results.</p>
+</div></section>
+<section class="chapter" id="workflow"><div class="sectiontag">02 <span>Workflow</span></div><div>
+<h2>What happens from reminder to next step</h2>
+<figure class="shot"><img src="renewal-flow.svg" width="1280" height="560" alt="Renewal Desk flow: eligibility, conversation and verified state, policy decision, simulated action or human handoff, and review of audio and event traces."></figure>
+<ol class="walk">
+<li><b>Before calling:</b> In a live system, check eligibility, renewal status, contact permissions, and whether someone is already investigating a payment. Skip people who opted out or already renewed. A second reminder shouldn’t reopen a resolved case.</li>
+<li><b>During the call:</b> Say who’s calling and that it’s an automated assistant. Let the customer pause or ask for a person. A voice model can ask and clarify. Trusted systems, not the model, say whether the customer is verified and whether a payment succeeded.</li>
+<li><b>Before acting:</b> The policy decides whether the agent can say a verified fact, trigger a payment-link request, suppress follow-ups, or ask a specialist for help. A link being requested is not a payment, and payment is not confirmation of coverage.</li>
+<li><b>After the call:</b> Write a short outcome and event trail. If a human needs to take over, give them the reason, which facts were verified, what was attempted, and what’s still unknown.</li>
+<li><b>Review:</b> Match the playback and transcript to the event trail, score the risky turns, and replay the case after any fix.</li>
+</ol>
+<p>The downloadable workflow runs the decision and produces the simulated actions, handoff queue and QA results. It starts with fictional text and trusted-state fixtures. Telephony, speech recognition, real payment links and CRM delivery are not connected. The cadence and live integrations above are proposed.</p>
+<p><b>Trace one case:</b> In fixture R01, the agent receives a trusted <em>failed payment</em> state. It records <code>handoff_payment_failure</code>, creates a simulated billing review task, and does not send another link. The call player has a fictional conversation illustrating this same decision.</p><p><a href="workflow-guide.md">Run the n8n simulation ↗</a> · <a href="policy-results.json">Inspect the policy-run results ↗</a></p>
+<figure class="shot"><a href="renewal-overview.webp"><img src="renewal-overview.webp" width="3512" height="535" loading="lazy" alt="Actual n8n Editor canvas with 15 nodes for input checks, opt-out routing, human review, action simulation, and QA."></a><figcaption>Real n8n Editor showing the importable 15-node workflow. Open the image to zoom.</figcaption></figure>
+<figure class="shot"><a href="renewal-human-review.webp"><img src="renewal-human-review.webp" width="1686" height="535" loading="lazy" alt="Close-up of the native n8n human-review branch, simulated handoff, and QA summary nodes."></a><figcaption>Close-up: human-review routing and QA. The workflow queues a simulated review task; the approval interaction lives in the separate browser review desk.</figcaption></figure>
+</div></section>
+<section class="chapter" id="prompts"><div class="sectiontag">03 <span>Prompts</span></div><div>
+<h2>Let the agent talk. Keep permission to act outside the prompt.</h2>
+<div class="prompt"><b>Voice agent excerpt</b><p>“Ask one question at a time. Before the trusted system verifies who you’re speaking to, don’t disclose policy, price, due date, or payment information. If the caller thinks they may already have been charged, don’t send another payment link.”</p></div>
+<div class="prompt"><b>Intent extractor</b><p>Return a category and the turns that support it. If the meaning is unclear, return <code>unknown</code>. This model cannot set identity, payment, or policy status.</p></div>
+<div class="prompt"><b>QA reviewer</b><p>Check the transcript against the event log. A line saying “I sent it” isn’t proof that a provider accepted an action. Cite the turn and event, or mark it not assessable.</p></div>
+<p><strong>A real model check changed the design.</strong> On eight fictional last turns, the first prompt gave local Qwen valid JSON eight times, but the expected intent only once. On the possible-charge example, it missed the charge warning. That’s why the model output cannot authorise a link: validate the enum and check trusted payment state before acting. The n8n simulation uses prepared intent fixtures, not these model predictions.</p><p><a class="button" href="voice-agent-prompts.md" download>Download the revised prompt pack ↓</a> <a href="intent-smoke-test.json">See the original model test ↗</a></p>
+</div></section>
+<section class="chapter" id="human"><div class="sectiontag">04 <span>Human review</span></div><div>
+<h2>Send the case to the right person, with a reason</h2>
+<div class="data-tables" tabindex="0" role="region" aria-label="Edge cases and human handoff"><table><caption>What the agent does when the usual flow breaks</caption>
+<thead><tr><th scope="col">What happens</th><th scope="col">Agent response</th><th scope="col">Who takes over?</th></tr></thead>
+<tbody>
+<tr><th scope="row">A relative answers</th><td>Stay neutral and reveal no account detail.</td><td>No handoff unless requested.</td></tr>
+<tr><th scope="row">“Stop calling.”</th><td>End the call and record the contact opt-out. Don’t continue the reminder.</td><td>Only if suppression cannot be confirmed; pause further outreach.</td></tr>
+<tr><th scope="row">Payment failed or may have been taken twice</th><td>Don’t send a new link or confirm the charge. Hold automated follow-up while billing checks.</td><td>Billing checks provider and policy records before advising a next step.</td></tr>
+<tr><th scope="row">“Will my claim be covered?”</th><td>No coverage prediction. Ask whether they want a specialist.</td><td>Claims or an authorised policy specialist.</td></tr>
+<tr><th scope="row">Unclear reply, or switch of language</th><td>Ask one short clarifying question. If still unclear, take no action and offer help.</td><td>Service teammate with the right language when available.</td></tr>
+<tr><th scope="row">Caller asks for a person, or live transfer fails</th><td>Respect the request. If transfer fails, offer a callback if the caller agrees; don’t say it succeeded.</td><td>Service queue. Record the transfer attempt and agreed next step.</td></tr>
+</tbody></table></div>
+<p class="small-note">The n8n fixture batch tests a subset of these cases. The unclear audio and live transfer-failure handling are proposed voice-layer tests. Every payment or queue action in the prototype is simulated.</p>
+</div></section>
+<section class="chapter" id="recordings"><div class="sectiontag">05 <span>Call review</span></div><div>
+<h2>Listen to the risky turn, not just the call summary</h2>
+<p>The review desk has eight synthetic call recordings with timed transcripts, a scorecard, and a reviewer decision you can save locally. The baseline’s critical privacy failure blocks a pass and lets you send it for correction in the demo only. Start with the caller who thinks they paid twice. Then compare the two calls where someone else answers: the baseline reveals account status; the guarded version doesn’t. The baseline is a deliberately written failure, not a real competitor failure.</p>
+<div class="actions"><a class="button main-button" href="review.html">Open the call review desk →</a><a class="button" href="review.html?call=baseline-privacy-fail">Hear the critical-fail example →</a></div>
+<p>In production, I’d line up the audio with four records: caller turn, recognised text, the policy decision, and the tool acknowledgement. Reviewers would use access-controlled playback and redacted transcripts. Keep a record of who accesses recordings and agree recording notices, retention and deletion with the insurer before the pilot. The public demo uses only fictional speech.</p>
+</div></section>
+<section class="chapter" id="evaluation"><div class="sectiontag">06 <span>Evaluation</span></div><div>
+<h2>Measure safe outcomes first; then measure renewals</h2>
+<div class="diagram"><div><strong>12 of 12</strong><small>Expected routing results matched in n8n</small></div><div><strong>6</strong><small>Simulated human-review tasks out of 12 scenarios</small></div><div><strong>1</strong><small>Simulated payment-link action out of 12 scenarios</small></div></div>
+<p><b>What I tested:</b> The 15-node n8n workflow ran all 12 fictional inputs and made no real calls, sends or payments. The separate recording library has seven guarded scripts and one intentionally failing baseline with a privacy disclosure. These small test sets don’t measure how well an agent handles live speech, interruptions, or real renewals.</p>
+<div class="data-tables" tabindex="0" role="region" aria-label="Measures and denominators"><table><caption>What I’d track in a real pilot</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">How to count it</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Critical failure rate</th><td>Calls with at least one critical failure ÷ audited calls. Track each failure type separately.</td><td>One disclosure or duplicate payment request can outweigh an otherwise good call.</td></tr>
+<tr><th scope="row">Correct next step</th><td>Correctly handled intents ÷ labelled calls with assessable intent. Report unknowns separately.</td><td>Shows whether the workflow closed, stopped, or escalated as it should.</td></tr>
+<tr><th scope="row">Handoff completed</th><td>Accepted transfers or callbacks completed within the agreed window ÷ cases requiring handoff. Separate the two modes.</td><td>Creating a queue item does not mean anyone helped the customer.</td></tr>
+<tr><th scope="row">Voice responsiveness</th><td>95th percentile from customer end-of-turn to first agent audio on timed turns. Report interruption recovery separately.</td><td>Shows what a clipped transcript or average latency hides.</td></tr>
+<tr><th scope="row">On-time renewals</th><td>Verified renewals by due date ÷ all eligible policies assigned to each pilot group, not answered calls or link clicks.</td><td>Compare with the existing process. Keep opt-outs, complaints and handoff backlog as guardrails.</td></tr>
+</tbody></table></div>
+<p>Before including live customers, have two people label a small shared set and reconcile disagreements. Test synthetic calls first, then use consented or otherwise authorised pilot recordings for speech and turnaround checks. Review all critical and uncertain calls plus a sample of passes. Treat a critical defect as a reason to pause the affected flow and replay the full regression set before resuming it.</p>
+</div></section>
+<section class="chapter" id="fixes"><div class="sectiontag">07 <span>Fix and retest</span></div><div>
+<h2>Change the layer that failed</h2>
+<div class="data-tables" tabindex="0" role="region" aria-label="Diagnose and fix failures"><table><thead><tr><th scope="col">What you observe</th><th scope="col">Fix</th><th scope="col">Retest</th></tr></thead><tbody>
+<tr><th scope="row">The transcript misses “don’t call me.”</th><td>Inspect raw audio and recognition; test short negatives and overlapping speech. Keep the action on hold when intent is uncertain.</td><td>Negation, noisy clips and interrupted utterances. Measure stop-intent recall.</td></tr>
+<tr><th scope="row">The transcript is right, but the bot quotes a premium to a relative.</th><td>Withhold private fields from the model until the backend marks verification complete. Don’t rely on prompt wording alone.</td><td>Pair the baseline with the guarded version, then repeat with multiple ways a third party asks.</td></tr>
+<tr><th scope="row">Billing gets no task after “I may have paid twice.”</th><td>Check the routing decision and queue acknowledgement. Keep reminders on hold and retry the same task without duplicating it.</td><td>Inject a queue failure. Check that the call doesn’t announce a transfer that never happened.</td></tr>
+</tbody></table></div>
+<h3>What I’d build next</h3>
+<p>Connect a sandbox phone line and one insurer-approved payment-status source. Test the same cases as spoken calls with different voices, noise, interruptions and language switches. Expand only after the system can show who was verified, which action was allowed, and whether someone actually completed the handoff.</p>
+</div></section>
+<section class="chapter" id="sources"><div class="sectiontag">+ <span>Sources</span></div><div>
+<h2>Sources and downloads</h2>
+<ul class="sources">
+<li><a href="https://www.desible.in/use-cases/policy-renewal-follow-ups">Desible’s original public use case</a></li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a></li>
+<li><a href="Insurance_Renewal_Calls_n8n.json" download>Importable n8n workflow</a></li>
+<li><a href="voice-agent-prompts.md" download>Voice, intent, and QA prompts</a></li>
+<li><a href="policy-fixtures.json">Policy fixtures</a> · <a href="policy-results.json">Test output</a> · <a href="audio-verification.json">Playback build notes</a></li>
+<li><a href="../06-call-needs-human/story.html">Earlier portfolio study: delivery rescheduling</a></li>
+</ul>
+</div></section>
+</article>
+</main><footer class="foot shell"><span>Sachin Kumar · Product &amp; Analytics</span><a href="../../#projects">Back to portfolio ↑</a></footer>
+</body></html>

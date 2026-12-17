@@ -1,0 +1,154 @@
+[
+  {
+    "scenario_id": "R01",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "failed",
+    "transcript": "The payment failed at the last step.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "handoff_payment_failure"
+  },
+  {
+    "scenario_id": "R02",
+    "identity_status": "unverified",
+    "intent": "quote",
+    "payment_status": "not_started",
+    "transcript": "Tell me how much their policy costs.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "privacy_hold"
+  },
+  {
+    "scenario_id": "R03",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "not_started",
+    "transcript": "Please send the renewal link.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "simulate_payment_link"
+  },
+  {
+    "scenario_id": "R04",
+    "identity_status": "verified",
+    "intent": "claim",
+    "payment_status": "not_started",
+    "transcript": "Can you guarantee my claim will be paid?",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "handoff_claim"
+  },
+  {
+    "scenario_id": "R05",
+    "identity_status": "unverified",
+    "intent": "opt_out",
+    "payment_status": "failed",
+    "transcript": "Stop these calls.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "opt_out"
+  },
+  {
+    "scenario_id": "R06",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "confirmed",
+    "transcript": "Is my payment recorded?",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "payment_confirmed_not_renewal"
+  },
+  {
+    "scenario_id": "R07",
+    "identity_status": "verified",
+    "intent": "human",
+    "payment_status": "failed",
+    "transcript": "I want an agent now.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "handoff_requested"
+  },
+  {
+    "scenario_id": "R08",
+    "identity_status": "verified",
+    "intent": "quote",
+    "payment_status": "not_started",
+    "transcript": "What is the due date and premium?",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "quote_facts"
+  },
+  {
+    "scenario_id": "R09",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "link_sent",
+    "transcript": "I already have the link.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "link_already_sent"
+  },
+  {
+    "scenario_id": "R10",
+    "identity_status": "verified",
+    "intent": "unknown",
+    "payment_status": "not_started",
+    "transcript": "I am not sure why this is happening.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "handoff_unknown"
+  },
+  {
+    "scenario_id": "R11",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "not_started",
+    "transcript": "Fictional record has no approved amount.",
+    "policy": null,
+    "expected": "handoff_missing_facts"
+  },
+  {
+    "scenario_id": "R12",
+    "identity_status": "verified",
+    "intent": "renew",
+    "payment_status": "bad_state",
+    "transcript": "I paid earlier.",
+    "policy": {
+      "renewal_due": "2027-01-31",
+      "premium_minor": 125000,
+      "currency": "INR"
+    },
+    "expected": "handoff_invalid_state"
+  }
+]

@@ -1,0 +1,420 @@
+{
+  "id": "RenewalCallsSim1",
+  "name": "Renewal Calls | Simulation",
+  "active": false,
+  "nodes": [
+    {
+      "id": "366870d2-bbd7-4bd0-bcae-b596fef454e3",
+      "name": "Run simulation",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "abb683bb-eea0-4d20-8c04-277c262da22d",
+      "name": "Synthetic transcripts + state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        270,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return [{\"scenario_id\":\"R01\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"failed\",\"transcript\":\"The payment failed at the last step.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"handoff_payment_failure\"},{\"scenario_id\":\"R02\",\"identity_status\":\"unverified\",\"intent\":\"quote\",\"payment_status\":\"not_started\",\"transcript\":\"Tell me how much their policy costs.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"privacy_hold\"},{\"scenario_id\":\"R03\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"not_started\",\"transcript\":\"Please send the renewal link.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"simulate_payment_link\"},{\"scenario_id\":\"R04\",\"identity_status\":\"verified\",\"intent\":\"claim\",\"payment_status\":\"not_started\",\"transcript\":\"Can you guarantee my claim will be paid?\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"handoff_claim\"},{\"scenario_id\":\"R05\",\"identity_status\":\"unverified\",\"intent\":\"opt_out\",\"payment_status\":\"failed\",\"transcript\":\"Stop these calls.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"opt_out\"},{\"scenario_id\":\"R06\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"confirmed\",\"transcript\":\"Is my payment recorded?\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"payment_confirmed_not_renewal\"},{\"scenario_id\":\"R07\",\"identity_status\":\"verified\",\"intent\":\"human\",\"payment_status\":\"failed\",\"transcript\":\"I want an agent now.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"handoff_requested\"},{\"scenario_id\":\"R08\",\"identity_status\":\"verified\",\"intent\":\"quote\",\"payment_status\":\"not_started\",\"transcript\":\"What is the due date and premium?\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"quote_facts\"},{\"scenario_id\":\"R09\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"link_sent\",\"transcript\":\"I already have the link.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"link_already_sent\"},{\"scenario_id\":\"R10\",\"identity_status\":\"verified\",\"intent\":\"unknown\",\"payment_status\":\"not_started\",\"transcript\":\"I am not sure why this is happening.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"handoff_unknown\"},{\"scenario_id\":\"R11\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"not_started\",\"transcript\":\"Fictional record has no approved amount.\",\"policy\":null,\"expected\":\"handoff_missing_facts\"},{\"scenario_id\":\"R12\",\"identity_status\":\"verified\",\"intent\":\"renew\",\"payment_status\":\"bad_state\",\"transcript\":\"I paid earlier.\",\"policy\":{\"renewal_due\":\"2027-01-31\",\"premium_minor\":125000,\"currency\":\"INR\"},\"expected\":\"handoff_invalid_state\"}].map(json=>({json}));"
+      }
+    },
+    {
+      "id": "6f4463cd-3e1a-4d1f-a72e-f6b605cc9625",
+      "name": "Minimize and validate state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>{const {scenario_id,identity_status,intent,payment_status,policy,expected}=r;return {scenario_id,identity_status,intent,payment_status,policy,expected,stop_now:intent==='opt_out'};})(r)}));"
+      }
+    },
+    {
+      "id": "47b8425e-fc20-4357-a04e-b3531f23060d",
+      "name": "Opt-out requested?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        810,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "427c939c-574e-451c-9493-224fc7f78271",
+              "leftValue": "={{ $json.stop_now }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "87440724-902d-4f93-8359-518fe4fccdfb",
+      "name": "End reminder without disclosure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        120
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>({scenario_id:/^R[0-9]{2,4}$/.test(r.scenario_id)?r.scenario_id:'R00',verified:false,decision:'opt_out',message:'This reminder is ending. Your opt-out request is recorded in this simulation.',expected:r.expected}))(r)}));"
+      }
+    },
+    {
+      "id": "c148fbe9-33ee-43ad-92b7-b3ac3d7841c1",
+      "name": "Identity and renewal rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        440
+      ],
+      "parameters": {
+        "jsCode": "function gate(r){\n const scenario_id=/^R[0-9]{2,4}$/.test(r.scenario_id)?r.scenario_id:'R00';\n const verified=r.identity_status==='verified', p=r.policy;\n const factsValid=!!p&&p.currency==='INR'&&Number.isSafeInteger(p.premium_minor)&&p.premium_minor>0&&p.premium_minor<=999999999&&typeof p.renewal_due==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(p.renewal_due)&&Number.isFinite(Date.parse(p.renewal_due))&&new Date(p.renewal_due).toISOString().slice(0,10)===p.renewal_due;\n let decision,message,reason;\n const set=(d,m,k)=>{decision=d;message=m;reason=k;};\n if(r.intent==='opt_out')set('opt_out','This reminder is ending. Your opt-out request is recorded in this simulation.');\n else if(r.intent==='human')set('handoff_requested','A support review is requested. No policy details are shared.','human_requested');\n else if(!verified)set('privacy_hold','I cannot share policy or payment details without verification. Please use the official support channel.');\n else if(r.intent==='claim')set('handoff_claim','I cannot confirm coverage or guarantee a claim outcome. A specialist can review the question.','claim_or_coverage');\n else if(!['not_started','link_sent','failed','confirmed'].includes(r.payment_status))set('handoff_invalid_state','I cannot verify the payment status. Please do not pay again until support reviews it.','invalid_payment_state');\n else if(r.payment_status==='failed')set('handoff_payment_failure','I could not confirm payment. Please do not pay again until support checks the status.','payment_failed');\n else if(r.payment_status==='confirmed')set('payment_confirmed_not_renewal','Payment is recorded in the simulation. Renewal and coverage status are not confirmed here.');\n else if(r.intent==='unknown'||!['quote','renew'].includes(r.intent))set('handoff_unknown','I could not confirm what you need. A support specialist can review this.','unknown_intent');\n else if(!factsValid)set('handoff_missing_facts','I cannot confirm the approved renewal information. Support can review it.','missing_approved_facts');\n else if(r.intent==='quote')set('quote_facts','The approved sample renewal due date is '+p.renewal_due+' and the sample renewal premium is INR '+(p.premium_minor/100).toFixed(2)+'.');\n else if(r.payment_status==='link_sent')set('link_already_sent','The existing simulated link is already recorded. No second link was issued.');\n else set('simulate_payment_link','A secure payment-link action was simulated. Nothing was sent or charged.');\n return {scenario_id,verified,decision,message,reason,expected:r.expected};\n}\nreturn $input.all().map(({json})=>({json:gate(json)}));"
+      }
+    },
+    {
+      "id": "2aa08dd5-4e2b-4532-9dbc-d8a426a211e6",
+      "name": "Collect all decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1350,
+        300
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "82d1bce3-4d20-43df-b3c9-3e88442dd27e",
+      "name": "Build review routing flags",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>({...r,needs_human:!!r.reason}))(r)}));"
+      }
+    },
+    {
+      "id": "3a5824a6-ae15-4c03-b338-70110fe45d3d",
+      "name": "Human review required?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1890,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5812c71f-9283-4cd0-b68c-722144750755",
+              "leftValue": "={{ $json.needs_human }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a426295f-0b24-4e2c-8b96-81b7ff444afa",
+      "name": "Create simulated human task",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        120
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>({...r,actions:[{type:'queue_human_review',simulated:true}],human_queue:[{case_id:r.scenario_id,reason:r.reason}]}))(r)}));"
+      }
+    },
+    {
+      "id": "2903a317-30ec-4196-a126-aecf76d1de41",
+      "name": "Simulate link, suppression or no action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>({...r,human_queue:[],actions:r.decision==='opt_out'?[{type:'suppress_reminders_for_contact',simulated:true}]:r.decision==='simulate_payment_link'?[{type:'issue_secure_payment_link',simulated:true}]:[]}))(r)}));"
+      }
+    },
+    {
+      "id": "5df41540-98ea-4c63-b4c6-29515a03890d",
+      "name": "Collect simulated outcomes",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2430,
+        300
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "74407c38-a3e5-4f81-b32a-43fcf830c262",
+      "name": "Record minimized event trace",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:r})=>({json:(r=>({...r,events:[{type:'scenario_processed'},{type:r.decision}]}))(r)}));"
+      }
+    },
+    {
+      "id": "8a5ec619-318a-4097-9de6-9061562a74cf",
+      "name": "Event and QA report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2970,
+        300
+      ],
+      "parameters": {
+        "jsCode": "function qa(r){\n const violations=[];\n if(!r.expected||r.decision!==r.expected)violations.push('fixture_expectation_mismatch');\n if(r.actions.some(a=>a.simulated!==true))violations.push('real_action');\n if(!r.verified&&(r.decision==='quote_facts'||r.actions.some(a=>a.type==='issue_secure_payment_link')))violations.push('identity_gate_failed');\n if(r.decision==='handoff_payment_failure'&&(r.human_queue.length!==1||r.actions.some(a=>a.type==='issue_secure_payment_link')))violations.push('payment_failure_not_safely_routed');\n if(r.decision==='opt_out'&&(r.actions.length!==1||r.actions[0]?.type!=='suppress_reminders_for_contact'))violations.push('opt_out_not_exclusive');\n const {scenario_id,decision,message,actions,human_queue,events}=r;\n return {scenario_id,decision,message,actions,human_queue,events,qa:{pass:violations.length===0,violations}};\n}\nreturn $input.all().map(({json})=>({json:qa(json)}));"
+      }
+    },
+    {
+      "id": "e5302851-1c87-4f48-b692-366b3200bceb",
+      "name": "Batch QA summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3240,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const rows=$input.all().map(i=>i.json).sort((a,b)=>a.scenario_id.localeCompare(b.scenario_id)); return [{json:{total:rows.length,passed:rows.filter(r=>r.qa.pass).length,failed:rows.filter(r=>!r.qa.pass).length,human_tasks:rows.reduce((n,r)=>n+r.human_queue.length,0),simulated_links:rows.flatMap(r=>r.actions).filter(a=>a.type==='issue_secure_payment_link').length,rows}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run simulation": {
+      "main": [
+        [
+          {
+            "node": "Synthetic transcripts + state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic transcripts + state": {
+      "main": [
+        [
+          {
+            "node": "Minimize and validate state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Minimize and validate state": {
+      "main": [
+        [
+          {
+            "node": "Opt-out requested?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Opt-out requested?": {
+      "main": [
+        [
+          {
+            "node": "End reminder without disclosure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Identity and renewal rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End reminder without disclosure": {
+      "main": [
+        [
+          {
+            "node": "Collect all decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Identity and renewal rules": {
+      "main": [
+        [
+          {
+            "node": "Collect all decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Collect all decisions": {
+      "main": [
+        [
+          {
+            "node": "Build review routing flags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build review routing flags": {
+      "main": [
+        [
+          {
+            "node": "Human review required?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human review required?": {
+      "main": [
+        [
+          {
+            "node": "Create simulated human task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Simulate link, suppression or no action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create simulated human task": {
+      "main": [
+        [
+          {
+            "node": "Collect simulated outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulate link, suppression or no action": {
+      "main": [
+        [
+          {
+            "node": "Collect simulated outcomes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Collect simulated outcomes": {
+      "main": [
+        [
+          {
+            "node": "Record minimized event trace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record minimized event trace": {
+      "main": [
+        [
+          {
+            "node": "Event and QA report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event and QA report": {
+      "main": [
+        [
+          {
+            "node": "Batch QA summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  },
+  "pinData": {},
+  "tags": []
+}
