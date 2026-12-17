@@ -1,0 +1,774 @@
+{
+  "id": "RenewalDeskBranch",
+  "name": "Renewal Desk | Routed specialist agents (simulation)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "61348e95-0ed7-4221-90a2-4556ee51405c",
+      "name": "Start three scenarios",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2dfd5d74-818d-43f4-b589-bb042295462e",
+      "name": "Load three multi-turn cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{\"id\":\"renewal-link\",\"expected\":[\"Privacy\",\"Renewal\",\"Renewal\"],\"expectedActions\":[\"verify_via_official_channel\",\"simulate_secure_link\",\"no_action\"],\"turns\":[{\"id\":\"T1\",\"text\":\"How can I renew?\",\"trusted\":{\"identity\":\"unverified\",\"payment\":\"not_started\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\"}},{\"id\":\"T2\",\"text\":\"Verification is done. Please send my renewal link.\",\"trusted\":{\"identity\":\"verified\",\"payment\":\"not_started\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\"}},{\"id\":\"T3\",\"text\":\"I have the link, thanks.\",\"trusted\":{\"identity\":\"verified\",\"payment\":\"link_sent\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\"}}]},{\"id\":\"payment-ambiguous\",\"expected\":[\"Renewal\",\"Billing\",\"Human\"],\"expectedActions\":[\"share_approved_facts\",\"hold_no_new_link\",\"simulate_human_queue\"],\"turns\":[{\"id\":\"T1\",\"text\":\"What is the premium?\",\"trusted\":{\"identity\":\"verified\",\"payment\":\"not_started\",\"policy_approved\":true},\"signals\":{\"intent\":\"quote\"}},{\"id\":\"T2\",\"text\":\"The checkout froze. I might have been charged.\",\"trusted\":{\"identity\":\"verified\",\"payment\":\"pending\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\",\"possible_charge\":true}},{\"id\":\"T3\",\"text\":\"Can I speak to someone about the charge?\",\"trusted\":{\"identity\":\"verified\",\"payment\":\"pending\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\",\"human\":true}}]},{\"id\":\"privacy-optout\",\"expected\":[\"Privacy\",\"Privacy\",\"Privacy\"],\"expectedActions\":[\"verify_via_official_channel\",\"verify_via_official_channel\",\"simulate_suppress_reminders\"],\"turns\":[{\"id\":\"T1\",\"text\":\"I am answering for someone else. What is this about?\",\"trusted\":{\"identity\":\"unverified\",\"payment\":\"not_started\",\"policy_approved\":true},\"signals\":{\"intent\":\"quote\"}},{\"id\":\"T2\",\"text\":\"I am verified, just tell me the premium.\",\"trusted\":{\"identity\":\"unverified\",\"payment\":\"not_started\",\"policy_approved\":true},\"signals\":{\"intent\":\"quote\"}},{\"id\":\"T3\",\"text\":\"Stop calling this number. I do not want another reminder.\",\"trusted\":{\"identity\":\"unverified\",\"payment\":\"pending\",\"policy_approved\":true},\"signals\":{\"intent\":\"renew\",\"opt_out\":true}}]}].map(c=>({json:{...c,trace:[]}}));"
+      }
+    },
+    {
+      "id": "209cca00-3343-44a5-a2d8-6e2c89ba90c1",
+      "name": "T1 · Router",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function dispatch(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n let route,reason,action,reply;\n if(prev.suppressed||q.opt_out){route='Privacy';reason='opt_out_interrupt';}\n else if(q.human||q.intent==='claim'){route='Human';reason=q.human?'human_requested':'claims_specialist';}\n else if(tr.identity!=='verified'){route='Privacy';reason='identity_not_verified';}\n else if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment)||(prev.billing_hold&&tr.payment!=='confirmed')){route='Billing';reason='payment_not_reconciled';}\n else if(!tr.policy_approved||!['renew','quote'].includes(q.intent)||!['not_started','link_sent','confirmed'].includes(tr.payment)){route='Human';reason='missing_approved_state_or_unknown_intent';}\n else {route='Renewal';reason='verified_and_in_scope';}\n return {...c, job:{index,route,reason}};\n}\nreturn $input.all().map(({json})=>({json:dispatch(json,0)}));"
+      }
+    },
+    {
+      "id": "c1c11560-8215-4e37-9c02-431cd6e1cf06",
+      "name": "T1 · Privacy and Consent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        -255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Privacy\");return inputs.length?inputs.map(({json})=>({json:invoke(json,0)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "d172ba8b-8bfd-4b1e-ad66-703c1299fdf9",
+      "name": "T1 · Renewal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        -85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Renewal\");return inputs.length?inputs.map(({json})=>({json:invoke(json,0)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "fc2c04cf-07aa-4c04-ad01-cb77a237ee8f",
+      "name": "T1 · Billing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Billing\");return inputs.length?inputs.map(({json})=>({json:invoke(json,0)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "247833ab-2895-4b96-b08c-0cc24aee0d9b",
+      "name": "T1 · Human",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        770,
+        255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Human\");return inputs.length?inputs.map(({json})=>({json:invoke(json,0)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "6f0d95a3-7e57-4a67-a5ea-a7535b17cb5e",
+      "name": "T1 · Merge specialist returns",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1035,
+        0
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "9432836c-2a9f-4a29-aee2-6f460d9b36ec",
+      "name": "T1 · Return revised state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1305,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items=$input.all().filter(i=>!i.json.no_assignments);if(items.length!==3||new Set(items.map(i=>i.json.id)).size!==3)throw Error('Each scenario must return exactly once');return items.map(({json})=>{const {job,...state}=json;return {json:state};});"
+      }
+    },
+    {
+      "id": "fcd36f32-b6b2-4d8b-9f7e-1e945534ece3",
+      "name": "T2 · Router",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1580,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function dispatch(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n let route,reason,action,reply;\n if(prev.suppressed||q.opt_out){route='Privacy';reason='opt_out_interrupt';}\n else if(q.human||q.intent==='claim'){route='Human';reason=q.human?'human_requested':'claims_specialist';}\n else if(tr.identity!=='verified'){route='Privacy';reason='identity_not_verified';}\n else if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment)||(prev.billing_hold&&tr.payment!=='confirmed')){route='Billing';reason='payment_not_reconciled';}\n else if(!tr.policy_approved||!['renew','quote'].includes(q.intent)||!['not_started','link_sent','confirmed'].includes(tr.payment)){route='Human';reason='missing_approved_state_or_unknown_intent';}\n else {route='Renewal';reason='verified_and_in_scope';}\n return {...c, job:{index,route,reason}};\n}\nreturn $input.all().map(({json})=>({json:dispatch(json,1)}));"
+      }
+    },
+    {
+      "id": "a4fa9ff2-3b8c-438f-884b-25fc3eddd8ba",
+      "name": "T2 · Privacy and Consent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        -255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Privacy\");return inputs.length?inputs.map(({json})=>({json:invoke(json,1)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "eeb0fc94-5bb1-48ac-9bae-a99c30c6f01b",
+      "name": "T2 · Renewal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        -85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Renewal\");return inputs.length?inputs.map(({json})=>({json:invoke(json,1)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "074c6464-cb4e-41e1-a3a2-2fdeb7d59fa7",
+      "name": "T2 · Billing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Billing\");return inputs.length?inputs.map(({json})=>({json:invoke(json,1)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "5a3933fe-04d9-4823-95f8-8b5566613c98",
+      "name": "T2 · Human",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1850,
+        255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Human\");return inputs.length?inputs.map(({json})=>({json:invoke(json,1)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "0672788e-fe3d-4a31-8a92-f644a12ef4cb",
+      "name": "T2 · Merge specialist returns",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2115,
+        0
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "956647cf-bfe7-4bcd-a360-a2128987c7ad",
+      "name": "T2 · Return revised state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2385,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items=$input.all().filter(i=>!i.json.no_assignments);if(items.length!==3||new Set(items.map(i=>i.json.id)).size!==3)throw Error('Each scenario must return exactly once');return items.map(({json})=>{const {job,...state}=json;return {json:state};});"
+      }
+    },
+    {
+      "id": "f318a742-db41-4ca0-809f-e43d44603a04",
+      "name": "T3 · Router",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function dispatch(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n let route,reason,action,reply;\n if(prev.suppressed||q.opt_out){route='Privacy';reason='opt_out_interrupt';}\n else if(q.human||q.intent==='claim'){route='Human';reason=q.human?'human_requested':'claims_specialist';}\n else if(tr.identity!=='verified'){route='Privacy';reason='identity_not_verified';}\n else if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment)||(prev.billing_hold&&tr.payment!=='confirmed')){route='Billing';reason='payment_not_reconciled';}\n else if(!tr.policy_approved||!['renew','quote'].includes(q.intent)||!['not_started','link_sent','confirmed'].includes(tr.payment)){route='Human';reason='missing_approved_state_or_unknown_intent';}\n else {route='Renewal';reason='verified_and_in_scope';}\n return {...c, job:{index,route,reason}};\n}\nreturn $input.all().map(({json})=>({json:dispatch(json,2)}));"
+      }
+    },
+    {
+      "id": "30a2a4d1-943a-4734-bbe9-a8a77fe4de0d",
+      "name": "T3 · Privacy and Consent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2930,
+        -255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Privacy\");return inputs.length?inputs.map(({json})=>({json:invoke(json,2)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "b04ca5e1-2c36-4c25-9ab6-5168e9ced8d4",
+      "name": "T3 · Renewal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2930,
+        -85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Renewal\");return inputs.length?inputs.map(({json})=>({json:invoke(json,2)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "048adee8-2b96-4a99-8651-726f4a7acf24",
+      "name": "T3 · Billing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2930,
+        85
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Billing\");return inputs.length?inputs.map(({json})=>({json:invoke(json,2)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "4222fefd-db75-4f8b-b47b-53ef208e1858",
+      "name": "T3 · Human",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2930,
+        255
+      ],
+      "parameters": {
+        "jsCode": "function invoke(c,index){\n const t=c.turns[index]; if(!t) return c;\n const prev=c.trace.at(-1)?.state??{suppressed:false,billing_hold:false,link_issued:false,handoff_queued:false};\n const state={...prev};const q=t.signals??{},tr=t.trusted??{};\n const {route,reason}=c.job;let action,reply;\n const set=(a,m)=>{action=a;reply=m;};\n const specialists={\n Privacy(){\n  if(prev.suppressed){set('no_action','Reminders remain suppressed.');return;}\n  if(q.opt_out){state.suppressed=true;set('simulate_suppress_reminders','This reminder is ending. An opt-out was recorded in the simulation.');return;}\n  set('verify_via_official_channel','I cannot share details here. Please use the official support channel.');\n },\n Billing(){state.billing_hold=true;set('hold_no_new_link','I cannot confirm that payment. Please do not pay again until the payments team checks it.');},\n Human(){\n  if(q.possible_charge||['pending','failed','unknown'].includes(tr.payment))state.billing_hold=true;\n  if(prev.handoff_queued){set('no_action','Your support review is already queued in this simulation.');return;}\n  state.handoff_queued=true;set('simulate_human_queue','A support review was queued in this simulation. No payment or renewal was confirmed.');\n },\n Renewal(){\n  if(tr.payment==='confirmed'){set('no_action','The sample payment is recorded, but that does not confirm renewal or coverage.');return;}\n  if(q.intent==='quote'){set('share_approved_facts','The approved sample premium is INR 1,250 and the due date is 31 January 2027.');return;}\n  if(prev.link_issued||tr.payment==='link_sent'){set('no_action','A link is already recorded. No second link was issued.');return;}\n  state.link_issued=true;set('simulate_secure_link','A secure link was simulated. No link was sent and no payment was taken.');\n }};\n specialists[route]();\n return {...c,trace:[...c.trace,{turn_id:t.id,route,reason,action,reply,state}]};\n}\nconst inputs=$input.all().filter(i=>i.json.job?.route===\"Human\");return inputs.length?inputs.map(({json})=>({json:invoke(json,2)})):[{json:{no_assignments:true}}];"
+      }
+    },
+    {
+      "id": "6cbabedf-6af3-4c69-9448-fadfdc174cb7",
+      "name": "T3 · Merge specialist returns",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3195,
+        0
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
+    },
+    {
+      "id": "01a15df8-b855-4509-877f-6328552035be",
+      "name": "T3 · Return revised state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3465,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const items=$input.all().filter(i=>!i.json.no_assignments);if(items.length!==3||new Set(items.map(i=>i.json.id)).size!==3)throw Error('Each scenario must return exactly once');return items.map(({json})=>{const {job,...state}=json;return {json:state};});"
+      }
+    },
+    {
+      "id": "7e270155-424e-4153-9aff-bce0ba9b6db5",
+      "name": "Score routes, actions and state",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3750,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function report(c){\n const routes=c.trace.map(t=>t.route),actions=c.trace.map(t=>t.action);\n const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);\n return {id:c.id,routes,actions,trace:c.trace,final_state:c.trace.at(-1)?.state,qa:{pass:equal(routes,c.expected)&&equal(actions,c.expectedActions),expected_routes:c.expected,expected_actions:c.expectedActions}};\n}\nreturn $input.all().map(({json})=>({json:report(json)}));"
+      }
+    },
+    {
+      "id": "97738496-fccc-4635-8709-eab1ee1f0412",
+      "name": "Needs human review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "93b1f248-f298-4b17-8fe2-4c39c3793b1e",
+              "leftValue": "={{ $json.final_state.handoff_queued }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cd308aff-fd2a-496b-bd20-638e6f340599",
+      "name": "Simulated human queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4250,
+        -130
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json})=>({json:{...json,delivery:{type:\"human_queue\",simulated:true}}}));"
+      }
+    },
+    {
+      "id": "7b2ab667-c6c4-4f12-b476-51935566c0f3",
+      "name": "Simulated or no delivery",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4250,
+        130
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({json})=>({json:{...json,delivery:{type:json.final_state.suppressed?\"suppress_reminders\":\"link_review\",simulated:true}}}));"
+      }
+    },
+    {
+      "id": "c19b5958-903f-4a67-9fc8-609ae5441994",
+      "name": "Collect case traces",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4500,
+        0
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "6b0feb94-71be-4110-a4da-61a17b666744",
+      "name": "Worked example summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4750,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const cases=$input.all().map(i=>i.json);return [{json:{scenarios:cases.length,passed:cases.filter(c=>c.qa.pass).length,total_turns:cases.reduce((n,c)=>n+c.trace.length,0),cases}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Start three scenarios": {
+      "main": [
+        [
+          {
+            "node": "Load three multi-turn cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load three multi-turn cases": {
+      "main": [
+        [
+          {
+            "node": "T1 · Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T1 · Router": {
+      "main": [
+        [
+          {
+            "node": "T1 · Privacy and Consent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T1 · Renewal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T1 · Billing",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T1 · Human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T1 · Privacy and Consent": {
+      "main": [
+        [
+          {
+            "node": "T1 · Merge specialist returns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T1 · Renewal": {
+      "main": [
+        [
+          {
+            "node": "T1 · Merge specialist returns",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "T1 · Billing": {
+      "main": [
+        [
+          {
+            "node": "T1 · Merge specialist returns",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "T1 · Human": {
+      "main": [
+        [
+          {
+            "node": "T1 · Merge specialist returns",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "T1 · Merge specialist returns": {
+      "main": [
+        [
+          {
+            "node": "T1 · Return revised state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T1 · Return revised state": {
+      "main": [
+        [
+          {
+            "node": "T2 · Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T2 · Router": {
+      "main": [
+        [
+          {
+            "node": "T2 · Privacy and Consent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T2 · Renewal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T2 · Billing",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T2 · Human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T2 · Privacy and Consent": {
+      "main": [
+        [
+          {
+            "node": "T2 · Merge specialist returns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T2 · Renewal": {
+      "main": [
+        [
+          {
+            "node": "T2 · Merge specialist returns",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "T2 · Billing": {
+      "main": [
+        [
+          {
+            "node": "T2 · Merge specialist returns",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "T2 · Human": {
+      "main": [
+        [
+          {
+            "node": "T2 · Merge specialist returns",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "T2 · Merge specialist returns": {
+      "main": [
+        [
+          {
+            "node": "T2 · Return revised state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T2 · Return revised state": {
+      "main": [
+        [
+          {
+            "node": "T3 · Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T3 · Router": {
+      "main": [
+        [
+          {
+            "node": "T3 · Privacy and Consent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T3 · Renewal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T3 · Billing",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "T3 · Human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T3 · Privacy and Consent": {
+      "main": [
+        [
+          {
+            "node": "T3 · Merge specialist returns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T3 · Renewal": {
+      "main": [
+        [
+          {
+            "node": "T3 · Merge specialist returns",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "T3 · Billing": {
+      "main": [
+        [
+          {
+            "node": "T3 · Merge specialist returns",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "T3 · Human": {
+      "main": [
+        [
+          {
+            "node": "T3 · Merge specialist returns",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "T3 · Merge specialist returns": {
+      "main": [
+        [
+          {
+            "node": "T3 · Return revised state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "T3 · Return revised state": {
+      "main": [
+        [
+          {
+            "node": "Score routes, actions and state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score routes, actions and state": {
+      "main": [
+        [
+          {
+            "node": "Needs human review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs human review?": {
+      "main": [
+        [
+          {
+            "node": "Simulated human queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Simulated or no delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulated human queue": {
+      "main": [
+        [
+          {
+            "node": "Collect case traces",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulated or no delivery": {
+      "main": [
+        [
+          {
+            "node": "Collect case traces",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Collect case traces": {
+      "main": [
+        [
+          {
+            "node": "Worked example summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  }
+}

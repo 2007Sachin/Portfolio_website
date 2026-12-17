@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<rect width="1280" height="650" rx="24" fill="#101b19"/><defs><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0l8 4-8 4" fill="#98e9b8"/></marker></defs>
+<g font-family="system-ui,sans-serif"><text x="63" y="72" fill="#98e9b8" font-size="22" letter-spacing="3">MULTI-AGENT ROUTING</text><text x="61" y="126" fill="#f3f5eb" font-size="44" font-weight="700">Each turn can change the next step.</text>
+<rect x="52" y="166" width="390" height="78" rx="15" fill="#182f28" stroke="#577d68"/><text x="75" y="215" fill="#f3f5eb" font-size="23" font-weight="620">Latest turn + trusted call state</text>
+<rect x="498" y="166" width="284" height="78" rx="15" fill="#254739" stroke="#98e9b8"/><text x="529" y="215" fill="#f3f5eb" font-size="26" font-weight="700">Turn router</text>
+<path d="M442 205h50M640 245v54M640 298H187v45M640 298H489v45M640 298H791v45M640 298h453v45" fill="none" stroke="#98e9b8" stroke-width="2.5" marker-end="url(#m)"/>
+<g fill="#182f28" stroke="#577d68"><rect x="54" y="349" width="267" height="114" rx="15"/><rect x="356" y="349" width="267" height="114" rx="15"/><rect x="658" y="349" width="267" height="114" rx="15"/><rect x="960" y="349" width="267" height="114" rx="15"/></g>
+<g fill="#f3f5eb" font-size="24" font-weight="700"><text x="77" y="396">Privacy / consent</text><text x="379" y="396">Renewal</text><text x="681" y="396">Billing</text><text x="983" y="396">Human handoff</text></g>
+<g fill="#bbd3c6" font-size="18"><text x="77" y="431">Protect details or stop</text><text x="379" y="431">Handle verified requests</text><text x="681" y="431">Hold a disputed payment</text><text x="983" y="431">Carry context forward</text></g>
+<path d="M187 464v40h906v-40M489 464v40M791 464v40M638 505v32" fill="none" stroke="#739b84" stroke-width="2.5" marker-end="url(#m)"/>
+<rect x="502" y="543" width="274" height="65" rx="15" fill="#254739" stroke="#98e9b8"/><text x="533" y="585" fill="#f3f5eb" font-size="21" font-weight="700">Update shared state</text>
+<path d="M501 574H25V205h21" stroke="#98e9b8" stroke-width="2.5" fill="none" marker-end="url(#m)"/><text x="63" y="562" fill="#98e9b8" font-size="19">Route the next turn, if the call continues</text>
+</g></svg>

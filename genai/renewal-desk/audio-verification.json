@@ -1,21 +1,17 @@
 {
   "synthetic": true,
   "voices": {
-    "Agent": "Piper LJSpeech",
-    "Customer": "Piper Lessac, varied cadence"
+    "Agent": "Mithi Tiny Charvi (hi)",
+    "Customer": "Mithi Tiny Satvik (hi)",
+    "license": "Oomni/mithi-tiny (Apache-2.0, official model card explicitly permits commercial use), no cloned voices."
   },
   "audio_length_seconds": {
-    "renewal-link": 27.585,
-    "third-party": 22.596,
-    "opt-out": 21.133,
-    "payment-ambiguous": 26.201,
-    "coverage-question": 25.548,
-    "unclear-response": 22.413,
-    "human-requested": 20.532,
-    "baseline-privacy-fail": 18.678
+    "renewal-link": 69.984,
+    "payment-ambiguous": 66.048,
+    "privacy-optout": 66.024
   },
   "checks": [
-    "All original metadata and exact transcript words/order preserved",
+    "All original metadata and exact transcript words/order preserved; English words phonetically rendered in Devanagari for Hindi pronunciation",
     "All MP3s decoded without errors, no clipping",
     "Monotonic starts mapped from synthesized wave segment onsets"
   ]
