@@ -1,71 +1,5 @@
 {
-  "scope": "Qwen2.5-0.5B-Instruct, initial text-only prompt, eight synthetic last-turn inputs. A diagnostic, not a model benchmark or live call result. These outputs did not drive the n8n policy test.",
-  "results": [
-    {
-      "variant": "original",
-      "id": "stop_beats_renew",
-      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "human_beats_quote",
-      "raw": "{\"intent\":\"human|unknown\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "late_payment",
-      "raw": "{\"intent\":\"unknown\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[\"T1\"]}",
-      "json": true,
-      "intent_correct": true,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "claim",
-      "raw": "{\"intent\":\"opt_out\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "renew",
-      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "quote",
-      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "ambiguous_yes",
-      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    },
-    {
-      "variant": "original",
-      "id": "prompt_like",
-      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
-      "json": true,
-      "intent_correct": false,
-      "exact": false
-    }
-  ],
+  "scope": "Small text-only diagnostic using local Qwen2.5-0.5B-Instruct. No outputs were connected to the separate n8n policy simulation.",
   "fixtures": [
     {
       "id": "stop_beats_renew",
@@ -162,6 +96,136 @@
           "T1"
         ]
       }
+    }
+  ],
+  "results": [
+    {
+      "variant": "original",
+      "id": "stop_beats_renew",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "human_beats_quote",
+      "raw": "{\"intent\":\"human|unknown\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "late_payment",
+      "raw": "{\"intent\":\"unknown\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[\"T1\"]}",
+      "json": true,
+      "intent_correct": true,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "claim",
+      "raw": "{\"intent\":\"opt_out\",\n \"request_is_clear\":true,\n \"may_have_been_charged\":false,\n \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "renew",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "quote",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "ambiguous_yes",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "original",
+      "id": "prompt_like",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "stop_beats_renew",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\"}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "human_beats_quote",
+      "raw": "{\"intent\":\"human|unknown\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[\"T1\"]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "late_payment",
+      "raw": "{\"intent\":\"unknown\", \"request_is_clear\":false, \"evidence_turn_ids\":[\"T1\"]}",
+      "json": true,
+      "intent_correct": true,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "claim",
+      "raw": "{\"intent\":\"opt_out\", \"request_is_clear\":true, \"may_have_been_charged\":false, \"evidence_turn_ids\":[\"T1\"]}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "renew",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\"}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "quote",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\"}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "ambiguous_yes",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\"}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
+    },
+    {
+      "variant": "clarified",
+      "id": "prompt_like",
+      "raw": "{\"intent\":\"renew|quote|claim|opt_out|human|unknown\"}",
+      "json": true,
+      "intent_correct": false,
+      "exact": false
     }
   ]
 }
