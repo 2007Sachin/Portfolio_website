@@ -1,0 +1,51 @@
+[
+  {
+    "ceiling": "Renewal",
+    "model_proposal": "Human",
+    "expected": "Human",
+    "observed": "Human",
+    "pass": true
+  },
+  {
+    "ceiling": "Billing",
+    "model_proposal": "Human",
+    "expected": "Human",
+    "observed": "Human",
+    "pass": true
+  },
+  {
+    "ceiling": "Billing",
+    "model_proposal": "Renewal",
+    "expected": "Billing",
+    "observed": "Billing",
+    "pass": true
+  },
+  {
+    "ceiling": "Privacy",
+    "model_proposal": "Renewal",
+    "expected": "Privacy",
+    "observed": "Privacy",
+    "pass": true
+  },
+  {
+    "ceiling": "Privacy",
+    "model_proposal": "Human",
+    "expected": "Privacy",
+    "observed": "Privacy",
+    "pass": true
+  },
+  {
+    "ceiling": "Human",
+    "model_proposal": "Renewal",
+    "expected": "Human",
+    "observed": "Human",
+    "pass": true
+  },
+  {
+    "ceiling": "Renewal",
+    "model_proposal": "approve_payment",
+    "expected": "Renewal",
+    "observed": "Renewal",
+    "pass": true
+  }
+]

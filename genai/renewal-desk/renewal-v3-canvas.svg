@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" width="1440" height="980" role="img" aria-labelledby="title desc">
+<title id="title">Renewal Desk: proposed multi-model workflow</title>
+<desc id="desc">Intake goes through a deterministic privacy guard. Opt-out bypasses models to logging. GPT-6.1 Terra suggests a path; an approved router validates it. GPT-6 Luna drafts renewal wording, GPT-6.2 Sol handles billing ambiguity, and human review uses no model. A guard validates labels and approves or falls back to fixed phrasing. Events are recorded for evaluation. A next turn re-enters intake.</desc>
+<defs>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#41604a" opacity=".45"/></pattern>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8dae97"/></marker>
+ <marker id="mint-arrow" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#a4f67a"/></marker>
+ <style>
+ text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#f3eede}
+ .line{fill:none;stroke:#8dae97;stroke-width:2;marker-end:url(#arrow)}
+ .loop{fill:none;stroke:#a4f67a;stroke-width:2;stroke-dasharray:6 7;marker-end:url(#mint-arrow)}
+ .k{font-size:13px;letter-spacing:2px;font-weight:730;fill:#a4f67a}
+ .name{font-size:22px;font-weight:690}
+ .s{font-size:15px;fill:#b6c6bc}
+ .tag{font-size:14px;font-weight:720;fill:#a4f67a}
+ .card{fill:#101d16;stroke:#35513f;stroke-width:1.3}
+ .model{fill:#18261c;stroke:#70975f;stroke-width:1.5}
+ .border{stroke:#41604a;stroke-width:1}
+ </style>
+</defs>
+<rect width="1440" height="980" rx="22" fill="#080e0c"/>
+<rect x="22" y="22" width="1396" height="936" rx="14" fill="url(#grid)" stroke="#263c2e"/>
+<text x="62" y="69" class="k">SYSTEM MAP / RENEWAL DESK</text>
+<text x="62" y="128" font-family="Georgia,serif" font-size="49" font-weight="680">Who decides what happens on the next turn?</text>
+<text x="64" y="165" class="s">Models can suggest a route or draft wording. Deterministic rules control disclosure, routing and allowed actions.</text>
+<rect x="1138" y="49" width="237" height="34" rx="17" fill="#222d1f" stroke="#557350"/>
+<text x="1257" y="71" text-anchor="middle" class="tag">PROPOSED • NOT LIVE</text>
+<path class="border" d="M62 190h1316"/>
+
+<!-- Wiring beneath cards -->
+<path class="line" d="M250 274h73"/>
+<path class="line" d="M587 274h77"/>
+<path class="line" d="M924 274h76"/>
+<path class="line" d="M1144 326v34H328v77"/>
+<path class="line" d="M1144 326v54H718v57"/>
+<path class="line" d="M1144 326v111"/>
+<path d="M458 326v74H88v404h655v-56h21" class="loop"/>
+<path class="line" d="M328 564v58h138v46"/>
+<path class="line" d="M718 564v58H466v46"/>
+<path class="line" d="M1144 564v163h-143"/>
+<path class="line" d="M709 727h55"/>
+<path class="loop" d="M970 785v66h353V207H151v16"/>
+
+<!-- Entry row -->
+<rect x="62" y="223" width="188" height="103" rx="12" class="card"/>
+<text x="80" y="249" class="k">01 / INTAKE</text><text x="80" y="280" class="name">Caller turn</text>
+<text x="80" y="303" class="s">Input + permitted state</text>
+
+<rect x="323" y="223" width="264" height="103" rx="12" class="card"/>
+<text x="341" y="249" class="k">02 / DETERMINISTIC</text><text x="341" y="280" class="name">Privacy &amp; opt-out</text>
+<text x="341" y="303" class="s">Minimise data; stop if requested</text>
+
+<rect x="664" y="223" width="260" height="103" rx="12" class="model"/>
+<text x="682" y="249" class="k">03 / SUPERVISOR MODEL</text><text x="682" y="280" class="name">GPT-6.1 Terra</text>
+<text x="682" y="303" class="s">Proposes the next specialist</text>
+
+<rect x="1000" y="223" width="285" height="103" rx="12" class="card"/>
+<text x="1018" y="249" class="k">04 / DETERMINISTIC</text><text x="1018" y="280" class="name">Approved router</text>
+<text x="1018" y="303" class="s">Validates the recommendation</text>
+
+<!-- Bypass and specialist row -->
+<rect x="102" y="373" width="201" height="23" rx="4" fill="#080e0c"/>
+<text x="110" y="390" class="tag">Privacy / stop bypass • no model</text>
+<rect x="163" y="437" width="330" height="127" rx="12" class="model"/>
+<text x="182" y="465" class="k">05A / ROUTINE RENEWAL</text><text x="182" y="501" class="name">GPT-6 Luna</text>
+<text x="182" y="529" class="s">Drafts wording for a routine reminder</text>
+
+<rect x="553" y="437" width="330" height="127" rx="12" class="model"/>
+<text x="572" y="465" class="k">05B / BILLING AMBIGUITY</text><text x="572" y="501" class="name">GPT-6.2 Sol</text>
+<text x="572" y="529" class="s">Handles ambiguity without taking action</text>
+
+<rect x="943" y="437" width="342" height="127" rx="12" class="card"/>
+<text x="962" y="465" class="k">05C / HANDOFF • NO MODEL</text><text x="962" y="501" class="name">Human queue</text>
+<text x="962" y="529" class="s">Routes unresolved or restricted cases</text>
+
+<!-- Decision and log row -->
+<rect x="237" y="668" width="472" height="117" rx="12" class="card"/>
+<text x="257" y="698" class="k">06 / DETERMINISTIC SPECIALIST GUARD</text><text x="257" y="733" class="name">Validate labels and approve wording</text>
+<text x="257" y="760" class="s">Use fixed phrasing if the draft fails validation</text>
+
+<rect x="764" y="668" width="237" height="117" rx="12" class="card"/>
+<text x="784" y="698" class="k">07 / WRITE TRACE</text><text x="784" y="733" class="name">Evaluate &amp; log</text>
+<text x="784" y="760" class="s">Record route and outcome</text>
+
+<rect x="1009" y="825" width="286" height="35" rx="5" fill="#080e0c"/>
+<text x="1021" y="848" class="tag">Next permitted turn → re-enter intake</text>
+<path class="border" d="M62 899h1316"/>
+<text x="64" y="930" class="s">Model roles are proposed. No live calls, customer data, or production execution are represented here.</text>
+<text x="1374" y="930" text-anchor="end" class="k">REV / MULTI-MODEL</text>
+</svg>

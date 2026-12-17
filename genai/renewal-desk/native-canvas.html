@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renewal Desk · Full n8n canvas</title>
+<style>
+:root{color-scheme:dark;--bg:#080e0c;--fg:#f5efe0;--note:#b7c9ba;--mint:#a4f67a;--line:#3b5544}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}main{max-width:1640px;margin:auto;padding:clamp(16px,4vw,56px)}.k{font-size:.76rem;color:var(--mint);font-weight:750;letter-spacing:.16em;text-transform:uppercase}h1{font:clamp(2.35rem,5.3vw,5.2rem)/1.04 Georgia,serif;margin:.15em 0 .25em}p{color:var(--note);max-width:75ch}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 0;margin-top:24px;border-top:1px solid var(--line)}button,a,.ctl{font:inherit;border:1px solid var(--line);background:#15231b;color:var(--fg);padding:.42rem .75rem;border-radius:7px;text-decoration:none}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.pane:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.ctl{display:inline-flex;align-items:center;gap:9px}input{accent-color:var(--mint);max-width:34vw}.pane{overflow:auto;max-height:73vh;min-height:60px;background:#f4f5f4;border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain}.pane img{display:block;width:min(100%,68vh);max-width:none;height:auto;margin:0 auto}.pane.zoomed img{margin:0}.hint{font-size:.9rem}.status{margin-left:auto;color:var(--mint)}@media(max-width:640px){.status{margin-left:0}.pane{max-height:63vh}}
+</style>
+<main>
+<p class="k">Renewal Desk / native n8n workflow</p>
+<h1>The full workflow canvas</h1>
+<p>The complete editor view opens fitted to your screen. Zoom to read the node labels or download the full-resolution image.</p>
+<div class="tools" aria-label="Canvas controls">
+<button id="fit" type="button">Fit canvas</button>
+<button id="actual" type="button">Actual size</button>
+<label class="ctl">Zoom <input id="zoom" type="range" min="10" max="200" step="1" value="100" aria-describedby="hint"> <output id="zoom-value">Fit</output></label>
+<a href="renewal-native-stacked.webp" download="Renewal-Desk-Full-n8n-Canvas.webp">Download image ↓</a>
+<span class="status">PROPOSED CONFIGURATION · NOT LIVE</span>
+</div>
+<div id="pane" class="pane" tabindex="0" aria-label="Full workflow canvas; scroll in any direction after zooming">
+<img id="canvas-image" src="renewal-native-stacked.webp" alt="Full native n8n editor canvas for Renewal Desk showing input, deterministic protections, supervised model routing, specialist nodes, validation, evaluation and event logging.">
+</div>
+<p id="hint" class="hint">Use the slider or Actual size to inspect labels, then scroll inside the canvas. This is an actual n8n Editor capture. Rows were repositioned for readability without changing any nodes, connections, or settings. No credentials or customer data are shown.</p>
+</main>
+<script>
+const img=document.querySelector('#canvas-image'), pane=document.querySelector('#pane'), slider=document.querySelector('#zoom'), value=document.querySelector('#zoom-value');
+let fitted=true;function setZoom(p){ if(!img.naturalWidth)return; fitted=p===null; pane.classList.toggle('zoomed',!fitted); if(fitted){const w=Math.min(pane.clientWidth,Math.floor(innerHeight*.58*img.naturalWidth/img.naturalHeight));img.style.width=w+'px';pane.scrollLeft=0;pane.scrollTop=0;slider.value=Math.max(10,Math.min(200,Math.round(w/img.naturalWidth*100)));}else{img.style.width=(img.naturalWidth*p/100)+'px';slider.value=p;} value.value=fitted?'Fit':p+'%'; }
+img.addEventListener('load',()=>setZoom(null));if(img.complete)setZoom(null);
+addEventListener('resize',()=>{if(fitted)setZoom(null)});
+slider.addEventListener('input',()=>setZoom(Number(slider.value)));
+document.querySelector('#fit').addEventListener('click',()=>setZoom(null));
+document.querySelector('#actual').addEventListener('click',()=>setZoom(100));
+</script>
+</html>
