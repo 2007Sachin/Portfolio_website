@@ -26,7 +26,7 @@
 <p>The 38-node version connects a native <strong>Qwen Chat Model</strong> to an LLM Chain for each turn. It reads fictional Hinglish text, proposes what the caller meant, and can pick an approved wording style. A validator rejects the wrong intent or unsafe output. Only the policy can decide whether to hold a payment link, stop outreach, or hand off.</p>
 <p><strong>Native n8n test:</strong> 9 model replies, 3 accepted and 6 safely replaced with fixed wording. All three cases kept the same routes and actions. This is a text replay, not a live call or production model accuracy claim.</p>
 <div class="actions"><a class="button main-button" href="Renewal_Desk_Connected_Brain_n8n.json" download>Download the workflow with Qwen ↓</a><a class="button" href="brain-results.html">See the model’s decisions ↗</a><a class="button" href="brain-setup.md">Model setup ↗</a></div>
-
+<figure class="shot"><a href="renewal-brain-stage.webp"><img src="renewal-brain-stage.webp" width="804" height="498" loading="lazy" alt="Real n8n Editor showing the dotted Qwen Chat Model connection to the Basic LLM Chain and its downstream validator."></a><figcaption>The actual n8n canvas. The portable export keeps credentials unbound; the local test used a private loopback credential.</figcaption></figure>
 </div></section>
 <section class="chapter" id="analytics"><div class="sectiontag">03 <span>Analytics</span></div><div><h2>What I’d measure, and what I’d change.</h2>
 <div class="decisions">
