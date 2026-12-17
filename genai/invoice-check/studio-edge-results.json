@@ -1,0 +1,79 @@
+{
+  "scope": "Executed the published workflow Code stages directly on the same 11 fixtures. This is stage-level regression, not 11 hosted form runs.",
+  "result": [
+    {
+      "name": "malformed-unclosed-quote",
+      "result": "PASS",
+      "kind": "input rejected",
+      "reason": "invoices: unclosed quoted field."
+    },
+    {
+      "name": "malformed-column-count",
+      "result": "PASS",
+      "kind": "input rejected",
+      "reason": "invoices row 2: wrong number of columns."
+    },
+    {
+      "name": "duplicate-invoice",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 3,
+      "matched": 0
+    },
+    {
+      "name": "duplicate-receipt",
+      "result": "PASS",
+      "kind": "input rejected",
+      "reason": "receipts row 3: duplicate receipt line."
+    },
+    {
+      "name": "missing-po-and-receipt",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 1,
+      "matched": 0
+    },
+    {
+      "name": "missing-receipt",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 1,
+      "matched": 0
+    },
+    {
+      "name": "missing-po",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 1,
+      "matched": 0
+    },
+    {
+      "name": "currency-mismatch",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 1,
+      "matched": 0
+    },
+    {
+      "name": "split-cumulative",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 2,
+      "matched": 1
+    },
+    {
+      "name": "exceeds-order",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 1,
+      "matched": 0
+    },
+    {
+      "name": "quoted-bom",
+      "result": "PASS",
+      "kind": "valid report",
+      "review": 0,
+      "matched": 1
+    }
+  ]
+}

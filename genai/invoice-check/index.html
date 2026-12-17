@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Compare a purchase order, goods received, and an invoice before approving payment."><title>Invoice Check | Sachin Kumar</title><link rel="stylesheet" href="../story.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Compare a purchase order, goods received, and an invoice before approving payment."><title>Invoice Check | Sachin Kumar</title><link rel="stylesheet" href="../story.css"><link rel="stylesheet" href="studio-flow.css"></head>
 <body>
 <a class="skip" href="#main">Skip to case study</a>
 <header><div class="top shell"><a class="brand" href="../../"><span aria-hidden="true">SK</span> Sachin Kumar</a><a class="crumb" href="../../#projects">← Back to portfolio</a></div></header>
@@ -9,7 +9,7 @@
 <p class="label">n8n automation · Invoice review</p>
 <h1>Invoice <em>Check</em></h1>
 <p class="dek">Check what was ordered, what arrived, and what the supplier billed before approving an invoice.</p>
-<div class="actions"><a class="button main-button" href="try.html">Try the checker <span aria-hidden="true">→</span></a><a class="button" href="Invoice_Check_n8n.json" download>Download n8n workflow</a></div>
+<div class="actions"><a class="button main-button" href="try.html">Try the checker <span aria-hidden="true">→</span></a><a class="button" href="#studio">See Studio and download the workflow</a></div>
 </div></section>
 <article class="shell">
 <section class="chapter" aria-labelledby="example"><div class="sectiontag">01 <span>Example</span></div><div>
@@ -22,9 +22,57 @@
 <p>A teammate adds three CSV files: purchase orders, goods received, and invoice lines. The report shows the ordered, received, and billed values side by side.</p>
 <p>It flags duplicate invoice lines, billed quantities above receipts, price differences, and missing orders or receipts. A person decides what to do next. The workflow never approves an invoice or sends payment.</p>
 <p class="note">The checker runs in your browser without uploading files. Use the sample to try it without signing in. Run the n8n workflow in your own instance. The optional upload form requires a secured instance and your own credentials.</p>
-<ul class="sources" aria-label="Workflow files"><li><a href="setup.md">Setup guide</a></li><li><a href="Invoice_Check_Private_Form_n8n.json" download>Download private n8n upload form</a> (requires your own Basic Auth credential)</li><li><a href="sample.zip" download>Sample CSV files</a></li><li><a href="sample-report.csv" download>Sample review report</a></li></ul>
+<ul class="sources" aria-label="Workflow files"><li><a href="setup.md">Starter setup guide</a></li><li><a href="Invoice_Check_n8n.json" download>Download the starter workflow</a></li><li><a href="Invoice_Check_Private_Form_n8n.json" download>Download private n8n upload form</a> (requires your own Basic Auth credential)</li><li><a href="sample.zip" download>Sample CSV files</a></li><li><a href="sample-report.csv" download>Sample review report</a></li></ul>
 </div></section>
-<section class="chapter" aria-labelledby="canvas"><div class="sectiontag">03 <span>n8n canvas</span></div><div><h2 id="canvas">See the exact workflow in n8n</h2><p>Run manually starts the sample. Input CSVs supplies the three fictional files. Review report checks the files, explains anything that needs review, and exports a CSV.</p><figure class="shot"><a href="invoice-n8n-canvas.webp" aria-label="Open the full n8n workflow screenshot"><img src="invoice-n8n-canvas.webp" width="1304" height="734" alt="Actual n8n Editor canvas: Run manually connects to Input CSVs, which connects to Review report. A note explains how to open the results and download the CSV." loading="lazy"></a><figcaption>Captured in the n8n 2.50.14 Editor after importing the same JSON linked above. Click to see the full-size image.</figcaption></figure></div></section>
+<section class="chapter" id="studio" aria-labelledby="studio-title"><div class="sectiontag">ST <span>Studio workflow</span></div><div>
+<h2 id="studio-title">Invoice Check Studio: 31 steps, with a person in control</h2>
+<p>Studio separates the checks you can see on the n8n canvas. The three files are read and validated separately. The workflow matches order lines to receipts and invoices, flags exceptions, and groups them by purchase order. If there’s an exception, the private workflow waits for a person to choose a batch next step before returning the CSV.</p>
+<div class="actions"><a class="button main-button" href="Invoice_Check_Studio_Private_Review_n8n.json" download>Download Studio with human review ↓</a><a class="button" href="Invoice_Check_Studio_n8n.json" download>Download the synthetic sample ↓</a><a class="button" href="studio-guide.md">Studio setup ↗</a></div>
+<figure class="shot"><a href="invoice-studio-overview.webp"><img src="invoice-studio-overview.webp" width="4734" height="957" alt="The actual n8n canvas, with input, matching, routing, model validation, and human review stages." loading="lazy"></a><figcaption>Real n8n Editor. Open the full canvas to zoom in.</figcaption></figure>
+<figure class="shot"><a href="invoice-studio-ai-and-review.webp"><img src="invoice-studio-focus.webp" width="1120" height="495" alt="The n8n model call feeds a choice validator, then the workflow builds the review question and waits for a reviewer before recording a decision." loading="lazy"></a><figcaption>The model suggests a follow-up. The human review node records the decision. The workflow cannot approve or pay an invoice.</figcaption></figure>
+<p><strong>Use the reviewer form only on a private network or behind authenticated access on both the upload and resume pages.</strong> n8n’s upload Basic Auth alone did not protect the separate resume URL in testing. Leave it unpublished on a public instance.</p><p>The local Qwen test produced one usable follow-up. The local model server did not answer two other requests, and the workflow used the rule-based questions for those cases instead. I also tested the private form in n8n: the run waited without a download, then recorded “Keep on hold” and the reviewer’s note in the CSV. All 11 existing synthetic fixtures passed against the new matching stages. <a href="studio-edge-results.json">See the matching test results.</a></p>
+</div></section>
+<section class="invoice-flow story-invoice-flow" aria-labelledby="invoice-flow-heading">
+  <div class="invoice-flow__lead">
+    <p class="invoice-flow__eyebrow">WORKFLOW DESIGN · N8N</p>
+    <h2 id="invoice-flow-heading">Three files in. Two review paths out.</h2>
+    <p>The numbers decide which lines have exceptions. A person decides what to do about them.</p>
+  </div>
+  <ol class="invoice-flow__sequence">
+    <li>
+      <div class="invoice-flow__stage"><span aria-hidden="true">01 / INPUT</span><h3>Bring in three files</h3><p>Keep orders, receipts, and invoices separate so each number can be traced to its source.</p></div>
+      <ul class="invoice-flow__chips" aria-label="Files"><li>Purchase orders</li><li>Goods receipts</li><li>Supplier invoices</li></ul>
+    </li>
+    <li>
+      <div class="invoice-flow__stage"><span aria-hidden="true">02 / VALIDATE</span><h3>Check the files before matching</h3><p>Check the required columns and values. Stop with a file-specific message if a CSV cannot be read or its structure is invalid.</p></div>
+      <div class="invoice-flow__detail"><b>If validation fails</b><p>Fix the source file and rerun. Don’t label unprocessed lines as clean.</p></div>
+    </li>
+    <li>
+      <div class="invoice-flow__stage"><span aria-hidden="true">03 / RECONCILE</span><h3>Match invoice lines to orders and receipts</h3><p>Match on supplier, purchase order, and line. Apply fixed rules, then group the results by purchase order for a single place to review each set.</p></div>
+      <ul class="invoice-flow__chips" aria-label="Checks"><li>Duplicate invoice line</li><li>Missing order or receipt</li><li>Billed quantity over order or receipts</li><li>Unit-price or currency mismatch</li></ul>
+    </li>
+    <li>
+      <div class="invoice-flow__stage"><span aria-hidden="true">04 / ROUTE</span><h3>Separate clean rows from exceptions</h3><p>Use the calculated checks to choose the path. A model never sets a line’s status or changes its numbers.</p></div>
+      <div class="invoice-flow__branches">
+        <div class="invoice-flow__branch"><b>No exception found</b><p>Keep these rows in the CSV for traceability. They don’t need an open review item.</p></div>
+        <div class="invoice-flow__branch invoice-flow__branch--review"><b>Needs review</b><p>Send the flagged lines and their numbers to the purchase-order review queue.</p></div>
+      </div>
+    </li>
+    <li>
+      <div class="invoice-flow__stage"><span aria-hidden="true">05 / HAND OFF</span><h3>Pause until a reviewer chooses the next step</h3><p>The private workflow shows the flagged order lines. The reviewer can request supporting evidence, return the batch for correction, or keep it on hold. The decision is recorded in the CSV.</p></div>
+      <div class="invoice-flow__detail"><b>What the LLM actually does</b><p>It picks a follow-up category using anonymous issue codes. The workflow checks that the category is allowed and uses it to fill in a question. If the model is unavailable or returns an invalid choice, the workflow uses a rule-based question.</p></div>
+    </li>
+  </ol>
+  <div class="invoice-flow__handoff" aria-labelledby="invoice-review-example">
+    <div class="invoice-flow__example-title"><p class="invoice-flow__eyebrow">ILLUSTRATIVE HANDOFF · FICTIONAL VALUES</p><h3 id="invoice-review-example">A reviewer sees what to verify.</h3><p>No approval or payment action is taken.</p></div>
+    <dl class="invoice-flow__ticket">
+      <div><dt>Order and line</dt><dd>PO-41 · Line 1</dd></div>
+      <div><dt>Why it’s in review</dt><dd>15 units billed; 10 recorded as received.</dd></div>
+      <div><dt>What to check next</dt><dd>Request the goods receipt or confirm what is still due to arrive.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="chapter" aria-labelledby="canvas"><div class="sectiontag">03 <span>n8n canvas</span></div><div><h2 id="canvas">See the starter workflow in n8n</h2><p>Run manually starts the sample. Input CSVs supplies the three fictional files. Review report checks the files, explains anything that needs review, and exports a CSV.</p><figure class="shot"><a href="invoice-n8n-canvas.webp" aria-label="Open the full n8n workflow screenshot"><img src="invoice-n8n-canvas.webp" width="1304" height="734" alt="Actual n8n Editor canvas: Run manually connects to Input CSVs, which connects to Review report. A note explains how to open the results and download the CSV." loading="lazy"></a><figcaption>Captured in the n8n 2.50.14 Editor after importing the same JSON linked above. Click to see the full-size image.</figcaption></figure></div></section>
 <section class="chapter" aria-labelledby="edge-cases"><div class="sectiontag">04 <span>Test scenarios</span></div><div><h2 id="edge-cases">What happens when the files disagree?</h2><p><strong>11 of 11 sample tests passed in n8n.</strong> Three invalid inputs stopped with a specific error. The other eight produced reports with the expected decisions, and their downloaded CSVs matched the workflow output.</p><div class="data-tables" tabindex="0" role="region" aria-label="Invoice Check test results"><table><caption>Fictional scenarios and observed results</caption><thead><tr><th scope="col">Scenario</th><th scope="col">What the workflow did</th><th scope="col">Tests</th></tr></thead><tbody><tr><th scope="row">An invoice row is repeated</th><td>Flags both copies. It also holds back the running total for that order line until the duplicate is fixed.</td><td>1</td></tr><tr><th scope="row">A receipt row is repeated</th><td>Stops the run and names the duplicate receipt row. It doesn’t count the same delivery twice.</td><td>1</td></tr><tr><th scope="row">The order, receipt, or both are missing</th><td>Flags the missing record(s) without treating a missing quantity as zero.</td><td>3</td></tr><tr><th scope="row">The invoice is in a different currency</th><td>Flags the mismatch and leaves the price difference blank. No conversion or subtraction is attempted.</td><td>1</td></tr><tr><th scope="row">Three invoices bill the same order line</th><td>Adds them in date order: 4, then 8, then 11 units. Flags the receipts limit when crossed, then the order limit. Each line shows only the extra units it adds.</td><td>1</td></tr><tr><th scope="row">More units were billed than ordered, even though they arrived</th><td>Flags the order limit without also flagging a receipt shortfall.</td><td>1</td></tr><tr><th scope="row">The CSV has an unfinished quote or the wrong number of columns</th><td>Stops the run with a specific error. It doesn’t produce a partial review report.</td><td>2</td></tr><tr><th scope="row">Spreadsheet exports use quoted fields, Windows line endings, or a UTF‑8 marker</th><td>Reads the files and produces the expected match. The test also included a comma and a newline inside quoted fields.</td><td>1</td></tr></tbody></table></div><p>I ran the manual template in n8n with the reconciliation code unchanged and swapped only the CSV inputs. These are controlled tests, not results from a live finance system. The optional private upload form was tested separately with the original sample.</p><div class="actions"><a class="button" href="invoice-check-edge-qa.zip" download>Download the test files and reports ↓</a></div></div></section>
 <section class="chapter" aria-labelledby="sources"><div class="sectiontag">05 <span>Sources</span></div><div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching">Microsoft Learn: three-way invoice matching</a></li></ul></div></section>
 </article></main><footer class="foot shell"><span>Sachin Kumar · Product &amp; Analytics</span><a href="#main">Back to top ↑</a></footer>

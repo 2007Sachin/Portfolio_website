@@ -1,0 +1,1013 @@
+{
+  "name": "Invoice Check Studio — private reviewer workflow",
+  "nodes": [
+    {
+      "name": "Guide 1",
+      "id": "5e3f60c9-616d-47c1-84ff-5f0636c41ce9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -500
+      ],
+      "parameters": {
+        "content": "## 01 · COLLECT & CHECK FILES\nRead three CSVs. Reject a broken input before doing any matching.",
+        "width": 750,
+        "height": 116,
+        "color": 4
+      }
+    },
+    {
+      "name": "Guide 2",
+      "id": "c8f24a39-1050-4f99-b335-d7c8e652f69e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        920,
+        -500
+      ],
+      "parameters": {
+        "content": "## 02 · MATCH & FLAG\nCompare purchase order terms, receipts, and cumulative billing. The model never sees these source files.",
+        "width": 750,
+        "height": 116,
+        "color": 5
+      }
+    },
+    {
+      "name": "Guide 3",
+      "id": "b4eea59e-4146-4b8d-ac63-7a0779b7dedc",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        -500
+      ],
+      "parameters": {
+        "content": "## 03 · SEND EXCEPTIONS TO REVIEW\nGroup failures by purchase order. A valid run with nothing flagged skips the language model.",
+        "width": 750,
+        "height": 116,
+        "color": 6
+      }
+    },
+    {
+      "name": "Guide 4",
+      "id": "11ffbaa9-ee56-4c5b-b0cf-300c5abb4925",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2760,
+        -500
+      ],
+      "parameters": {
+        "content": "## 04 · OPTIONAL LANGUAGE MODEL\nOn a local model, rank follow-up questions using only anonymous reason codes. Reject a bad model response.",
+        "width": 750,
+        "height": 116,
+        "color": 7
+      }
+    },
+    {
+      "name": "Guide 5",
+      "id": "ffe6e037-367d-4e06-b080-565cb53cbc38",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3680,
+        -500
+      ],
+      "parameters": {
+        "content": "## 05 · HUMAN DECISION & DOWNLOAD\nA reviewer chooses what happens next. This workflow cannot approve payment or send a message.",
+        "width": 750,
+        "height": 116,
+        "color": 3
+      }
+    },
+    {
+      "name": "Private CSV upload",
+      "id": "6668c435-1dc4-4eba-a316-ae549ccd0e33",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        60,
+        -295
+      ],
+      "parameters": {
+        "authentication": "basicAuth",
+        "formTitle": "Invoice Check Studio",
+        "formDescription": "Upload three CSV exports from the same batch. Review exceptions before recording a decision.",
+        "formFields": {
+          "values": [
+            {
+              "fieldName": "orders",
+              "fieldLabel": "Purchase order CSV",
+              "fieldType": "file",
+              "acceptFileTypes": ".csv",
+              "requiredField": true,
+              "multipleFiles": false
+            },
+            {
+              "fieldName": "receipts",
+              "fieldLabel": "Goods received CSV",
+              "fieldType": "file",
+              "acceptFileTypes": ".csv",
+              "requiredField": true,
+              "multipleFiles": false
+            },
+            {
+              "fieldName": "invoices",
+              "fieldLabel": "Invoice lines CSV",
+              "fieldType": "file",
+              "acceptFileTypes": ".csv",
+              "requiredField": true,
+              "multipleFiles": false
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "194aa930-ad6d-4a45-ad0a-25a16a580452"
+    },
+    {
+      "name": "Read inputs and settings",
+      "id": "0695545b-1088-4782-a349-6f2c4fdfa3c4",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        275,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const input={};\nfor(const k of ['orders','receipts','invoices']){\n if(!$input.first().binary?.[k])throw Error('All three CSV files are required.');\n const b=await this.helpers.getBinaryDataBuffer(0,k);\n if(b.length>1048576)throw Error('CSV is over 1 MiB: '+k);\n input[k]=new TextDecoder('utf-8',{fatal:true}).decode(b);\n}\n// Enable only if n8n can reach your own same-host model server. No file text leaves this node.\nreturn [{json:{input,config:{enabled:false,model:'qwen2.5-0.5b-instruct',url:'http://127.0.0.1:18141/v1/chat/completions'}}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Check size and input format",
+      "id": "4fbe169e-0819-4ea4-9f9d-92aee36d0f00",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nfor(const k of ['orders','receipts','invoices'])if(typeof d.input[k]!=='string'||Buffer.byteLength(d.input[k],'utf8')>1048576||d.input[k].includes('\\u0000'))throw Error(k+': invalid or oversized CSV.'); d.parsed={};\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Parse purchase orders",
+      "id": "ee72c070-bdd4-43f3-ad63-bf6eea9f4d5b",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        60,
+        10
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\n const headers={\n  orders:['supplier','po','po_line','qty_ordered','unit_price','currency'],\n  receipts:['supplier','po','po_line','receipt','receipt_line','qty_received'],\n  invoices:['supplier','invoice','invoice_line','invoice_date','po','po_line','qty_billed','unit_price','currency']\n };\n function parse(text,columns,label){\n  if(typeof text!=='string'||text.length>1_048_576)throw Error(label+': choose a UTF-8 CSV up to 1 MiB.');\n  text=text.replace(/^\\uFEFF/,'');if(text.includes('\\0'))throw Error(label+': expected plain UTF-8 text.');\n  let data=[],row=[],v='',state=0;\n  const cell=()=>{row.push(v);v='';state=0;};\n  const line=()=>{cell();if(row.some(x=>x.trim()!==''))data.push(row);row=[];if(data.length>5001)throw Error(label+': more than 5,000 rows.');};\n  for(let i=0;i<text.length;i++){\n   const c=text[i];\n   if(state===1){if(c==='\"'){if(text[i+1]==='\"'){v+='\"';i++;}else state=2;}else v+=c;continue;}\n   if(c===',')cell();\n   else if(c==='\\r'||c==='\\n'){if(c==='\\r'&&text[i+1]==='\\n')i++;line();}\n   else if(state===2)throw Error(label+': unexpected character after a quoted field.');\n   else if(c==='\"'){if(v!=='')throw Error(label+': invalid quote in a field.');state=1;}\n   else v+=c;\n  }\n  if(state===1)throw Error(label+': unclosed quoted field.');\n  if(v||row.length||state===2)line();\n  const h=(data.shift()??[]).map(x=>x.trim().toLowerCase());\n  if(new Set(h).size!==h.length||columns.some(x=>!h.includes(x)))throw Error(label+': expected columns '+columns.join(', ')+'.');\n  return data.map((values,i)=>{\n   if(values.length!==h.length)throw Error(label+' row '+(i+2)+': wrong number of columns.');\n   return Object.fromEntries(columns.map(k=>[k,values[h.indexOf(k)].trim()]));\n  });\n }\n\nd.parsed.orders=parse(d.input.orders,headers.orders,\"orders\");\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Parse goods receipts",
+      "id": "90892634-8ff2-451a-ad76-19d078740eb2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        275,
+        10
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\n const headers={\n  orders:['supplier','po','po_line','qty_ordered','unit_price','currency'],\n  receipts:['supplier','po','po_line','receipt','receipt_line','qty_received'],\n  invoices:['supplier','invoice','invoice_line','invoice_date','po','po_line','qty_billed','unit_price','currency']\n };\n function parse(text,columns,label){\n  if(typeof text!=='string'||text.length>1_048_576)throw Error(label+': choose a UTF-8 CSV up to 1 MiB.');\n  text=text.replace(/^\\uFEFF/,'');if(text.includes('\\0'))throw Error(label+': expected plain UTF-8 text.');\n  let data=[],row=[],v='',state=0;\n  const cell=()=>{row.push(v);v='';state=0;};\n  const line=()=>{cell();if(row.some(x=>x.trim()!==''))data.push(row);row=[];if(data.length>5001)throw Error(label+': more than 5,000 rows.');};\n  for(let i=0;i<text.length;i++){\n   const c=text[i];\n   if(state===1){if(c==='\"'){if(text[i+1]==='\"'){v+='\"';i++;}else state=2;}else v+=c;continue;}\n   if(c===',')cell();\n   else if(c==='\\r'||c==='\\n'){if(c==='\\r'&&text[i+1]==='\\n')i++;line();}\n   else if(state===2)throw Error(label+': unexpected character after a quoted field.');\n   else if(c==='\"'){if(v!=='')throw Error(label+': invalid quote in a field.');state=1;}\n   else v+=c;\n  }\n  if(state===1)throw Error(label+': unclosed quoted field.');\n  if(v||row.length||state===2)line();\n  const h=(data.shift()??[]).map(x=>x.trim().toLowerCase());\n  if(new Set(h).size!==h.length||columns.some(x=>!h.includes(x)))throw Error(label+': expected columns '+columns.join(', ')+'.');\n  return data.map((values,i)=>{\n   if(values.length!==h.length)throw Error(label+' row '+(i+2)+': wrong number of columns.');\n   return Object.fromEntries(columns.map(k=>[k,values[h.indexOf(k)].trim()]));\n  });\n }\n\nd.parsed.receipts=parse(d.input.receipts,headers.receipts,\"receipts\");\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Parse invoice lines",
+      "id": "7da084aa-4e08-4723-94fc-ce26e25dee7d",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        60,
+        230
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\n const headers={\n  orders:['supplier','po','po_line','qty_ordered','unit_price','currency'],\n  receipts:['supplier','po','po_line','receipt','receipt_line','qty_received'],\n  invoices:['supplier','invoice','invoice_line','invoice_date','po','po_line','qty_billed','unit_price','currency']\n };\n function parse(text,columns,label){\n  if(typeof text!=='string'||text.length>1_048_576)throw Error(label+': choose a UTF-8 CSV up to 1 MiB.');\n  text=text.replace(/^\\uFEFF/,'');if(text.includes('\\0'))throw Error(label+': expected plain UTF-8 text.');\n  let data=[],row=[],v='',state=0;\n  const cell=()=>{row.push(v);v='';state=0;};\n  const line=()=>{cell();if(row.some(x=>x.trim()!==''))data.push(row);row=[];if(data.length>5001)throw Error(label+': more than 5,000 rows.');};\n  for(let i=0;i<text.length;i++){\n   const c=text[i];\n   if(state===1){if(c==='\"'){if(text[i+1]==='\"'){v+='\"';i++;}else state=2;}else v+=c;continue;}\n   if(c===',')cell();\n   else if(c==='\\r'||c==='\\n'){if(c==='\\r'&&text[i+1]==='\\n')i++;line();}\n   else if(state===2)throw Error(label+': unexpected character after a quoted field.');\n   else if(c==='\"'){if(v!=='')throw Error(label+': invalid quote in a field.');state=1;}\n   else v+=c;\n  }\n  if(state===1)throw Error(label+': unclosed quoted field.');\n  if(v||row.length||state===2)line();\n  const h=(data.shift()??[]).map(x=>x.trim().toLowerCase());\n  if(new Set(h).size!==h.length||columns.some(x=>!h.includes(x)))throw Error(label+': expected columns '+columns.join(', ')+'.');\n  return data.map((values,i)=>{\n   if(values.length!==h.length)throw Error(label+' row '+(i+2)+': wrong number of columns.');\n   return Object.fromEntries(columns.map(k=>[k,values[h.indexOf(k)].trim()]));\n  });\n }\n\nd.parsed.invoices=parse(d.input.invoices,headers.invoices,\"invoices\");\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Validate quantities, dates, and prices",
+      "id": "0135b4ab-4c08-436a-ab3e-dfe59fee4b97",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        230
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\n const id=(value,where)=>{\n  if(!/^[A-Za-z0-9][A-Za-z0-9 ._/-]{0,79}$/.test(value))throw Error(where+': invalid identifier (use letters/numbers and . _ / -).');\n  return value;\n };\n const qty=(value,where)=>{\n  if(!/^[1-9]\\d{0,6}$/.test(value))throw Error(where+': quantity must be a positive whole number below 10 million.');\n  return Number(value);\n };\n const money=(value,where)=>{\n  if(!/^\\d{1,7}(?:\\.\\d{1,2})?$/.test(value))throw Error(where+': price must be nonnegative with at most two decimals.');\n  const [a,b='']=value.split('.');return Number(a)*100+Number(b.padEnd(2,'0'));\n };\n const currency=(v,w)=>{if(!/^[A-Z]{3}$/.test(v))throw Error(w+': use a three-letter currency code.');return v;};\n const date=(v,w)=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw Error(w+': use a valid YYYY-MM-DD date.');return v;};\n const key=(...v)=>JSON.stringify(v);\n function enrich(name,cb){\n  return d.parsed[name].map((row,i)=>{\n   const w=name+' row '+(i+2);\n   for(const col of ['supplier','po','po_line'])id(row[col],w+' '+col);\n   return {...row,sourceRow:i+2,match:key(row.supplier,row.po,row.po_line),...cb(row,w)};\n  });\n }\n\nd.orders=enrich('orders',(r,w)=>({q:qty(r.qty_ordered,w),c:money(r.unit_price,w),currency:currency(r.currency,w)}));\nd.receipts=enrich('receipts',(r,w)=>({receipt:id(r.receipt,w),receipt_line:id(r.receipt_line,w),q:qty(r.qty_received,w)}));\nd.invoices=enrich('invoices',(r,w)=>({invoice:id(r.invoice,w),invoice_line:id(r.invoice_line,w),invoice_date:date(r.invoice_date,w),q:qty(r.qty_billed,w),c:money(r.unit_price,w),currency:currency(r.currency,w)}));\nif(!d.invoices.length)throw Error('invoices: no invoice lines found.');\ndelete d.parsed;delete d.input;\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Index orders and reject duplicate keys",
+      "id": "274062b9-68f7-4762-8160-78ac32e6e6ba",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        965,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.poIndex={};for(const r of d.orders){if(Object.hasOwn(d.poIndex,r.match))throw Error('orders row '+r.sourceRow+': duplicate supplier/PO/line.');d.poIndex[r.match]=r;}delete d.orders;\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Sum receipts and reject duplicate IDs",
+      "id": "396cf462-2923-47e1-abb8-d80dd74e8257",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.receiptIndex={};const seen=new Set();for(const r of d.receipts){const key=JSON.stringify([r.supplier,r.receipt,r.receipt_line]);if(seen.has(key))throw Error('receipts row '+r.sourceRow+': duplicate receipt line.');seen.add(key);d.receiptIndex[r.match]=(d.receiptIndex[r.match]??0)+r.q;}delete d.receipts;\nreturn [{json:d}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Find duplicate invoices",
+      "id": "ab7585ef-79e7-400b-a8bf-9ce9b766d512",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1395,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst by={};for(const r of d.invoices){r.invoiceKey=JSON.stringify([r.supplier,r.invoice,r.invoice_line]);(by[r.invoiceKey]??=[]).push(r.match);}d.duplicateAffected=[...new Set(Object.values(by).filter(x=>x.length>1).flat())];for(const r of d.invoices)r.duplicate=by[r.invoiceKey].length>1;\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Join invoices to orders and receipts",
+      "id": "5542c3cd-856a-411f-9ca7-0028abfff619",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1610,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.rows=d.invoices.map(r=>({...r,order:d.poIndex[r.match]??null,received:d.receiptIndex[r.match]??null,flags:[]}));delete d.invoices;delete d.poIndex;delete d.receiptIndex;\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Flag missing or repeated records",
+      "id": "125448a0-5699-4f7f-8f5e-6792704fc36f",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        965,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst holds=new Set(d.duplicateAffected);for(const r of d.rows){if(!r.order)r.flags.push('MISSING_PO_LINE');if(r.received===null)r.flags.push('NO_RECEIPT');if(r.duplicate)r.flags.push('DUPLICATE_INVOICE_LINE');else if(holds.has(r.match))r.flags.push('DUPLICATE_ON_SAME_PO_LINE');}\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Check currency and unit price",
+      "id": "ef7f05d9-a618-412d-a4ce-ad6d8bd40358",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nfor(const r of d.rows){r.priceGap=null;if(!r.order)continue;if(r.currency!==r.order.currency)r.flags.push('CURRENCY_MISMATCH');else if((r.priceGap=r.c-r.order.c)!==0)r.flags.push('UNIT_PRICE_MISMATCH');}\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Check cumulative billed quantities",
+      "id": "5ae6d26f-14c8-42e0-8fb3-f00120ff92da",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1395,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst holds=new Set(d.duplicateAffected),counts={};d.rows.sort((a,b)=>a.invoice_date.localeCompare(b.invoice_date)||a.invoice.localeCompare(b.invoice,'en',{numeric:true})||a.invoice_line.localeCompare(b.invoice_line,'en',{numeric:true})||a.sourceRow-b.sourceRow);for(const r of d.rows){r.total=null;r.receiptGap=null;r.orderGap=null;if(holds.has(r.match))continue; const pre=counts[r.match]??0;r.total=pre+r.q;counts[r.match]=r.total;const over=cap=>Math.max(0,r.total-cap)-Math.max(0,pre-cap);if(r.received!==null&&(r.receiptGap=over(r.received))>0)r.flags.push('BILLED_ABOVE_RECEIPTS');if(r.order&&(r.orderGap=over(r.order.q))>0)r.flags.push('BILLED_ABOVE_ORDER');}\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Write row-level audit results",
+      "id": "a76bac83-7f41-4914-acf3-017367df8a28",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1610,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst money=x=>x===null||x===undefined?null:(x/100).toFixed(2);d.rows=d.rows.map(r=>({status:r.flags.length?'REVIEW':'MATCHED',supplier:r.supplier,invoice:r.invoice,invoice_line:r.invoice_line,invoice_date:r.invoice_date,po:r.po,po_line:r.po_line,currency:r.currency,ordered_qty:r.order?.q??null,received_qty:r.received,billed_qty:r.q,cumulative_billed:r.total,units_over_received_on_this_line:r.receiptGap,units_over_ordered_on_this_line:r.orderGap,po_unit_price:money(r.order?.c),invoice_unit_price:money(r.c),unit_price_difference:money(r.priceGap),reasons:r.flags.sort().join(' | '),source_row:r.sourceRow}));delete d.duplicateAffected;\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Group exceptions into reviewer cases",
+      "id": "d181e4dd-5074-42c9-915a-07305710387a",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1890,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst groups={}; for(const r of d.rows){if(r.status==='MATCHED')continue;const k=JSON.stringify([r.supplier,r.po]); (groups[k]??=[]).push(r);}d.cases=Object.values(groups).map((rs,i)=>{const codes=[...new Set(rs.flatMap(r=>r.reasons.split(' | ')))].sort();const options=[];if(codes.some(x=>x.includes('DUPLICATE')))options.push('duplicate');if(codes.some(x=>x==='MISSING_PO_LINE'||x==='BILLED_ABOVE_ORDER'))options.push('order');if(codes.some(x=>x==='NO_RECEIPT'||x==='BILLED_ABOVE_RECEIPTS'))options.push('receiving');if(codes.some(x=>x==='CURRENCY_MISMATCH'||x==='UNIT_PRICE_MISMATCH'))options.push('terms');return {id:'case-'+(i+1),supplier:rs[0].supplier,po:rs[0].po,invoiceCount:new Set(rs.map(r=>r.invoice)).size,codes,options};});d.summary={total:d.rows.length,matched:d.rows.filter(x=>x.status==='MATCHED').length,review:d.rows.filter(x=>x.status==='REVIEW').length,cases:d.cases.length};\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Any lines need review?",
+      "id": "3438faae-7040-4681-8ee2-d5a68daf1a99",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2110,
+        -295
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eb186b99-532d-4469-b5e8-6ad5c0bf90b8",
+              "leftValue": "={{ $json.summary.review > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Record no exceptions without AI",
+      "id": "3f856a52-9b34-4003-badf-ae1d6d9e8e48",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2330,
+        185
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.cases=[];d.suggestions=[];d.modelStatus='skipped-clean';d.decision='NO_EXCEPTION_FOUND';d.reviewScope='No exception found in this batch. No invoice was approved.';\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Remove IDs and amounts for the model",
+      "id": "0da5f5d3-6342-4cec-8763-ff2e4a2f566c",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2330,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.modelInput=d.cases.slice(0,3).map(x=>({id:x.id,codes:x.codes,allowed:x.options}));\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Local model enabled?",
+      "id": "76e5953f-42ec-4ec2-b5fc-c55fbfd638bb",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2545,
+        -295
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ccd14793-1b94-4457-b65f-d2828d8f35c0",
+              "leftValue": "={{ $json.config.enabled === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Use the rule-based review questions",
+      "id": "08605ced-d63a-4b2b-bf1e-4b8e5637620c",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2775,
+        185
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nd.suggestions=[];d.modelStatus='disabled';\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Build constrained model requests",
+      "id": "d3ccf1b8-29f6-4967-8474-4a958b3f3159",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2775,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst target=d.config.url;const suffix='/v1/chat/completions';if(typeof target!=='string'||!target.startsWith('http://')||!target.endsWith(suffix)||!/^(?:127[.]0[.]0[.]1|localhost):[0-9]{2,5}$/.test(target.slice(7,-suffix.length)))throw Error('Use only a same-host model endpoint.');const labels={\"duplicate\":\"Compare with the invoice register\",\"receiving\":\"Request the goods receipt\",\"order\":\"Verify the purchase order\",\"terms\":\"Confirm agreed price or currency\"};return d.modelInput.map(x=>({json:{id:x.id,url:d.config.url,body:{model:d.config.model,temperature:0,max_tokens:90,stream:false,response_format:{type:'json_object'},messages:[{role:'system',content:'You triage accounts payable discrepancies. Pick exactly one allowed follow-up for the strongest blocker. Prioritize duplicate problems before others, then missing documents before price checks. Respond with only a JSON object such as {\"choice\":\"receiving\"}. The value must come from the allowed keys.'},{role:'user',content:JSON.stringify({exception_codes:x.codes,allowed:Object.fromEntries(x.allowed.map(k=>[k,labels[k]]))})}]}}}));"
+      }
+    },
+    {
+      "name": "Ask the local LLM",
+      "id": "5083f091-2327-4d6e-a045-1d613cb4a606",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2990,
+        -295
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Check every model answer against allowed choices",
+      "id": "942d2aa0-0530-4844-b210-f85bd00af783",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3205,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$('Remove IDs and amounts for the model').first().json;const expected=$('Build constrained model requests').all();const result=$input.all();d.suggestions=[];let accepted=0;for(let i=0;i<expected.length;i++){const chosen=expected[i].json.id;const item=result[i];const paired=Array.isArray(item?.pairedItem)?item.pairedItem[0]?.item:item?.pairedItem?.item;const opts=d.modelInput.find(x=>x.id===chosen)?.allowed??[];if(!item||paired!==i||item.json.statusCode!==200)continue;const content=item.json.body?.choices?.[0]?.message?.content;try{if(typeof content!=='string'||content.length>250)continue;const answer=JSON.parse(content);if(!answer||Object.keys(answer).join(',')!=='choice'||!opts.includes(answer.choice))continue;accepted++;d.suggestions.push({id:chosen,choice:answer.choice});}catch{}}d.modelStatus=accepted===expected.length?'accepted':accepted?'partial-fallback':'fallback';d.modelAccepted=accepted;return [{json:d}];"
+      }
+    },
+    {
+      "name": "Build review questions and show supporting counts",
+      "id": "34c95166-ff82-422f-9836-6c274ded7b0e",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3420,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst catalog={\"duplicate\":{\"label\":\"Compare with the invoice register\",\"question\":\"Could you confirm which copy of this invoice is valid and share the register entry?\"},\"receiving\":{\"label\":\"Request the goods receipt\",\"question\":\"Could you share the goods receipt for the billed units or confirm what is still due to arrive?\"},\"order\":{\"label\":\"Verify the purchase order\",\"question\":\"Could you share the matching purchase order or the approved change to its quantity?\"},\"terms\":{\"label\":\"Confirm agreed price or currency\",\"question\":\"Could you confirm the purchase order price and currency, or share the approved change?\"}};for(const x of d.cases){const match=d.suggestions.find(s=>s.id===x.id);const chosen=match?.choice??x.options[0]; const picked=catalog[chosen]; x.followUp=picked?.question??'Could you reconcile this invoice with its source records?'; x.followUpSource=match?'model-selected':'rule-based'; x.evidence=d.rows.filter(r=>r.supplier===x.supplier&&r.po===x.po&&r.status==='REVIEW').slice(0,3).map(r=>r.invoice+' line '+r.invoice_line+': billed '+r.billed_qty+' / received '+(r.received_qty??'not found')+' / ordered '+(r.ordered_qty??'not found')+' units; invoice unit price '+r.invoice_unit_price+' '+r.currency+' / PO unit price '+(r.po_unit_price??'not found'));}d.decision='PENDING_HUMAN_REVIEW';d.reviewScope='This run covers one batch. Do not approve payment based on this report.';\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Wait for reviewer decision",
+      "id": "ed6b289d-7d4d-4972-a906-2f5f69e7723d",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        3675,
+        -295
+      ],
+      "parameters": {
+        "operation": "page",
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([{fieldLabel:'Review cases',fieldName:'case_notes',fieldType:'html',html:'<p><strong>'+ $json.summary.review +' invoice lines to review</strong></p><ul>'+ $json.cases.slice(0,12).map(c=>'<li><strong>'+c.id+'</strong> · '+c.supplier+' / '+c.po+' · '+c.codes.join(', ')+'<br>'+c.evidence.join('<br>')+'<br>'+c.followUp+'</li>').join('')+'</ul><p>This decision records a batch next step only. It does not approve payment.</p>'},{fieldLabel:'Decision',fieldName:'decision',fieldType:'dropdown',fieldOptions:{values:[{\"option\":\"Request supporting evidence\"},{\"option\":\"Return for correction\"},{\"option\":\"Keep on hold\"}]} ,requiredField:true},{fieldLabel:'Reviewer note (optional; do not include sensitive details)',fieldName:'reviewer_note',fieldType:'textarea',requiredField:false}]) }}",
+        "options": {
+          "formTitle": "Review the exceptions",
+          "formDescription": "Select the next step. The workflow will pause until a reviewer responds."
+        }
+      },
+      "webhookId": "9750d6f1-7ec8-4d42-b0cb-a71dac8b9b06"
+    },
+    {
+      "name": "Record the reviewer decision",
+      "id": "4aa89f54-2084-4d33-a96a-bd4f09b5b1fb",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3890,
+        -295
+      ],
+      "parameters": {
+        "jsCode": "const d=$('Build review questions and show supporting counts').first().json;const value=$input.first().json;const allowed=[\"Request supporting evidence\",\"Return for correction\",\"Keep on hold\"];if(!allowed.includes(value.decision))throw Error('A valid human review choice must be submitted.');d.decision=value.decision;d.reviewer_note=String(value.reviewer_note??'').trim().slice(0,500);d.reviewedAt=new Date().toISOString();return [{json:d}];"
+      }
+    },
+    {
+      "name": "Make one handoff per purchase order",
+      "id": "5f924644-2747-422e-b999-d28cb99e331a",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4105,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nconst h=new Map(d.cases.map(c=>[JSON.stringify([c.supplier,c.po]),c]));d.handoffs=d.cases.map(c=>({case_id:c.id,purchase_order:c.po,supplier:c.supplier,issue_codes:c.codes,question:c.followUp,question_source:c.followUpSource,review_decision:d.decision}));d.rows=d.rows.map(r=>{const c=h.get(JSON.stringify([r.supplier,r.po]));return {...r,review_case:r.status==='REVIEW'?(c?.id??''):'',suggested_question:r.status==='REVIEW'?(c?.followUp??''):'',reviewer_decision:r.status==='REVIEW'?d.decision:'',reviewer_note:r.status==='REVIEW'?(d.reviewer_note??''):'',reviewed_at:r.status==='REVIEW'?(d.reviewedAt??''):''};});delete d.config;delete d.modelInput;delete d.suggestions;\nreturn [{json:d}];"
+      }
+    },
+    {
+      "name": "Export the audit CSV",
+      "id": "60bae334-2591-49a6-aab3-211b69c9a90f",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4320,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "const d=$input.first().json;\nfunction esc(v){let s=String(v??'');if(/^\\s*[=+\\-@\\t\\r\\n]/.test(s)&&!(/^-\\d+\\.\\d{2}$/.test(s)))s=\"'\"+s;return '\"'+s.replace(/\"/g,'\"\"')+'\"';}const cols=Object.keys(d.rows[0]);const raw=[cols.join(','),...d.rows.map(r=>cols.map(k=>esc(r[k])).join(','))].join('\\r\\n')+'\\r\\n';return [{json:{...d,csv:raw},binary:{report:{data:Buffer.from(raw,'utf8').toString('base64'),mimeType:'text/csv',fileName:'invoice-review.csv',fileExtension:'csv'}}}];"
+      }
+    },
+    {
+      "name": "Return a file error without a partial report",
+      "id": "152cb25b-9d74-4a95-8895-e6c4e7b973b9",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        965,
+        255
+      ],
+      "parameters": {
+        "jsCode": "const e=$input.first().json; const msg=String(e.error?.message??e.error??'Could not process the input.').slice(0,300); const row='status,message\\r\\nERROR,\"'+msg.replace(/\"/g,'\"\"')+'\"\\r\\n'; return [{json:{state:'input-rejected',message:msg},binary:{report:{data:Buffer.from(row,'utf8').toString('base64'),mimeType:'text/csv',fileName:'invoice-check-input-error.csv',fileExtension:'csv'}}}];"
+      }
+    },
+    {
+      "name": "Return the review CSV",
+      "id": "f0375752-95cf-4d39-b840-066f446b6650",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        4535,
+        -20
+      ],
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "returnBinary",
+        "inputDataFieldName": "report",
+        "completionTitle": "Review report is ready",
+        "completionMessage": "Download the CSV. This workflow did not approve or pay an invoice.",
+        "options": {}
+      },
+      "webhookId": "37f9725c-8c0e-41ff-9f16-a11b83c9291b"
+    }
+  ],
+  "connections": {
+    "Private CSV upload": {
+      "main": [
+        [
+          {
+            "node": "Read inputs and settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read inputs and settings": {
+      "main": [
+        [
+          {
+            "node": "Check size and input format",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check size and input format": {
+      "main": [
+        [
+          {
+            "node": "Parse purchase orders",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse purchase orders": {
+      "main": [
+        [
+          {
+            "node": "Parse goods receipts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse goods receipts": {
+      "main": [
+        [
+          {
+            "node": "Parse invoice lines",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse invoice lines": {
+      "main": [
+        [
+          {
+            "node": "Validate quantities, dates, and prices",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate quantities, dates, and prices": {
+      "main": [
+        [
+          {
+            "node": "Index orders and reject duplicate keys",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Index orders and reject duplicate keys": {
+      "main": [
+        [
+          {
+            "node": "Sum receipts and reject duplicate IDs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sum receipts and reject duplicate IDs": {
+      "main": [
+        [
+          {
+            "node": "Find duplicate invoices",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return a file error without a partial report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find duplicate invoices": {
+      "main": [
+        [
+          {
+            "node": "Join invoices to orders and receipts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join invoices to orders and receipts": {
+      "main": [
+        [
+          {
+            "node": "Flag missing or repeated records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag missing or repeated records": {
+      "main": [
+        [
+          {
+            "node": "Check currency and unit price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check currency and unit price": {
+      "main": [
+        [
+          {
+            "node": "Check cumulative billed quantities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check cumulative billed quantities": {
+      "main": [
+        [
+          {
+            "node": "Write row-level audit results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write row-level audit results": {
+      "main": [
+        [
+          {
+            "node": "Group exceptions into reviewer cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group exceptions into reviewer cases": {
+      "main": [
+        [
+          {
+            "node": "Any lines need review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any lines need review?": {
+      "main": [
+        [
+          {
+            "node": "Remove IDs and amounts for the model",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record no exceptions without AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove IDs and amounts for the model": {
+      "main": [
+        [
+          {
+            "node": "Local model enabled?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Local model enabled?": {
+      "main": [
+        [
+          {
+            "node": "Build constrained model requests",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Use the rule-based review questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build constrained model requests": {
+      "main": [
+        [
+          {
+            "node": "Ask the local LLM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the local LLM": {
+      "main": [
+        [
+          {
+            "node": "Check every model answer against allowed choices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check every model answer against allowed choices": {
+      "main": [
+        [
+          {
+            "node": "Build review questions and show supporting counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use the rule-based review questions": {
+      "main": [
+        [
+          {
+            "node": "Build review questions and show supporting counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record no exceptions without AI": {
+      "main": [
+        [
+          {
+            "node": "Make one handoff per purchase order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build review questions and show supporting counts": {
+      "main": [
+        [
+          {
+            "node": "Wait for reviewer decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for reviewer decision": {
+      "main": [
+        [
+          {
+            "node": "Record the reviewer decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record the reviewer decision": {
+      "main": [
+        [
+          {
+            "node": "Make one handoff per purchase order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Return a file error without a partial report": {
+      "main": [
+        [
+          {
+            "node": "Return the review CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Export the audit CSV": {
+      "main": [
+        [
+          {
+            "node": "Return the review CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make one handoff per purchase order": {
+      "main": [
+        [
+          {
+            "node": "Export the audit CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 0,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "binaryMode": "separate"
+  },
+  "tags": []
+}
