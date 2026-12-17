@@ -1,0 +1,337 @@
+{
+  "name": "Release Radar — Weekly competitor brief",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "8af10301-ff42-44b2-a1c9-000000000001",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000002",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Change 'sample' to 'live' after trying the workflow.\n// Edit the two public GitHub repositories in owner/repo format.\nconst mode='sample';\nconst days=7;\nconst repos=[{label:'n8n',repo:'n8n-io/n8n'},{label:'Dify',repo:'langgenius/dify'}];\nif(!['sample','live'].includes(mode)||!Number.isInteger(days)||days<1||days>30) throw Error('Use sample/live and a window of 1–30 days.');\nif(repos.length!==2||repos.some(x=>typeof x.label!=='string'||!/^[\\w-]+\\/[\\w.-]+$/.test(x.repo))) throw Error('Use two public GitHub repositories as owner/repo.');\nreturn [{json:{mode,days,repos,asOf:mode==='sample'?'2026-12-14T09:00:00.000Z':new Date().toISOString()}}];"
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000003",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8af10301-ff42-44b2-a1c9-000000000004",
+              "leftValue": "={{ $json.mode }}",
+              "rightValue": "live",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000005",
+      "name": "Use live releases?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.github.com/repos/' + $('Settings').first().json.repos[0].repo + '/releases' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "50"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Release-Radar-n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000006",
+      "name": "Fetch first repo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "url": "={{ 'https://api.github.com/repos/' + $('Settings').first().json.repos[1].repo + '/releases' }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "50"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "Release-Radar-n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 12000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000007",
+      "name": "Fetch second repo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{config:$('Settings').first().json,sources:[$('Fetch first repo').first().json,$input.first().json]}}];"
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000008",
+      "name": "Read source responses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const config=$input.first().json;\nconst row=(id,days,tag,body,flags={})=>({id,tag_name:tag,published_at:new Date(Date.parse(config.asOf)-days*86400000).toISOString(),body,draft:false,prerelease:false,...flags});\nreturn [{json:{config,sources:[\n {statusCode:200,body:[row(1,1,'demo-1.3','Queue retries and logging'),row(2,3,'demo-1.2','Model provider support and tool calling'),row(3,2,'demo-beta','New agent',{prerelease:true}),row(4,2,'demo-draft','New connector',{draft:true}),row(5,10,'demo-old','API update'),row(1,1,'demo-1.3','Duplicate'),row(6,-1,'demo-future','New agent'),row(7,1,'stable','Moving channel alias')]},\n {statusCode:200,body:[row(21,2,'demo-2.4','New connectors for document ingestion'),row(22,5,'demo-2.3','Documentation fixes'),row(23,6,'demo-2.2','Custom model provider and queue delay fix')]}\n]}}];"
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000009",
+      "name": "Load sample releases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        250
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const {config,sources}=$input.first().json;\nconst end=Date.parse(config.asOf),start=end-config.days*86400000;\nconst safe=x=>String(x??'').replace(/[^a-zA-Z0-9 ._/@+:-]/g,' ').replace(/\\s+/g,' ').trim().slice(0,70)||'Untitled';\nconst rules=[\n ['AI and models',/\\b(?:model providers?|tool call(?:s|ing)?|agents?|llms?|openai|anthropic|gemini)\\b/i],\n ['Data and integrations',/\\b(?:connectors?|document ingestion|knowledge base|vector stores?|data tables?|webhooks?)\\b/i],\n ['Reliability and operations',/\\b(?:queues?|retr(?:y|ies)|logging|timeouts?|monitoring|rate limits?)\\b/i]\n];\nconst bySource=config.repos.map((src,i)=>{\n const response=sources[i]??{};\n const status=Number(response.statusCode);\n const cite='https://github.com/'+src.repo+'/releases';\n if(status!==200||!Array.isArray(response.body)) return {label:safe(src.label),source:cite,status:'unavailable',httpStatus:Number.isFinite(status)?status:null,releases:[]};\n const releases=[],seen=new Set();\n for(const item of response.body){\n   if(!item||item.draft||item.prerelease)continue;\n   const time=Date.parse(item.published_at??'');\n   if(!(time>=start&&time<=end))continue;\n   // n8n also publishes moving channel tags such as stable and v2.\n   if(src.repo.toLowerCase()==='n8n-io/n8n'&&/^(?:stable|latest|next|beta|v?\\d+)$/i.test(String(item.tag_name)))continue;\n   const key=item.id??item.tag_name;\n   if(key===undefined||seen.has(key))continue;\n   seen.add(key);\n   const tag=String(item.tag_name??'Release');\n   const note=typeof item.body==='string'?item.body.slice(0,40000):'';\n   const topics=rules.filter(([,re])=>re.test(note)).map(([t])=>t);\n   const slug=encodeURIComponent(tag).replace(/[!'()*]/g,x=>'%'+x.charCodeAt(0).toString(16));\n   releases.push({version:safe(tag),published:new Date(time).toISOString().slice(0,10),topics:topics.length?topics:['Other changes'],url:config.mode==='live'?cite+'/tag/'+slug:null});\n }\n releases.sort((a,b)=>b.published.localeCompare(a.published));\n return {label:safe(src.label),source:cite,status:response.body.length>=50?'limited':'ok',releases};\n});\nconst date=x=>new Date(x).toISOString().slice(0,10);\nconst n=bySource.reduce((sum,p)=>sum+p.releases.length,0);\nconst report=['# Release Radar','',config.mode==='sample'?'**Sample data: the versions below are fictional.**':'**Live data: public GitHub release notes.**','',date(start)+' to '+date(end)+' UTC (last '+config.days+' days) · '+n+' stable releases found',''];\nfor(const src of bySource){\n report.push('## '+src.label,'');\n if(src.status==='unavailable')report.push('Could not check this source'+(src.httpStatus?' (HTTP '+src.httpStatus+')':'')+'. Do not read this as no releases.');\n else {\n  if(src.status==='limited')report.push('Checked the first 50 API results only. Older releases may be missing.');\n  if(!src.releases.length)report.push('No stable release found in the checked results.');\n  for(const item of src.releases)report.push('- '+item.published+' · '+(item.url?'['+item.version+']('+item.url+')':item.version)+' · '+item.topics.join(', '));\n }\n report.push('', '[Release page]('+src.source+')','');\n}\nconst shared=rules.map(x=>x[0]).filter(t=>bySource.length===2&&bySource.every(src=>src.releases.some(r=>r.topics.includes(t))));\nif(shared.length)report.push('**Topics mentioned by both:** '+shared.join(', ')+'.','');\nreport.push('Topics come from keyword matches in the notes. Open the source before treating a mention as a new feature.');\nreturn [{json:{mode:config.mode,window:{from:new Date(start).toISOString(),to:config.asOf},stableReleaseCount:n,sources:bySource,sharedTopics:shared,markdown:report.join('\\n')}}];"
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000010",
+      "name": "Weekly brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        110
+      ]
+    },
+    {
+      "parameters": {
+        "width": 625,
+        "height": 195,
+        "color": 4,
+        "content": "## Release Radar\n1. Select **Execute workflow** for a sample. Inspect **Weekly brief → markdown**.\n2. In **Settings**, set `mode` to `'live'` and execute again.\n3. For a weekly run, publish/activate it. Runs appear in **Executions**. Nothing is emailed or posted."
+      },
+      "id": "8af10301-ff42-44b2-a1c9-000000000011",
+      "name": "How to use this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -285
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Use live releases?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use live releases?": {
+      "main": [
+        [
+          {
+            "node": "Fetch first repo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load sample releases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch first repo": {
+      "main": [
+        [
+          {
+            "node": "Fetch second repo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch second repo": {
+      "main": [
+        [
+          {
+            "node": "Read source responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read source responses": {
+      "main": [
+        [
+          {
+            "node": "Weekly brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load sample releases": {
+      "main": [
+        [
+          {
+            "node": "Weekly brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "executionTimeout": 60
+  },
+  "tags": []
+}
