@@ -1,0 +1,5 @@
+supplier,po,po_line,receipt,receipt_line,qty_received
+SUP-01,PO-41,1,GR-10,1,10
+SUP-02,PO-42,1,GR-20,1,3
+SUP-02,PO-42,1,GR-21,1,7
+SUP-03,PO-43,1,GR-30,1,8

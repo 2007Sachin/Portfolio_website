@@ -1,0 +1,8 @@
+status,supplier,invoice,invoice_line,invoice_date,po,po_line,currency,ordered_qty,received_qty,billed_qty,cumulative_billed,units_over_received_on_this_line,units_over_ordered_on_this_line,po_unit_price,invoice_unit_price,unit_price_difference,reasons,source_row
+"REVIEW","SUP-01","INV-190","1","2026-10-12","PO-41","1","INR","20","10","15","15","5","0","100.00","120.00","20.00","BILLED_ABOVE_RECEIPTS | UNIT_PRICE_MISMATCH","2"
+"MATCHED","SUP-02","INV-201","1","2026-10-12","PO-42","1","INR","15","10","5","5","0","0","50.00","50.00","0.00","","3"
+"REVIEW","SUP-03","INV-301","1","2026-10-12","PO-43","1","INR","8","8","4","","","","90.00","90.00","0.00","DUPLICATE_INVOICE_LINE","5"
+"REVIEW","SUP-03","INV-301","1","2026-10-12","PO-43","1","INR","8","8","4","","","","90.00","90.00","0.00","DUPLICATE_INVOICE_LINE","6"
+"REVIEW","SUP-04","INV-401","1","2026-10-12","PO-44","1","INR","4","","4","4","","0","25.00","25.00","0.00","NO_RECEIPT","7"
+"REVIEW","SUP-05","INV-501","1","2026-10-12","PO-45","1","INR","","","3","3","","","","30.00","","MISSING_PO_LINE | NO_RECEIPT","8"
+"REVIEW","SUP-02","INV-202","1","2026-10-13","PO-42","1","INR","15","10","6","11","1","0","50.00","50.00","0.00","BILLED_ABOVE_RECEIPTS","4"

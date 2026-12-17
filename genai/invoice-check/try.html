@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; media-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare three local CSV files and download a procurement review queue.">
+<title>Try Invoice Check | Sachin Kumar</title>
+<link rel="stylesheet" href="checker.css">
+<script defer src="engine.js"></script>
+<script defer src="sample.js"></script>
+<script defer src="checker.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to invoice checker</a>
+<header class="top"><div class="wrap top-inner"><a class="back" href="index.html">← Back to Invoice Check</a><span class="privacy"><span aria-hidden="true"></span>Browser only</span></div></header>
+<main class="wrap" id="main">
+<section class="intro" aria-labelledby="title">
+  <p class="eyebrow">PROCUREMENT OPERATIONS / INTERACTIVE DEMO</p>
+  <h1 id="title">Invoice <em>Check</em></h1>
+  <p class="lede">Compare purchase orders, receiving records, and invoices. Get a line-by-line review queue without sending your files anywhere.</p>
+  <button class="btn primary" id="sample" type="button">Run the sample</button>
+  <p class="small">Uses fictional records. No files are needed.</p>
+</section>
+<section class="block" aria-labelledby="files-title">
+  <div class="section-head"><p class="eyebrow">01 / INPUT</p><h2 id="files-title">Use your own files</h2><p>Choose three matching UTF-8 CSVs. Each file can contain up to 5,000 data rows and must be 1 MiB or smaller.</p></div>
+  <form id="file-form">
+    <fieldset id="file-controls"><legend class="visually-hidden">Three input files</legend>
+    <div class="file-grid">
+      <label class="file-card" for="orders"><span class="tile-num">01 / ORDERED</span><strong>Purchase orders</strong><span class="hint">What was ordered, at what price</span><input id="orders" name="orders" type="file" accept=".csv,text/csv" required></label>
+      <label class="file-card" for="receipts"><span class="tile-num">02 / RECEIVED</span><strong>Goods receipts</strong><span class="hint">What actually arrived</span><input id="receipts" name="receipts" type="file" accept=".csv,text/csv" required></label>
+      <label class="file-card" for="invoices"><span class="tile-num">03 / BILLED</span><strong>Supplier invoices</strong><span class="hint">What the supplier is charging</span><input id="invoices" name="invoices" type="file" accept=".csv,text/csv" required></label>
+    </div>
+    <div class="actions"><button class="btn primary" id="check" type="submit">Check these files</button><button class="btn subtle" id="clear" type="button">Clear files and results</button></div>
+    </fieldset>
+  </form>
+  <p class="small">File contents stay in this page’s memory while you work. The page does not upload or store them. An exported CSV stays wherever you download it.</p>
+  <details class="format">
+    <summary>See required CSV headers</summary>
+    <dl><dt>Purchase orders</dt><dd><code>supplier,po,po_line,qty_ordered,unit_price,currency</code></dd><dt>Goods receipts</dt><dd><code>supplier,po,po_line,receipt,receipt_line,qty_received</code></dd><dt>Supplier invoices</dt><dd><code>supplier,invoice,invoice_line,invoice_date,po,po_line,qty_billed,unit_price,currency</code></dd></dl>
+    <p>Dates use YYYY-MM-DD. Quantities are positive whole numbers. For cumulative checks, include previously billed lines for the purchase orders and use one receipts snapshot.</p>
+  </details>
+  <p id="progress" class="small" role="status"></p>
+  <p id="error" class="error" role="alert" hidden></p>
+</section>
+<section class="block" id="result" aria-labelledby="result-title" hidden>
+  <div class="section-head result-head"><div><p class="eyebrow">02 / REVIEW</p><h2 id="result-title" tabindex="-1">Your review queue</h2><p id="mode"></p></div><button id="download" class="btn primary" type="button">Download full CSV</button></div>
+  <div class="metric-grid" aria-label="Result summary"><div class="metric"><span>Invoice lines</span><strong id="total">0</strong></div><div class="metric needs"><span>Needs review</span><strong id="review">0</strong></div><div class="metric good"><span>No exception found</span><strong id="matched">0</strong></div></div>
+  <div class="result-controls"><label for="filter">Show <select id="filter"><option value="ALL">All lines</option><option value="REVIEW">Needs review</option><option value="MATCHED">No exception found</option></select></label><nav class="pager" aria-label="Review queue pages"><button id="prev" class="btn subtle" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next" class="btn subtle" type="button">Next</button></nav></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable invoice results">
+    <table><caption class="visually-hidden">Invoice lines with flags assigned by the checker</caption><thead><tr><th scope="col">Status</th><th scope="col">Invoice</th><th scope="col">Purchase order</th><th scope="col">Billed units</th><th scope="col">Checks and details</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <ul id="notes" class="notes"></ul>
+</section>
+<section class="block checks" aria-labelledby="checks-title">
+  <div class="section-head"><p class="eyebrow">03 / CHECK LOGIC</p><h2 id="checks-title">What gets flagged</h2></div>
+  <div class="check-grid"><div><h3>Missing records</h3><p>Find invoice lines without a matching supplier, purchase order, and line, or without a goods receipt for that line.</p></div><div><h3>Quantity overages</h3><p>Add invoice quantities in date order and flag the line that increases an overage against ordered or received units.</p></div><div><h3>Price and currency</h3><p>Check the billed unit price against the order when currencies match. Flag a currency difference without converting it.</p></div><div><h3>Duplicates</h3><p>Flag repeated supplier, invoice, and line combinations. Where duplicates make cumulative billing ambiguous, leave the affected quantities for manual review.</p></div></div>
+  <p class="boundary">“No exception found” is not payment approval. This tool does not connect to an accounting system, make payments, or resolve taxes, shipping, or credits.</p>
+</section>
+</main><footer class="wrap footer"><span>Invoice Check · A product prototype by Sachin Kumar</span><a href="index.html">Back to the case study</a></footer>
+<noscript><p class="wrap">JavaScript is required to check CSVs locally in this browser.</p></noscript>
+</body>
+</html>

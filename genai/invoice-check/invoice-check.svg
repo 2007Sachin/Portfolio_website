@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+<rect width="800" height="360" fill="#0e1812"/>
+<g fill="none" stroke="#253b2b" opacity=".7"><path d="M0 42h800M0 318h800M32 0v360M768 0v360M0 180h800"/></g>
+<g font-family="system-ui,sans-serif">
+<text x="54" y="76" fill="#b4ff90" font-size="15" font-weight="700" letter-spacing="2">SAMPLE / INV-190</text>
+<g fill="#132119" stroke="#395341"><rect x="54" y="102" width="218" height="110" rx="7"/><rect x="291" y="102" width="218" height="110" rx="7"/><rect x="528" y="102" width="218" height="110" rx="7" stroke="#d79f60"/></g>
+<g fill="#c1d5c5" font-size="16" font-weight="700"><text x="72" y="134">ORDERED</text><text x="309" y="134">RECEIVED</text><text x="546" y="134">BILLED</text></g>
+<g fill="#eff6ed" font-size="24" font-weight="750"><text x="72" y="180">20 × ₹100</text><text x="309" y="180">10 units</text><text x="546" y="180">15 × ₹120</text></g>
+<rect x="54" y="238" width="692" height="59" rx="7" fill="#2a2115" stroke="#916943"/>
+<g fill="#ffdb9b" font-size="19" font-weight="700"><text x="73" y="275">REVIEW</text><text x="194" y="275">5 units above receipts</text><text x="462" y="275">₹20 higher per unit</text></g>
+</g></svg>

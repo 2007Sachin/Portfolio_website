@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Compare a purchase order, goods received, and an invoice before approving payment."><title>Invoice Check | Sachin Kumar</title><link rel="stylesheet" href="../story.css"></head>
+<body>
+<a class="skip" href="#main">Skip to case study</a>
+<header><div class="top shell"><a class="brand" href="../../"><span aria-hidden="true">SK</span> Sachin Kumar</a><a class="crumb" href="../../#projects">← Back to portfolio</a></div></header>
+<main id="main">
+<section class="head"><div class="shell">
+<p class="label">n8n automation · Invoice review</p>
+<h1>Invoice <em>Check</em></h1>
+<p class="dek">Check what was ordered, what arrived, and what the supplier billed before approving an invoice.</p>
+<div class="actions"><a class="button main-button" href="try.html">Try the checker <span aria-hidden="true">→</span></a><a class="button" href="Invoice_Check_n8n.json" download>Download n8n workflow</a></div>
+</div></section>
+<article class="shell">
+<section class="chapter" aria-labelledby="example"><div class="sectiontag">01 <span>Example</span></div><div>
+<h2 id="example">Billed for 15. Only 10 arrived.</h2>
+<p>A team ordered 20 units at ₹100 each. The warehouse received 10. Invoice <strong>INV-190</strong> bills 15 at ₹120 each.</p>
+<figure class="shot"><img src="invoice-check.svg" width="800" height="360" alt=""><figcaption>Fictional sample. Five billed units weren’t received, and the billed price is ₹20 higher per unit. Review both before approval.</figcaption></figure>
+</div></section>
+<section class="chapter" aria-labelledby="workflow"><div class="sectiontag">02 <span>Workflow</span></div><div>
+<h2 id="workflow">Three files, one review report</h2>
+<p>A teammate adds three CSV files: purchase orders, goods received, and invoice lines. The report shows the ordered, received, and billed values side by side.</p>
+<p>It flags duplicate invoice lines, billed quantities above receipts, price differences, and missing orders or receipts. A person decides what to do next. The workflow never approves an invoice or sends payment.</p>
+<p class="note">The checker runs in your browser without uploading files. Use the sample to try it without signing in. Run the n8n workflow in your own instance. The optional upload form requires a secured instance and your own credentials.</p>
+<ul class="sources" aria-label="Workflow files"><li><a href="setup.md">Setup guide</a></li><li><a href="sample.zip" download>Sample CSV files</a></li><li><a href="sample-report.csv" download>Sample review report</a></li></ul>
+</div></section>
+<section class="chapter" aria-labelledby="sources"><div class="sectiontag">03 <span>Sources</span></div><div><h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching">Microsoft Learn: three-way invoice matching</a></li></ul></div></section>
+</article></main><footer class="foot shell"><span>Sachin Kumar · Product &amp; Analytics</span><a href="#main">Back to top ↑</a></footer>
+</body></html>

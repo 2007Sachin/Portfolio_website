@@ -1,0 +1,5 @@
+supplier,po,po_line,qty_ordered,unit_price,currency
+SUP-01,PO-41,1,20,100.00,INR
+SUP-02,PO-42,1,15,50.00,INR
+SUP-03,PO-43,1,8,90.00,INR
+SUP-04,PO-44,1,4,25.00,INR
